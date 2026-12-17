@@ -23,6 +23,7 @@ function event_trade(e)
 		eq.spawn2(71081,0,0,660.7,1388.9,-766.9,385.2); -- Clarisa
 		eq.depop_with_timer();
 	end
+	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 -------------------------------------------------------------------------------------------------

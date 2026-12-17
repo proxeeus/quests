@@ -23,6 +23,7 @@ function event_trade(e)
 		eq.spawn2(71077,0,0,563,1331.1,-766.9,126.8);
 		eq.depop_with_timer();
 	end
+	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 -------------------------------------------------------------------------------------------------

@@ -7,11 +7,13 @@ function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("Hi there " .. e.other:GetName() .. "! I give three sections of the test of songs, Clarisa does the rest. Do you wish to take the test of pitch, voice, tone or have you come for trade?");
 	elseif(e.message:findi("pitch")) then 	--Bard test of pitch
-		e.self:Say("The pitch that we sing and play has a great affect on those that listen.  Keep this in mind Gendal, and you shall always be welcome in taverns and inns.  Now if you return to me Phosphoric Globe, a Shimmering Diamond, and crude wooden flute I will give to you Ervaj's Flute of Flight.");
+		e.self:Say("The pitch that we sing and play has a great affect on those that listen.  Keep this in mind, " .. e.other:GetName() .. ", and you shall always be welcome in taverns and inns.  Now if you return to me Phosphoric Globe, a Shimmering Diamond, and crude wooden flute I will give to you Ervaj's Flute of Flight.");
 	elseif(e.message:findi("voice")) then 	--bard test of voice
 		e.self:Say("The sweet sound rising forth from our throats are what makes us truly great.  Go forth and give voice to your songs, and return to me a platinum disc, a music box, and a light woolen mantle. If you do this I shall give you the Songweaver's Mantle. Good luck!");
 	elseif(e.message:findi("tone")) then 	--bard test of tone
-		e.self:Say("Tone is important to all singers. Prove to me that you can keep your tone even and pure by bringing me an Ochre Tessera, a songbird statuette, and a light woolen cloak. If you do this I will give you the Mask of the Songbird.");
+		e.self:Say("Tone is important to all singers. Prove to me that you can keep your tone even and pure by bringing me an Ochre Tessera, a songbird statuette, and a light woolen mask. If you do this I will give you the Mask of the Songbird.");
+	elseif(e.message:findi("trade")) then
+		e.self:Say("I am looking to trade back for the Mask of the Songbird, Songweaver's Mantle or Agilmente's Flute of Flight that I gave out long ago. I have a few things that will be of more use to someone than those inferior quality items.");
 	end
 end
 
@@ -29,12 +31,24 @@ function event_trade(e)
 		e.self:Say("Excellent! Take this as your reward.");
 		e.other:Ding();
 		eq.depop();
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 20933, item2 = 20823, item3 = 20820})) then --bard test of tone using ochre tessera, songbird statuette, light wooden cloak
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 20933, item2 = 20821, item3 = 20820})) then --bard test of tone using ochre tessera, light woolen mask, songbird statuette
 		e.other:SummonItem(27720); --mask of song
 		e.other:AddEXP(100000);
 		e.self:Say("Excellent! Take this as your reward.");
 		e.other:Ding();
 		eq.depop();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 2711})) then --trade: mask of the songbird
+		e.other:SummonItem(27720); --mask of song
+		e.self:Say("Thank you for bringing me back the Mask of the Songbird. Here's something much better.");
+		e.other:Ding();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 2710})) then --trade: songweaver's mantle
+		e.other:SummonItem(27721); --mantle of the songweaver
+		e.self:Say("Thank you for bringing me back the Songweaver's Mantle. Here's something much better.");
+		e.other:Ding();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 14564})) then --trade: agilmente's flute of flight
+		e.other:SummonItem(27722); --ervaj's flute of flight
+		e.self:Say("Thank you for bringing me back Agilmente's Flute of Flight. Here's something much better.");
+		e.other:Ding();
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

@@ -11,7 +11,9 @@ function event_say(e)
 	elseif(e.message:findi("hands")) then 	--necromancer test of hands
 		e.self:Say("The test of the Hands it shall be. Bring me a Gorgon's Head, some Aged Nectar, a Glowing Black Pearl, and an Efreeti's Great Staff. When you return, I shall reward you for your deeds, assuming you live through the experience. Hahaha!");
 	elseif(e.message:findi("finger")) then 	--necromancer test of the finger
-		e.self:Say("The finger. Needed for nearly every casting you shall ever hope to produce, it truly is the most powerful creation. Should you bring me a White Spiroc Feather, a Nebulous Ring, and the Ring of Veeshan, I shall reward you with power that you can just now begin to comprehend.");
+		e.self:Say("The finger. Needed for nearly every casting you shall ever hope to produce, it truly is the most powerful creation. Should you bring me a White Spiroc Feather, a Nebulous Ruby, and the Ring of Veeshan, I shall reward you with power that you can just now begin to comprehend.");
+	elseif(e.message:findi("trade")) then
+		e.self:Say("I'm searching for the Band of Screaming Winds that I had given out a long time ago. I've recently fashioned an improved version and would like to see the people that have already put so much effort into helping me get their just reward.");
 	end
 end
 
@@ -29,12 +31,16 @@ function event_trade(e)
 		e.self:Say("Haha! So you lived! Take this and be gone!");
 		e.other:Ding();
 		eq.depop();
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 20960, item2 = 20788, item3 = 20789, item4 = 20792})) then 	--necromancer test of the finger using white spiroc feather, nebulous ruby, ring of veeshan
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 20960, item2 = 20788, item3 = 20789})) then 	--necromancer test of the finger using white spiroc feather, nebulous ruby, ring of veeshan
 		e.other:SummonItem(27713); --band of wailing winds
 		e.other:AddEXP(100000);
 		e.self:Say("Haha! So you lived! Take this and be gone!");
 		e.other:Ding();
 		eq.depop();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 14561})) then 	--trade: band of screaming winds
+		e.other:SummonItem(27713); --band of wailing winds
+		e.self:Say("Haha! So you still have it! Take this in its place and be gone!");
+		e.other:Ding();
 	else
 		e.self:Say("What? What are these for? Go Away!");
 	end

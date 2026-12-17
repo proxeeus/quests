@@ -11,7 +11,9 @@ function event_say(e)
 	elseif(e.message:findi("theurgy")) then 	--cleric test of theurgy
 		e.self:Say("The test of Theurgy. Ne'r understood it meself. It calls fer you ta bring me an Efreeti Mace, a Saffron Spiroc Feather, a Glowing Sapphire, and a Djinni Aura.");
 	elseif(e.message:findi("weak")) then 		--cleric test of the weak
-		e.self:Say("Aye, the weak. I laugh at 'em. Right after I put 'em in their places. Aye. Bring me there lad, a Efreeti Standard, a Manna Nectar, and a Shimmering Topaz. Yup, that'll do it.");
+		e.self:Say("Aye, the weak. I laugh at 'em. Right after I put 'em in their places. Aye. Bring me there lad, a Efreeti Standard, a Manna Nectar, Mithril Bands, and a Shimmering Topaz. Yup, that'll do it.");
+	elseif(e.message:findi("trade")) then
+		e.self:Say("Bring me Theurgist or a Truwian Baton and I will upgrade them to something a bit more useful.");
 	end
 end
 
@@ -35,6 +37,14 @@ function event_trade(e)
 		e.self:Say("Good on ya!");
 		e.other:Ding();
 		eq.depop();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 11692})) then --trade: theurgist
+		e.other:SummonItem(27718); --theurgist's star
+		e.self:Say("Good on ya! Here be somethin' a bit more useful.");
+		e.other:Ding();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 11691})) then --trade: truwian baton
+		e.other:SummonItem(27719); --baton of the sky
+		e.self:Say("Good on ya! Here be somethin' a bit more useful.");
+		e.other:Ding();
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

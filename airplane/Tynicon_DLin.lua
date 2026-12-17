@@ -6,9 +6,7 @@ end
 function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("Hail! So you think you are a mighty shadowknight? Your dark magic is very important to us. Are you ready to be tested or could it be that you have come back in hopes of a trade?");
-	elseif(e.message:findi("test")) then
-		e.self:Say("Great, let us waste no more time! I offer to you four challenges. Disempowement, Envenoming, Raising of the Dead, or Necropotence. Choose one to be tested on.");
-	elseif(e.message:findi("disempowerment")) then 		--shadowknight test of disempowerment
+	elseif(e.message:findi("disempowe")) then 			--shadowknight test of disempowerment; also matches "Disempowement", as he spells it
 		e.self:Say("Disempowerment, destroying good magic. Proceed upward through the sky and return to me a Griffon Statuette, a Blood Sky Emerald, and Rusted Pauldrons. This will prove your abilities to me and I will reward you with Blood Sky Face plate.");
 	elseif(e.message:findi("envenoming")) then 			--shadowknight test of envenoming
 		e.self:Say("Venom and hate permeates us more than our dumber, larger brohers. Return to me a Efreeti War Shield, a Dark Spiroc Feather, and an Obsidian shard and prove that your soul is envenomed with hatred. If you do so the Obtenebrate Mithril Guard shall be yours.");
@@ -18,6 +16,8 @@ function event_say(e)
 		e.self:Say("Only the most powerful and vile of shadow knights manage to complete this test. Return to me an Efreeti War Axe, some Dulcet Nectar, a Bloodstained Hilt, and a Blood Sky Ruby. Doing so will earn you the right to wield the Drinker of Blood.");
 	elseif(e.message:findi("trade")) then
 		e.self:Say("Ahh, well, prove to me that you have passed these tests and are worthy to wield the power I grant. Bring me Rheumguls and I will replace it with something more fitting for your abilities.");
+	elseif(e.message:findi("test")) then
+		e.self:Say("Great, let us waste no more time! I offer to you four challenges. Disempowement, Envenoming, Raising of the Dead, or Necropotence. Choose one to be tested on.");
 	end
 end
 

@@ -6,14 +6,14 @@ end
 function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("Welcome, " .. e.other:GetName() .. ". I am apprentice Kendrick. Do you wish to test your abilities?");
-	elseif(e.message:findi("test")) then
-		e.self:Say("Great, let us waste no more time! Do you wish to begin your test of Thievery, Silence, or Trickery?");
 	elseif(e.message:findi("thievery")) then 	--rogue test of thievery
 		e.self:Say("Thievery is absolute. Travel beyond and bring forth an Ivory Tessera, a gem of invigoration, and an inlaid choker to complete the test of thievery and earn the wispy choker of vigor!");
 	elseif(e.message:findi("silence")) then 	--rogue test of silence
 		e.self:Say("Silence makes us deadly. Proceed upward and bring to me a spiroc sky totem, a pearlescent globe, and a black griffon feather. Griffon Wing Spauldors shall be yours if you complete this.");
 	elseif(e.message:findi("trickery")) then 	--rogue test of trickery
 		e.self:Say("Trickery, ahh how Fizzlethorpe blesses us! Adventure and return a mottled spiroc feather, a cracked leather belt, and a sphinxian circlet to complete the test of trickery and earn Renard's Belt of Quickness.");
+	elseif(e.message:findi("test")) then
+		e.self:Say("Great, let us waste no more time! Do you wish to begin your test of Thievery, Silence, or Trickery?");
 	end
 end
 

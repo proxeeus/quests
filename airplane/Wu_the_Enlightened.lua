@@ -9,9 +9,9 @@ function event_say(e)
 	elseif(e.message:findi("tears")) then 		--monk test of tears
 		e.self:Say("The test of tears involves knowing when to release, and when to provide a shoulder for another. Bring me a Spiroc Statuette, a Spiroc Talon, and a Silken Wrap. I will teach you the way.");
 	elseif(e.message:findi("fists")) then 		--monk test of fists
-		e.self:Say("A monk must know when to use his or her fists, and when to use ones mind. You must decide in this endevour, which you shall use. Return to me, once you have found them, a pair of Brass Knuckles, a White Spiroc Feather, an Emerald Amethyst, and a Nebulous Sapphire.");
+		e.self:Say("A monk must know when to use his or her fists, and when to use ones mind. You must decide in this endevour, which you shall use. Return to me, once you have found them, a pair of Brass Knuckles, a White Spiroc Feather, an Ethereal Amethyst, and a Nebulous Sapphire.");
 	elseif(e.message:findi("tranquility")) then --monk test of tranquility
-		e.self:Say("Ah, the test of tranquility. Only the tranquil monk can achieve enlightenment. Are you such an individual? Time shall tell. Retrieve these items for me. Bring an Aged Nectar, a Writ of Quellious, and a Glowing Diamond and we shall asses your ability.");
+		e.self:Say("Ah, the test of tranquility. Only the tranquil monk can achieve enlightenment. Are you such an individual? Time shall tell. Retrieve these items for me. Bring an Aged Nectar, a Decree of Quellious, and a Tear of Quellious. Then we shall assess your ability.");
 	elseif(e.message:findi("trade")) then 
 		e.self:Say("I am searching for my weapon Wu's Tranquil Fist. It seems there has been a complaint made about their performance so I have taken some steps to improve them. If you bring what I've asked you will be rewarded.");
 	end
@@ -31,7 +31,7 @@ function event_trade(e)
 		e.self:Say("You have moved closer to enlightenment.");
 		e.other:Ding();
 		eq.depop();
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 20967, item2 = 20804, item3 = 20805, item4 = 20960})) then 	--monk test of tranquility using aged nectar, degree of quellious, tear of quellious
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 20967, item2 = 20804, item3 = 20805})) then --monk test of tranquility using aged nectar, degree of quellious, tear of quellious
 		e.other:SummonItem(11698); 	--golden sash of tranquility
 		e.other:AddEXP(100000);
 		e.self:Say("You have moved closer to enlightenment.");

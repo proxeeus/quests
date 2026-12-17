@@ -31,7 +31,7 @@ function event_trade(e)
 		e.self:Say("Excellent! Take this as your reward.");
 		e.other:Ding();
 		eq.depop();
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 20947, item2 = 20839, item3 = 20840, item4 = 20838})) then	--shaman test of sight using phosphoric globe, sphinx hide, light damask mantle
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 20947, item2 = 20839, item3 = 20840})) then	--shaman test of sight using phosphoric globe, sphinx hide, light damask mantle
 		e.other:SummonItem(27728); --fairy-hide mantle
 		e.other:AddEXP(100000);
 		e.self:Say("Excellent! Take this as your reward.");
@@ -40,6 +40,14 @@ function event_trade(e)
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 14566})) then
 		e.other:SummonItem(27726); 
 		e.self:Say("Thank you for bringing me back the Drake Fang Amulet. Here's something much better.");
+		e.other:Ding();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 2713})) then --trade: elder shaman's ceremonial bracelet
+		e.other:SummonItem(27727); --bracelet of the spirits
+		e.self:Say("Thank you for bringing me back the Elder Shaman's Ceremonial Bracelet. Here's something much better.");
+		e.other:Ding();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 2712})) then --trade: sphinx-hide mantle
+		e.other:SummonItem(27728); --fairy-hide mantle
+		e.self:Say("Thank you for bringing me back the Sphinx-Hide Mantle. Here's something much better.");
 		e.other:Ding();
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
