@@ -25,6 +25,7 @@ function event_trade(e)
 		e.self:Say("Farewell.");
 		eq.depop_with_timer();
 	end
+	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 -------------------------------------------------------------------------------------------------

@@ -25,6 +25,7 @@ function event_trade(e)
 		e.self:Say("Good luck, my friend.");
 		eq.depop_with_timer();
 	end
+	item_lib.return_items(e.self, e.other, e.trade)
 end
 -------------------------------------------------------------------------------------------------
 -- Converted to .lua using MATLAB converter written by Stryd

@@ -8,14 +8,14 @@ function event_say(e)
 	
 	if(e.message:findi("hail")) then
 		e.self:Say("Hail and well met! You have traveled far indeed to cross my path. I will be testing you in compassion, sacrifice, and love. Are you ready for the test of the heart, " .. e.other:GetName() .. " ? If you've already passed one of these tests I may have something else you might be intrested in.");
-	elseif(e.message:findi("test")) then
-		e.self:Say("As I said before, the test of the heart is in three parts.  Compassion, Sacrifice and Love. Choose one and we will begin.");
 	elseif(e.message:findi("compassion")) then 	--paladin test of compassion
 		e.self:Say("Compassion is of great importance to us. Without it, we do not feel empathy, and cannot truly follow the path we claim to travel. Return to me an Efreeti zweihander, dulcet nectar, a golden hilt, and a large sky diamond. If you present these to me, I will award you Truvinan, the divine wind.");
 	elseif(e.message:findi("sacrifice")) then 	--paladin test of sacrifice
 		e.self:Say(string.format("You have sacrificed much to come so far, %s. Sacrifice this one last time and the sword of ocean breeze shall be yours. Retrieve a griffon statuette, a spiroc peace totem, and a bixie sword blade.",racesplural.GetSingle(e.other:GetRace())));
 	elseif(e.message:findi("love")) then 		--paladin test of love
 		e.self:Say("Love is what makes us close to the gods we follow. Without it, we could not truly worship them, and would be lost. Prove yourself to me and return with a dark spiroc feather, ethereal topaz, and a sphinx claw.  In return I will give you Zephyrwind.");
+	elseif(e.message:findi("test")) then
+		e.self:Say("As I said before, the test of the heart is in three parts.  Compassion, Sacrifice and Love. Choose one and we will begin.");
 	elseif(e.message:findi("interested")) then
 		e.self:Say("Ah, you are interested in getting a new reward for what you have accomplished. Very well, bring me Senki or Zephywind and I will find a reward more fitting.");
 	end
@@ -29,13 +29,13 @@ function event_trade(e)
 		e.self:Say("You have done well, " .. e.other:GetName() .. ", here is your reward.");
 		e.other:Ding();
 		eq.depop();
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 20950, item2 = 20721, item3 = 20722, item4 = 20727})) then 	--paladin test of sacrifice using griffon statuette, spiroc peace totem, bixie sword blade
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 20950, item2 = 20721, item3 = 20722})) then 	--paladin test of sacrifice using griffon statuette, spiroc peace totem, bixie sword blade
 		e.other:SummonItem(27708); --Aldryn, blade of the ocean
 		e.other:AddEXP(100000);
 		e.self:Say("You have done well, " .. e.other:GetName() .. ", here is your reward.");
 		e.other:Ding();
 		eq.depop();
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 20957, item2 = 20723, item3 = 20724, item4 = 20727})) then 	--paladin test of love using dark spiroc feather, ethereal topaz, sphinx claw
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 20957, item2 = 20723, item3 = 20724})) then 	--paladin test of love using dark spiroc feather, ethereal topaz, sphinx claw
 		e.other:SummonItem(11681); --Zephyrwind
 		e.other:AddEXP(100000);
 		e.self:Say("You have done well, " .. e.other:GetName() .. ", here is your reward.");

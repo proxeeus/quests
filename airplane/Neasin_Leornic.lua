@@ -6,14 +6,14 @@ end
 function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("Welcome. I am apprentice Neasin. Do you wish to test your powers?");
-	elseif(e.message:findi("test")) then
-		e.self:Say("Great, let us waste no more time! Do you wish to begin your test of concentration, focus, or meditation?");
 	elseif(e.message:findi("concentration")) then 	--wizard test of concentration
 		e.self:Say("Concentration it is. Proceed upward through the sky and return to me an Azure Tessera, an Augmentor’s Gem, and a Grey Damask Cloak. This will prove your ability to concentrate and I will reward you with an Augmentors Mask.");
 	elseif(e.message:findi("focus")) then 			--wizard test of focus
 		e.self:Say("Focus is a must. Travel among the residents of the sky and bring to me an Iron Disc, an Ethereal Opal, and a Woven Skull Cap. This will prove your ability to focus and I will reward you with Al`Kabors Cap.");
 	elseif(e.message:findi("meditation")) then 		--wizard test of meditation
 		e.self:Say("Meditation, the fix for all. Fly to those above and return to me a Hyaline Globe, a Sky Topaz, and a High Quality Raiment. If you are successful, I will reward you with the Raiment of Thunder.");
+	elseif(e.message:findi("test")) then
+		e.self:Say("Great, let us waste no more time! Do you wish to begin your test of concentration, focus, or meditation?");
 	end
 end
 

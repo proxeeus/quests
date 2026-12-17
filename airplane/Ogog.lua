@@ -31,7 +31,7 @@ function event_trade(e)
 		e.self:Say("Yuz do good! Take dis!");
 		e.other:Ding();
 		eq.depop();
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 20976, item2 = 20977, item3 = 20978})) then -- warrior test of think using efreeti belt, pegasus statuette, spiroc wind totem, wind tablet
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 20976, item2 = 20949, item3 = 20977, item4 = 20978})) then -- warrior test of think using efreeti belt, pegasus statuette, spiroc wind totem, wind tablet
 		e.other:SummonItem(11673); -- belt of the four winds
 		e.other:AddEXP(100000);
 		e.self:Say("Yuz do good! Take dis!");

@@ -1,15 +1,14 @@
 function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("Greetings, " .. e.other:GetName() .. ".  Have you come here to test your powers of enchantment?");
-	elseif(e.message:findi("test")) then
-		e.self:Say("I am most honored to be able to help you. Please choose from one of my instructors. Lelulean or Enderbite.");
 	elseif(e.message:findi("enderbite")) then
 		e.self:Say("Enderbite it shall be. Take this book and read it. When you are finished, hand it back to me and I shall summon Enchantress Enderbite to test you.");
 		e.other:SummonItem(18535);
 	elseif(e.message:findi("lelulean")) then
 		e.self:Say("Lelulean it shall be. Take this book and read it. When you are finished, hand it back to me and I shall summon Enchantress Lelulean to test you.");
 		e.other:SummonItem(18534);
-
+	elseif(e.message:findi("test")) then
+		e.self:Say("I am most honored to be able to help you. Please choose from one of my instructors. Lelulean or Enderbite.");
 	end
 end
 
@@ -26,6 +25,7 @@ function event_trade(e)
 		e.self:Say("Till next time! Farewell!");
 		eq.depop_with_timer();
 	end
+	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 

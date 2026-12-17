@@ -12,6 +12,8 @@ function event_say(e)
 		e.self:Say("Defense it is. You must prove yourself worthy enough for the Spiroc spirits to guard you. Bring back to me a mithril disc, a harpy tongue, and a fine velvet cloak. Good luck to you " .. e.other:GetName() .. ".");
 	elseif(e.message:findi("element of earth")) then 	--ranger test of the element of earth
 		e.self:Say("Elemental earth you say? When honed, the elements can be among our best allies. Retrieve a gridelin globe, a dragon hide mantle, and a spiroc earth totem. Only with these items can you master the element of earth.");
+	elseif(e.message:findi("trade")) then
+		e.self:Say("I am currently interested in trading for a Spiroc Healer's Cloak. I will even trade something of a better value for it.");
 	end
 end
 
@@ -35,6 +37,10 @@ function event_trade(e)
 		e.self:Say("Good work, ranger.");
 		e.other:Ding();
 		eq.depop();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 2715})) then --trade: spiroc healer's cloak
+		e.other:SummonItem(27731); 	--dark cloak of the sky
+		e.self:Say("Thank you for bringing me back the Spiroc Healer's Cloak. Here's something much better.");
+		e.other:Ding();
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

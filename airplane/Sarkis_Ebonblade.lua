@@ -1,14 +1,14 @@
 function event_say(e)
 	if(e.message:findi("Hail")) then
 		e.self:Say("Greetings. " .. e.other:GetName() .. ".  Have you come here to test your dark powers of skill and spell casting?");
-	elseif(e.message:findi("test")) then
-		e.self:Say("You will be tested by either Gragrot or Tynicon.  Choose one!");
 	elseif(e.message:findi("gragrot")) then
 		e.self:Say("Gragrot it is! Take this book and read it. When you are finished, hand it back to me and I shall summon Gragrot to test you.");
 		e.other:SummonItem(18524);
 	elseif(e.message:findi("tynicon")) then
 		e.self:Say("Tynicon it is! Take this book and read it. When you are finished, hand it back to me and I shall summon Tynicon to test you.");
 		e.other:SummonItem(18525);
+	elseif(e.message:findi("test")) then
+		e.self:Say("You will be tested by either Gragrot or Tynicon.  Choose one!");
 	end
 end
 
@@ -23,6 +23,7 @@ function event_trade(e)
 		eq.spawn2(71098,0,0,563.3,1351.9,-766.9,126.8);
 		eq.depop_with_timer();
 	end
+	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 -------------------------------------------------------------------------------------------------

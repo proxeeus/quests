@@ -9,9 +9,11 @@ function event_say(e)
 	elseif(e.message:findi("thunder")) then		--ranger test of the element of thunder
 		e.self:Say("One of my greatest allies indeed. Thunder can be very powerful if used properly. Bring me a djinni statuette, a spiroc thunder totem, and a white gold earring. Then you will know the true power of nature.");
 	elseif(e.message:findi("blade")) then 					--ranger test of the blade
-		e.self:Say("Very good choice, my blade is my best friend and yours will be as well if you can complete this task. Retrieve an efreeti long sword, an emerald spiroc feather, some bitter honey, and a circlet of thorns. Be careful with the honey, if it is tainted the blade will not come to life.");
+		e.self:Say("Very good choice, my blade is my best friend and yours will be as well if you can complete this task. Retrieve an efreeti long sword, an emerald spiroc feather, some bitter honey, and a circlet of brambles. Be careful with the honey, if it is tainted the blade will not come to life.");
 	elseif(e.message:findi("ranged")) then 	--ranger test of the art of ranged attack
 		e.self:Say("Many of the fools on Norrath don't realize how powerful a good bow can be. Many dread wolves have met their fate from my bow and you can have the same power if you can bring me back these items. Efreeti war bow, thickened nectar, a sphinx tallow, and a shimmering pearl.");
+	elseif(e.message:findi("trade")) then
+		e.self:Say("I am searching for the sword called Yannikil. It seems when I gave this weapon out the blade did not perform as well in combat as it should. I wish to fix this embarrassment and replace the blade with one tested and proven by my own hands.");
 	end
 end
 
@@ -35,6 +37,10 @@ function event_trade(e)
 		e.self:Say("Take this as your reward.");
 		e.other:Ding();
 		eq.depop();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 11697})) then --trade: yannikil
+		e.other:SummonItem(27732); --arydryidriyorn
+		e.self:Say("Thank you for bringing me back Yannikil. Here's something much better.");
+		e.other:Ding();
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

@@ -6,14 +6,14 @@ end
 function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("Welcome. I am Enchantress Lelulean. Do you wish to test your powers?");
-	elseif(e.message:findi("test")) then
-		e.self:Say("Great, let us waste no more time! I have three tests from which you can choose. They are illusion, metamorphism, and deception.");
 	elseif(e.message:findi("illusion")) then --enchanter test of illusion
-		e.self:Say("Illusion it is. Proceed upward through the sky and return to me a Crimson Tessera, a Darkstone Emerald, and a Finely Woven Gold Cord. This will prove your abilities to me and I will reward you with a Cord of Sphinx Hair.");
+		e.self:Say("Illusion it is. Proceed upward through the sky and return to me a Crimson Tessera, a Darkstone Emerald, and a Finely Woven Cloth Cord. This will prove your abilities to me and I will reward you with a Cord of Sphinx Hair.");
 	elseif(e.message:findi("metamorphism")) then --enchanter test of metamorphism
 		e.self:Say("Metamorphism it is. Proceed upward through the sky and return to me a Silver Disk, a Bluish Stone, and a Light Cloth Mantle. This will prove your abilities to me and I will reward you with the Wind Walker's Mantle.");
 	elseif(e.message:findi("deception")) then --enchanter test of deception
 		e.self:Say("Deception it is. Proceed upward through the sky and return to me a Rugous Globe, a Sky Pearl, and a Silken Mask. This will prove your abilities to me and I will reward you with an Ivory Mask.");
+	elseif(e.message:findi("test")) then
+		e.self:Say("Great, let us waste no more time! I have three tests from which you can choose. They are illusion, metamorphism, and deception.");
 	end
 end
 

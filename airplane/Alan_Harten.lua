@@ -12,6 +12,8 @@ function event_say(e)
 		e.self:Say("The test of skill it will be. Bring to me, a Gold Disc, a Dark Wood, and a Small Shield. You shall be rewarded upon your return.");
 	elseif(e.message:findi("protection")) then	--cleric test of protection
 		e.self:Say("So, you must be a great protector to have ventured this far. Bring for me an Adumbrate Globe, a Glowing Diamond, and some Shiny Pauldrons for your reward.");
+	elseif(e.message:findi("trade")) then
+		e.self:Say("So the faithful has returned for a trade, eh? Well, I am willing to upgrade the Darkwood Aegis or the Glowing Pauldrons for one of such devout faith.");
 	end
 end
 
@@ -29,12 +31,20 @@ function event_trade(e)
 		e.self:Say("Wonderful! Take this as your reward!");
 		e.other:Ding();
 		eq.depop();
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 20946, item2 = 20829, item3 = 20811})) then	--cleric test of protection using adumbrate globe, glowing diamond, shiny pauldrons
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 20946, item2 = 20810, item3 = 20811})) then	--cleric test of protection using adumbrate globe, faintly glowing diamond, shiny pauldrons
 		e.other:SummonItem(27717); --pauldrons of piety
 		e.other:AddEXP(100000);
 		e.self:Say("Wonderful! Take this as your reward!");
 		e.other:Ding();
 		eq.depop();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 9201})) then --trade: darkwood aegis
+		e.other:SummonItem(27716); --aegis of the wind
+		e.self:Say("Wonderful! The Darkwood Aegis has returned. Take this in its place.");
+		e.other:Ding();
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 4323})) then --trade: glowing pauldrons
+		e.other:SummonItem(27717); --pauldrons of piety
+		e.self:Say("Wonderful! The Glowing Pauldrons have returned. Take these in their place.");
+		e.other:Ding();
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end
