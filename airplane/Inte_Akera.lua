@@ -1,7 +1,7 @@
 --Inte Akera, paladin Epic quest turn-in NPC
 
 function event_spawn(e)
-	-- eq.set_timer("depop",300000); fuck the depop
+	eq.set_timer("depop",300000);	-- leaves after five minutes, as on the wiki
 end
 
 function event_say(e)
@@ -28,7 +28,7 @@ end
 
 function event_trade(e)
 	local item_lib = require("items");
-	if(e.other:GetFaction(e.self) == 1) then
+	if(e.other:GetFaction(e.self) <= 2) then	-- warmly or better with Deepwater Knights, as on the wiki
 		if(item_lib.check_turn_in(e.trade, {item1 = 5504})) then		--soulfire
 			e.other:SummonItem(18033); 									--inte's first blessing
 			e.other:AddEXP(100000);
@@ -43,6 +43,8 @@ function event_trade(e)
 			e.self:Say("Long have I awaited this moment. You have done what even I thought impossible. Take this sword, the Fiery Avenger. You have earned both it and my deepest respect.");
 			eq.depop();
 		end
+	else
+		e.self:Say("I do not know you well enough to accept anything from you.");	-- text made up
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end
