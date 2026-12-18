@@ -24,14 +24,22 @@ sub EVENT_ITEM {
 		#The mob you kill for this quest is trivial at even level 10, or should be.  Giving a percentage of level 40
 		#xp seems too much.
 	}
-	elsif(plugin::check_handin(\%itemcount, 19071 => 1, 19070 => 1) && $platinum >= 1000) {
-		quest::say("Phagh! This is not enough. Get out of my sight!");
-		quest::say("Phagh! This is not enough. Get out of my sight!");
+	# Test the coin first: check_handin removes the books from %itemcount, so they couldn't be returned after it.
+	elsif($platinum >= 1000 && plugin::check_handin(\%itemcount, 19071 => 1, 19070 => 1)) {
 		quest::say("I have done what you asked, now begone from this place, I can bear your stink no longer.");
-		quest::summonitem(18302);
+		quest::summonitem(18302);#Book of Scale
 	}
 	else {
-  	quest::say("I don't need this.");#text made up
-  	plugin::return_items(\%itemcount);
+		if($itemcount{19071} && $itemcount{19070}) {
+			quest::say("Phagh! This is not enough. Get out of my sight!");
+		}
+		else {
+			quest::say("I don't need this.");#text made up
+		}
+		plugin::return_items(\%itemcount);
+		# return_items never gives coin back. givecash sets Stop_Return, so it must come after return_items.
+		if($copper || $silver || $gold || $platinum) {
+			quest::givecash($copper, $silver, $gold, $platinum);
+		}
 	}
 }#END of FILE Zone:neriakb  ID:41042 -- Rysva_To`Biath 
