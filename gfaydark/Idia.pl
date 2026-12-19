@@ -5,28 +5,23 @@
 #Items Involved: Bardic letters: 18150-18167
 #################
 
-sub EVENT_SAY { 
-if($text=~/Hail/i){
-quest::say("Hail. $name - Are you [interested] in helping the League of Antonican Bards by delivering some [mail]?");
-}
-
-if($text=~/am interested/i){
-quest::say("I have messages that need to go to - well. right now I have one that needs to go to Freeport.  Will you [deliver] mail to [Freeport] for me?");
-}
-
-if($text=~/What mail/i){
-quest::say("The League of Antonican Bards has a courier system made up of travelers, adventurers, and [agents].  We pay good gold to anyone who will take messages from bards such as myself to one of our more distant offices.  Are you [interested]?");
-}
-
-if($text=~/agents/i){
-quest::say("Lyra Lyrestringer, Tacar Tissleplay, Kilam Oresinger and Siltria Marwind all report to Jakum Webdancer.");
-}
-
-if($text=~/deliver to freeport/i){
-quest::say("Take this pouch of mail to Ton Twostring. You can find him at the bard guild hall. I'm sure he will compensate you for your trouble.");
-quest::summonitem("18166");
-
-}
+sub EVENT_SAY {
+	if ($text=~/Hail/i) {
+		quest::say("Hail. $name - Are you [interested] in helping the League of Antonican Bards by delivering some [mail]?");
+	}
+	elsif ($text=~/freeport/i) {
+		quest::say("Take this pouch of mail to Ton Twostring. You can find him at the bard guild hall. I'm sure he will compensate you for your trouble.");
+		quest::summonitem(18166);
+	}
+	elsif ($text=~/interested|deliver/i) {
+		quest::say("I have messages that need to go to - well. right now I have one that needs to go to Freeport.  Will you [deliver] mail to [Freeport] for me?");
+	}
+	elsif ($text=~/agents/i) {
+		quest::say("Lyra Lyrestringer, Tacar Tissleplay, Kilam Oresinger and Siltria Marwind all report to Jakum Webdancer.");
+	}
+	elsif ($text=~/mail/i) {
+		quest::say("The League of Antonican Bards has a courier system made up of travelers, adventurers, and [agents].  We pay good gold to anyone who will take messages from bards such as myself to one of our more distant offices.  Are you [interested]?");
+	}
 }
 
 sub EVENT_ITEM { 
