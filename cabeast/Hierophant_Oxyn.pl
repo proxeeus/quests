@@ -54,7 +54,7 @@ sub EVENT_ITEM {
     quest::summonitem(3893);
     quest::exp(5000);
     quest::ding();
-    quest::faction(442,20);
+    quest::faction(445,20); # Scaled Mystics
     quest::faction(441,10);
   }
   #Cursed Wafers turn in

@@ -4,6 +4,9 @@ sub EVENT_SAY {
  if($text=~/hail/i){
   quest::say("You dare to intrude upon the presence of a Lord of Pain?!  Such foolish acts can only be those of a knight in training.  Are you a [knight in training]?");
   }
+ elsif($faction > 4 && $text=~/knight in training|test of a pawn|greater concern|retrieve the tome/i){ # Crusaders of Greenmist below amiable (wiki: "amiable?")
+  quest::say("You have not yet proven yourself to the Crusaders of Greenmist."); # PLACEHOLDER: no source for the refusal text
+  }
  elsif($text=~/knight in training/i){ #Test of the Pawn (Greenmist Quest 1/8)
   quest::say("If you are a pawn, then let us begin with a simple test.  Complete the test and you shall be rewarded with a new khukri.  Do you [wish to perform the test of a pawn]?");
   }
@@ -21,7 +24,10 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-  if(($itemcount{12381} == 1) && ($itemcount{5120} == 1)){ #Test of the Pawn (Greenmist Quest 1/8)
+  if($faction > 4 && ((($itemcount{12381} == 1) && ($itemcount{5120} == 1)) || (($itemcount{12382} == 1) && ($itemcount{5121} == 1)))){ # Crusaders of Greenmist below amiable: give it all back
+  quest::say("You have not yet proven yourself to the Crusaders of Greenmist."); # PLACEHOLDER: no source for the refusal text
+ }
+  elsif(($itemcount{12381} == 1) && ($itemcount{5120} == 1)){ #Test of the Pawn (Greenmist Quest 1/8)
   quest::say("You have learned to behead your opponents with great precision. Take the khukri of the knave. It shall prove most formidable in combat when wielded by a young crusader. You may now assist us with a [greater concern] than your training.");
   quest::summonitem(5121);
   quest::givecash("0","0","1","0"); 
@@ -30,7 +36,7 @@ sub EVENT_ITEM {
   quest::faction(442,20);
   quest::faction(441,10);
  }
- if(($itemcount{12382} == 1) && ($itemcount{5121} == 1)){ #Test of Pain (Greenmist Quest 2/8)
+ elsif(($itemcount{12382} == 1) && ($itemcount{5121} == 1)){ #Test of Pain (Greenmist Quest 2/8)
   quest::say("You have done as instructed. You are wise to hand this tome to me. It could bring you nothing more than insanity. As your reward, you shall have the squire's khukri. Soon you shall wield the knight's khukri, but that is for another Lord of Pain to decide.");
   quest::summonitem(5122);
   quest::givecash("0","0","3","0"); 
