@@ -26,10 +26,13 @@ end
 
 function event_trade(e)
 	local item_lib = require("items");
-	if(item_lib.check_turn_in(e.trade, {item1 = 13333})) then
+	if(e.other:GetFaction(e.self) > 4 and item_lib.check_turn_in(e.trade, {item1 = 13333})) then -- Iron Pellet, below amiable
+		-- PLACEHOLDER: the wiki asks for amiable or better but doesn't give his refusal.
+		e.self:Say("I do not know you well enough to trust you with the secrets of the Collective. Prove your worth to the Library first.");
+		e.other:SummonItem(13333); -- hand the pellet back here, so return_items doesn't add its own line
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 13333})) then -- Iron Pellet, amiable or better
 		e.self:Say("So, you have survived. There is no doubt in my mind that you achieved this solely with your own powers. Only a dim one requires the assistance of others. Take this. May it help you in your pursuit of greatness. [Further tasks] may bring you to that point.");
-		e.other:SummonItem(15058);
-		e.other:SummonItem(eq.ChooseRandom(15400,15397,15399,15398,15317,15058));
+		e.other:SummonItem(eq.ChooseRandom(15317,15058,15399,15398)); -- one of Elementalkin: Air, Elementalkin: Earth, Elementaling: Fire, Elementaling: Water
 		e.other:Faction(245,3,0);
 		e.other:Faction(238,-3,0);
 		e.other:Faction(239,-3,0);

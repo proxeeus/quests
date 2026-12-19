@@ -21,7 +21,7 @@ function event_say(e)
 		if(e.other:GetLevel() <=5 ) then
 			e.self:Say("You are too inexperienced. Leave that business to someone more worldly.");
 		else
-			e.self:Say("Go quickly then " .. e.other:GetName() .. ", hunt down a stolen clockwork named Gearheart who has been taken by the Faeries in Lesser Faydark and return to me his blackbox.");
+			e.self:Say("Go to the Lesser Faydarks. There you will seek out a fairy city. It seems the little pests have stolen one of our fabulous clockworks. Destroy the clockwork and bring me proof. Be very careful. The fairy folk may be small, but they pack a punch."); -- text from the wiki
 		end
 	elseif(e.message:findi("trades")) then
 		e.self:Say("I thought you might be one who was interested in the various different trades, but which one would suit you? Ahh, alas, it would be better to let you decide for yourself, perhaps you would even like to master them all! That would be quite a feat. Well, lets not get ahead of ourselves, here, take this book. When you have finished reading it, ask me for the [second book], and I shall give it to you. Inside them you will find the most basic recipes for each trade. These recipes are typically used as a base for more advanced crafting, for instance, if you wished to be a smith, one would need to find some ore and smelt it into something usable. Good luck!");
@@ -44,9 +44,12 @@ function event_trade(e)
 		e.other:Faction(238,-25,0); -- -Dark Reflection
 		e.other:Faction(1604,-5,0); -- -Clan Grikbar
 		e.other:AddEXP(100);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 13344})) then
-		e.other:SummonItem(eq.ChooseRandom(9002,1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,1010,1011)); -- cloth armor or round shield
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 13344})) then -- Blackbox XIVD
+		e.self:Say("I can hardly believe you destroyed the clockwork. The last ten men I sent became fairy fodder. Thank you. Here is a token of my appreciation. Serve Ak'Anon well and we shall treat you well.");
+		e.other:SummonItem(eq.ChooseRandom(2021,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024)); -- small leather wristbands (from the wiki) or small cloth armor
 		e.other:Ding();
+		e.other:AddEXP(5000);
+		e.other:GiveCash(0,4,0,0); -- 4 silver, from the wiki
 		e.other:Faction(255,10,0); -- +Gem Cutters
 		e.other:Faction(288,10,0); -- +Merchants of Ak'anon
 		e.other:Faction(333,10,0); -- +King Akanon

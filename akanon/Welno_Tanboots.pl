@@ -78,7 +78,7 @@ sub EVENT_ITEM {
 	quest::faction(240,10);
 	quest::faction(288,10);
 	quest::faction(255,10);
-	quest::faction(238,10);
+	quest::faction(238,-10); # Dark Reflection
 	quest::ding(); 
     quest::exp(1000);
   }

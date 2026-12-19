@@ -19,8 +19,10 @@ end
 function event_trade(e)
 	local item_lib = require("items");
 	if(item_lib.check_turn_in(e.trade, {item1 = 13198, item2 = 13198, item3 = 13198, item4 = 13198})) then -- Turn in 4 scrap metal
-		e.self:Say("For your efforts I shall reward you"); -- Not official dialog, Dont actually know what he says.
-		e.other:SummonItem(eq.ChooseRandom(5013,5013,5013,5014,5014,5014,5015,5015,5015,5016,5016,5016,5019,5019,5019,5020,5020,5020,12340,12340,17033)); -- Various rusty weapons, Orb o flight and a contraption given when completed. All randomly.
+		e.self:Say("Grand!! We always need more scraps to melt down. Here you are then.. Some coins for supporting Ak'Anon and a salvaged item from the scrapyard."); -- text from EverQuest.chm, Scrap Metal
+		-- Rusty weapons, Gnome Glow Rod 12340, Tinmizer's Stupendous Contraption 17033, Earring of Fire Reflection 10303, Small Scarab Helm 2175 (wiki:Scrap_Metal_Quest).
+		-- Rates unknown: the earring and helm are as rare as the Contraption. Tinmizer's Fabulous Compactor (wiki) is not in the items table yet.
+		e.other:SummonItem(eq.ChooseRandom(5013,5013,5013,5014,5014,5014,5015,5015,5015,5016,5016,5016,5019,5019,5019,5020,5020,5020,12340,12340,17033,10303,2175));
 		e.other:Faction(255,3,0);
 		e.other:Faction(333,3,0);
 		e.other:Faction(288,3,0);

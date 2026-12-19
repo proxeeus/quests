@@ -8,8 +8,14 @@ sub EVENT_ITEM {
     quest::faction( 287,-1 );
     quest::faction( 239,-1 );
      quest::ding(); quest::exp(1000);
-    
-    
+  }
+  plugin::return_items(\%itemcount);
+}
+
+sub EVENT_SAY {
+  if ($text=~/hail/i) {
+    quest::say("Hellooo!! My name is Jogl, master engineer with the Eldritch Collective. And this here is Charlotte. Pay no mind to her, she won't bite unless you attack me."); # EverQuest.chm, Jogl Doobraugh
+    quest::signalwith(56108, 1); # Charlotte beeps
   }
 }
 
