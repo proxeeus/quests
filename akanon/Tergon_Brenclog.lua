@@ -42,6 +42,8 @@ function event_trade(e)
 		e.other:AddEXP(150);
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13387})) then
 		e.self:Say("Thank you " .. e.other:GetName() .. ". I had no doubt you would fulfill my will and return my spellbook.. here is your reward for such effort. Now I have news of a larger matter. It has to do with a [defector].");
+		-- PLACEHOLDER: the wiki says 'an item, usually a scroll' without naming it; same spells as his Bugglegupp reward.
+		e.other:SummonItem(eq.ChooseRandom(15317,15058,15399,15398)); -- one of Elementalkin: Air, Elementalkin: Earth, Elementaling: Fire, Elementaling: Water
 		e.other:Faction(245,3,0);
 		e.other:Faction(238,-3,0);
 		e.other:Faction(239,-3,0);

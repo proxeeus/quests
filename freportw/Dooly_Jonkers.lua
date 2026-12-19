@@ -1,7 +1,7 @@
 function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say(string.format("Greetings, %s! Welcome to the Academy of Arcane Science. Nowhere on Norrath can you find a greater learning center.",e.other:GetName()));
-	elseif(e.message:findi("retlon brenclog")) then
+	elseif(e.message:findi("retlon")) then
 		e.self:Say("I'm very sorry to report that Retlon was kidnapped by some vile orcs from Crushbone. And I haven't seen him since.");
 	end
 end

@@ -1,6 +1,10 @@
 function event_say(e)
 	if(e.message:findi("hail")) then
-		e.self:Say("Oh my word!! A rescuer!! Hurry! Get me out of these chains!! Go find the orc who has the keys!");
+		e.self:Say("Oh my word!! A rescuer!! Hurry! [Get me out] of these chains!! Go find the [orc who has the keys]!");
+	elseif(e.message:findi("get me out")) then
+		e.self:Say("I am from Ak'Anon! I must return a [spellbook] to the Eldritch Collective.");
+	elseif(e.message:findi("spellbook")) then
+		e.self:Say("What?! I am stuck here and you are worried about a spellbook?! Forget that! Just get the keys to my shackles from one of the orcs! HURRY!");
 	end
 end
 
@@ -25,8 +29,9 @@ function event_trade(e)
 		e.other:Faction(245,1,0);
 		e.other:Faction(255,1,0);
 		e.other:Faction(239,-2,0);
+		e.other:Faction(238,-2,0); -- Dark Reflection; PLACEHOLDER: the amount is unknown, same as his hit on The Dead
 		e.other:AddEXP(500);
-		eq.depop_with_timer();		
+		-- no depop: he stays chained and still wants key 15
 	end
 	item_lib.return_items(e.self, e.other, e.trade);
 end
