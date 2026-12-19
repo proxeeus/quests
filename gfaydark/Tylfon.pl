@@ -79,12 +79,6 @@ sub EVENT_ITEM {
       quest::faction(316,100); #Tunare's Scouts
       quest::exp(100);
    }
-   elsif (plugin::check_handin(\%itemcount, 54019 => 1)) {
-      quest::emote("scans the note and sizes you up with a look.");
-      quest::say("Very well then, I thank you for assisting us. You have shown great bravery in aiding in this mission. Keep this as a symbol of our friendship.");
-      quest::summonitem(54022);
-      quest::exp(100); 
-   }
    elsif (($gold >= 2) && (plugin::check_handin(\%itemcount, 7007 => 1))) {
       quest::say("Well, well. I didn't think you could do it. Here's your cut and don't be surprised that it's not much because it's your first lesson. Remember. the smaller the operation. the bigger the share, and the richest rogues have the tightest lips.");
       quest::summonitem("7021");
