@@ -12,7 +12,7 @@ sub EVENT_ITEM {
   quest::summonitem(3895);
   quest::exp(5000);
   quest::ding();
-  quest::faction(442,20);
+  quest::faction(443,20); # Brood of Kotiz
   quest::faction(441,10);
  }
  if(($itemcount{3893} == 1)){ #Crusaders of Greenmist (Greenmist Quest 8/8)
@@ -20,7 +20,7 @@ sub EVENT_ITEM {
   quest::summonitem(18320);
   quest::exp(5000);
   quest::ding();
-  quest::faction(442,20);
+  quest::faction(443,20); # Brood of Kotiz
   quest::faction(441,10);
  }
  plugin::return_items(\%itemcount);

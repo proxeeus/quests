@@ -27,7 +27,6 @@ sub EVENT_TIMER {
     quest::settimer("ZoneTime",60);
   }
   if (($timer eq "ZoneTime") && ($zonehour == 6)) {
-    quest::spawn2(84277,0,0,2268,-2828,-74.8,475);
     quest::stoptimer("ZoneTime");
     quest::depop();
   }
@@ -36,7 +35,8 @@ sub EVENT_TIMER {
 sub EVENT_WAYPOINT_ARRIVE{
 	if($wp == 2)
 	{
-		plugin::SetAnim("crouch");
+		quest::stop(); # leave the grid, or the server stands him up again every tick at this last waypoint
+		plugin::SetAnim("kneel");
 	}
 }
 #Submitted by Jim Mills

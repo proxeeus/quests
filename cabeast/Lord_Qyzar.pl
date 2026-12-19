@@ -18,7 +18,6 @@ sub EVENT_SAY {
   }
  elsif($text=~/matter of betrayal/i){ #Test of the Betrayal (Greenmist Quest 5/8)
   quest::say("One of our agents, a hero by the name of Goxnok, has found evidence that the book entitled 'Charasis' has been taken from this temple and is to be delivered to an unknown foe in the Outlands. Go at once to the lower levels of the temple and greet Goxnok. Hurry, before he departs!");
-  quest::spawn2(106301,0,0,-113,1000,-23.9,60);
   }
  elsif($text=~/visceral dagger/i){ #Test of the Hero (Greenmist Quest 6/8)
   quest::say("The visceral dagger was an ancient torturing weapon. I do not know much of it other than that it was forged by a member of the Brood of Kotiz, but that was ages ago. He is surely dust by now.");
@@ -36,8 +35,6 @@ sub EVENT_ITEM {
   quest::faction(441,10);
  }
  elsif(($itemcount{1729} == 1) && ($itemcount{1730} == 1) && ($itemcount{5124} == 1)){ #Test of Betrayal (Greenmist Quest 5/8)
-  quest::say("You disappoint me. I must have the Charasis Tome and its copy along with your zealot khukri.");
-  quest::say("You disappoint me. I must have the Charasis Tome and its copy along with your zealot khukri.");
   quest::say("Congratulations! You are now a true crusader, but there is no time for celebration. We have lost two of our operatives. Crusaders Golin and Fodcod were dispatched to seek out an ancient artifact, the [visceral dagger]. Where they have gone, I do not know. They have been gone far too long. Find them and return the dagger to me with your crusader khukri and you shall be a hero.");
   quest::summonitem(5125);
   quest::givecash("0","0","0","2"); 
@@ -47,7 +44,6 @@ sub EVENT_ITEM {
   quest::faction(441,10);
  }
  elsif(($itemcount{7324} == 1) && ($itemcount{5125} == 1)){ #Test of the Hero (Greenmist Quest 6/8)
-	quest::say("I am saddened by your failure to procure the visceral dagger and your crusader khukri. You are no hero!!");
   quest::emote("gazes in astonishment at the dagger. 'Ahhh!! You have brought the sacred visceral dagger back to the Temple of Terror. Let all be aware that the great $name has returned to Cabilis a hero!! You now wield the weapon of a hero. Hail, $name, hero of the Crusaders of Greenmist.'");
   quest::summonitem(5126);
   quest::givecash("0","0","0","3"); 
