@@ -36,7 +36,7 @@ function event_trade(e)
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 11082, item2 =11086})) then
 		e.self:Emote("fashions the ebon drake scale into a grip on the hilt of the axe and carves some delicate runes into the blade. 'click... wrrrr... an axe for you sir/madam. Click... wrrr.");
 		e.other:Ding();
-		e.other:SummonItem(11078);
+		e.other:SummonItem(11077); -- Plague Warrior Battle Axe
 		e.other:Faction(238,100,0); 	-- Dark reflection
 		e.other:Faction(245,-10,0); 	-- eldritch collective
 		e.other:Faction(255,-10,0); -- gem choppers
