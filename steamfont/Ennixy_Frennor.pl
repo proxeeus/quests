@@ -11,7 +11,7 @@ sub EVENT_SAY {
 		quest::unique_spawn(56150, 0, 0, -836, 1385, -110,0);
 }
   if($text=~/wormwood/i) {
-    quest::say("Wormwood? Why do you want that? OH nevermind. Here! Take it and leave me alone! You're wasting my valuable time!");
+    quest::say("Interested in wormwood, are you? Harvesting and curing wormwood just happens to be one of my specialties. I guarantee that my wormwood has been cured to perfection to fully harness its natural properties. Here, have a sample and, if you like it, I have got plenty more for a reasonable price.");
     quest::summonitem(10265);
   }
 }

@@ -15,7 +15,7 @@ function event_say(e)
 		e.self:Say("Be wary, " .. e.other:GetName() .. ", there are unseen powers within these mines that can destroy the strongest warriors or the wisest seers. Do you find the rust that corrodes the mechanisms around you and the decaying forms that wander [these tunnels pleasing]?");
 	elseif(e.message:findi("these tunnels pleasing")) then
 		e.self:Say("Then perhaps you share the vision of we who have made these mines our home. We are the Dark Reflection and our perceptions have been refined to allow us to see the poisons and disease coursing through every creature's veins and the decay afflicting all forms of matter in Norrath. I can teach you to harness the powers of our divine benefactor if you are [willing to learn] through service to the Dark Reflection.");
-	elseif(e.message:findi("willing to learn")) then
+	elseif(e.message:findi("willing to learn") and e.other:GetFaction(e.self) <= 5) then
 		e.self:Say("Then your first lesson shall be the fulfillment of spreading infection and disease. Some of the best carriers of infectious diseases are rodents. Take this vial containing a slow and painful infection and give it to one of the pregnant giant rodents that can be found outside in the Steamfont Mountains. This way you can spread the disease to not only those creatures which cross the mother's path but also to those who cross the paths of her future offspring. Bring me the empty vial when the task has been completed.");
 		e.other:SummonItem(10262); 	-- vial of infectious disease
 	elseif(e.message:findi("components")) then
@@ -40,7 +40,7 @@ function event_trade(e)
 		e.other:Faction(255,-10,0); -- gem choppers
 		e.other:Faction(240,-10,0); 	-- Deepmuses
 		e.other:AddEXP(100);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 10263})) then -- empty infectious vial
+	elseif(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 10263})) then -- empty infectious vial
 		e.self:Say("I hope you enjoyed the thrill of your first lesson and the awakening of your vision. Now you must prove your utility to our society. Take this airtight container and gather the [components] for another dose of the plague rat disease.");
 		e.other:Ding();
 		e.other:SummonItem(17357); 	-- airtight metal box
@@ -48,16 +48,17 @@ function event_trade(e)
 		e.other:Faction(239,3,0); 	-- the dead
 		e.other:Faction(245,-3,0); 	-- eldritch collective
 		e.other:Faction(255,-3,0); 	-- gem choppers
-		e.other:Faction(429,-3,0); 	-- king ak'anon
+		e.other:Faction(240,-3,0); 	-- Deepmuses
 		e.other:AddEXP(150);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 10266})) then
-		e.self:Say("Ahhh good good. These will be put to fine use creating more disease to spread through the rodents. You have done excellent work in helping to spread the work of the Plague Bringer. Take this Symbol of Initiation as your reward.");
+	elseif(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 10266})) then -- container of infectious reagents
+		e.self:Say("It appears that you truly seek to expand your vision into the Dark Reflection, " .. e.other:GetName() .. ". I grant you the Initiate Symbol of Bertoxxulous!");
 		e.other:SummonItem(1390); 	-- Initiate symbol of Bertoxxulous
 		e.other:Ding();
 		e.other:AddEXP(200);
 		e.other:Faction(245,-3,0); 	-- eldritch collective
 		e.other:Faction(255,-3,0); 	-- gem choppers
 		e.other:Faction(333,-3,0); 	-- king ak'anon
+		e.other:Faction(240,-3,0); 	-- Deepmuses
 		e.other:Faction(238,3,0); 	-- Dark reflection
 		e.other:Faction(239,3,0); 	-- the dead
 	end

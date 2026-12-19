@@ -42,6 +42,7 @@ function event_trade(e)
 		e.other:Faction(239,-5,0);	-- the dead
 		e.other:Faction(255,15,0); 	-- gem choppers
 		e.other:Faction(333,15,0); 	-- king ak'anon
+		e.other:Faction(288,15,0); 	-- Merchants of Ak'Anon
 		e.other:Ding();
 		e.other:AddEXP(100);
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13275, item2 = 13276, item3 = 13277, item4 = 13279})) then
