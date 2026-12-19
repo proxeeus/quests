@@ -16,13 +16,25 @@ function event_say(e)
 	end
 end
 
+-- True if the trade holds the item, without taking it out of the trade.
+local function has_item(trade, item_id)
+	for i = 1, 4 do
+		local inst = trade["item" .. i];
+		if(inst.valid and inst:GetID() == item_id) then
+			return true;
+		end
+	end
+	return false;
+end
+
 function event_trade(e)
 	local item_lib = require("items");
 	if(item_lib.check_turn_in(e.trade, {item1 = 13198, item2 = 13198, item3 = 13198, item4 = 13198})) then -- Turn in 4 scrap metal
 		e.self:Say("Grand!! We always need more scraps to melt down. Here you are then.. Some coins for supporting Ak'Anon and a salvaged item from the scrapyard."); -- text from EverQuest.chm, Scrap Metal
-		-- Rusty weapons, Gnome Glow Rod 12340, Tinmizer's Stupendous Contraption 17033, Earring of Fire Reflection 10303, Small Scarab Helm 2175 (wiki:Scrap_Metal_Quest).
-		-- Rates unknown: the earring and helm are as rare as the Contraption. Tinmizer's Fabulous Compactor (wiki) is not in the items table yet.
-		e.other:SummonItem(eq.ChooseRandom(5013,5013,5013,5014,5014,5014,5015,5015,5015,5016,5016,5016,5019,5019,5019,5020,5020,5020,12340,12340,17033,10303,2175));
+		-- Rusty weapons, Gnome Glow Rod 12340, Tinmizer's Stupendous Contraption 17033, Earring of Fire Reflection 10303, Small Scarab Helm 2175,
+		-- Tinmizer's Fabulous Compactor 17980 for Kozyn Gigglephizz (wiki:Scrap_Metal_Quest; 17980 is added by audit/sql/akanon_tinmizer_compactor.sql).
+		-- Rates unknown: the earring and helm are as rare as the Contraption; the compactor as common as the Glow Rod.
+		e.other:SummonItem(eq.ChooseRandom(5013,5013,5013,5014,5014,5014,5015,5015,5015,5016,5016,5016,5019,5019,5019,5020,5020,5020,12340,12340,17033,10303,2175,17980,17980));
 		e.other:Faction(255,3,0);
 		e.other:Faction(333,3,0);
 		e.other:Faction(288,3,0);
@@ -43,10 +55,10 @@ function event_trade(e)
 		e.self:Say("Double Huzzah!! You are a good friend " .. e.other:GetName() .. ". Now mayhaps I shall find myself a wife. Here pal, the fairy wing. I hope it can give you a great head of hair. You need it.");
 		e.other:SummonItem(12339);
 		e.other:Ding();
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 13216, item2 = 13217})) then
-		e.self:Say("I hear there is one more on the loose. Find him and then I shall pay you.");
-		e.self:Say("Good. The citizens of Ak'Anon are safe from those little critters. They may have injured someone; that is why they were deactivated. Here is something I found in the scrapyard. I hope you can find a purpose for it."); 
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 13216, item2 = 13217})) then -- Duster V and Duster X scraps
+		e.self:Say("Good. The citizens of Ak'Anon are safe from those little critters. They may have injured someone; that is why they were deactivated. Here is something I found in the scrapyard. I hope you can find a purpose for it.");
 		e.other:SummonItem(eq.ChooseRandom(17981, 17981, 6027));
+		e.other:GiveCash(0,7,0,0); -- 7 silver (wiki:Duster_Models)
 		e.other:Faction(255,3,0);
 		e.other:Faction(333,3,0);
 		e.other:Faction(288,3,0);
@@ -54,6 +66,8 @@ function event_trade(e)
 		e.other:Faction(1604,-3,0);
 		e.other:Ding();
 		e.other:AddEXP(1000);
+	elseif(has_item(e.trade, 13216) or has_item(e.trade, 13217)) then -- one Duster scrap alone: kept by the player, returned below
+		e.self:Say("I hear there is one more on the loose. Find him and then I shall pay you."); -- wiki:Duster_Models
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

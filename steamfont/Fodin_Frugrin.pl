@@ -1,6 +1,6 @@
 sub EVENT_SAY { 
   if($text=~/Hail/i){
-    quest::say("Hello. $name. Have you ever peered beyond our little world? Somewhere out there in the vast darkness is a world filled with great technology and adventure. Our people should concentrate on reaching these distant worlds beyond the sparkling skies.");
+    quest::say("Hello $name. Have you ever peered beyond our little world? Somewhere out there in the vast darkness is a world filled with great technology and adventure. Our people should concentrate on reaching these distant worlds beyond the sparkling skies.");
   }
   if($text=~/Larkon sent me/i){
     if($faction <= 4){ # amiable or better
@@ -11,6 +11,10 @@ sub EVENT_SAY {
       quest::say("But I suppose if Larkon sent you that you truly wish to prove yourself, eh? You'll have to get your hands a bit dirty, though. Take this box and fill it with livers from those infected rats. We need them for research. Well go on. You can take a bath when you're done.");
     }
     quest::summonitem(17923); #air tight box (container)
+  }
+  if($text=~/lens/i){ # Telescope Lenses (EverQuest.chm, Telescope Lens page)
+    quest::say("Spare Telescopic Lens?? I am sorry but I don't have any spares right now.. Oh wait!! I do. Here you are my friend. Careful with that. They are very rare.");
+    quest::summonitem(13277); # Telescope Lens (Fodin's)
   }
 }
 #END of FILE Zone:steamfont  ID:56124 -- Fodin_Frugrin 

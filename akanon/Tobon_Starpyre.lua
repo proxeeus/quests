@@ -32,6 +32,37 @@ function event_say(e)
 	end
 end
 
+-- The wanted items are in the trade, checked on a copy so the trade itself is left as it is.
+local function has_items(trade, wanted)
+	local copy = {};
+	for key, value in pairs(trade) do
+		copy[key] = value;
+	end
+	return require("items").check_turn_in(copy, wanted);
+end
+
+-- Hand back the whole trade, so return_items doesn't add its line for each item.
+local function give_back(e)
+	for i = 1, 4 do
+		local inst = e.trade["item" .. i];
+		if(inst.valid) then
+			e.other:PushItemOnCursor(inst);
+			e.trade["item" .. i] = ItemInst();
+		end
+	end
+end
+
+local lenses = {item1 = 13275, item2 = 13276, item3 = 13277, item4 = 13279}; -- Trudo's, Bidl's, Fodin's and Phiz's lens
+
+local function has_a_lens(trade)
+	for _, id in ipairs({13275, 13276, 13277, 13279}) do
+		if(has_items(trade, {item1 = id})) then
+			return true;
+		end
+	end
+	return false;
+end
+
 function event_trade(e)
 	local item_lib = require("items");
 	if(item_lib.check_turn_in(e.trade, {item1 = 18774})) then -- Registration Letter
@@ -45,12 +76,25 @@ function event_trade(e)
 		e.other:Faction(288,15,0); 	-- Merchants of Ak'Anon
 		e.other:Ding();
 		e.other:AddEXP(100);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 13275, item2 = 13276, item3 = 13277, item4 = 13279})) then
+	elseif(e.other:GetFaction(e.self) > 4 and has_items(e.trade, lenses)) then -- all four lenses, below amiable (wiki Telescope_Lenses)
+		-- PLACEHOLDER: no source gives his refusal; this is Larkon's line for the same case.
+		e.self:Say("I do not know you well enough to share the knowledge of the Collective. Prove your worth to the Library first.");
+		give_back(e);
+	elseif(item_lib.check_turn_in(e.trade, lenses)) then -- all four lenses, amiable or better
 		e.self:Say("Thank you for your work. I heard news of the troubles you encountered. Besides these troubles you still completed your mission. We are grateful. And as I once stated, your reward awaits.");
-		e.other:SummonItem(eq.ChooseRandom(15380,15477,15656));
+		e.other:SummonItem(eq.ChooseRandom(15380,15477,15656)); -- Spell: Column of Frost, Fire Bolt or Shock of Ice
 		e.other:Ding();
 		e.other:AddEXP(500);
 		e.other:GiveCash(0,0,0,1);
+		-- Directions from the wiki and EverQuest.chm; the amounts are Larkon's, since no source gives them.
+		e.other:Faction(245,10,0); 	-- eldritch collective
+		e.other:Faction(255,10,0); 	-- gem choppers
+		e.other:Faction(333,10,0); 	-- king ak'anon
+		e.other:Faction(238,-30,0); 	-- dark reflection
+		e.other:Faction(239,-30,0); 	-- the dead
+	elseif(has_a_lens(e.trade)) then -- some of the lenses only (EverQuest.chm, Telescope Lens page)
+		e.self:Say("What is this?!! There are four lenses. I need them all.");
+		give_back(e);
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end
