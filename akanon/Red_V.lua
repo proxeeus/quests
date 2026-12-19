@@ -1,5 +1,5 @@
 function event_death_complete(e)
-	e.self:Say("This unit is disabled. Red 5 fragment forfeited.");
+	e.self:Say("Unit will cease to function. All remaining parts of Red 5 blackbox live on. Red 5 blackbox incomplete.");
 end
 
 function event_combat(e)
