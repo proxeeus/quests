@@ -23,26 +23,9 @@ sub EVENT_SAY {
 } 
 
 sub EVENT_ITEM {
-  $makepoison = $client->GetSkill(56);
-  if ($faction <= 2 && $makepoison >= 278) {
-    if (plugin::check_handin(\%itemcount, 24072 => 1)) {
-      quest::say("Great! Looks like everything is here! Hopefully Master Hanns won't send me to Steamfront now, I have a really bad feeling about that assignment. Here take this Seal, it was dropped by that dark stranger. It glows with a dark power I just don't understand. Be wary of further sightings of that dark assassin.");
-      quest::summonitem(24073);
-      quest::exp(200000);
-      quest::faction(223,20); # Circle Of Unseen Hands
-      quest::faction(291,-20); # Merchants of Qeynos
-      quest::faction(230,20); # Corrupt Qeynos Guards
-      quest::faction(262,-20); # Guards of Qeynos
-      quest::faction(273,20); # Kane Bayle
-      quest::depop_withtimer();
-    }
-    else {
-      plugin::return_items(\%itemcount);
-    }
-  }
-  else {
-    quest::say("Go away! We don't have time for the likes of you.");
-  }
+  # The hand-in of 24072 (Make Poison 278) for the Grandmaster Assassin's Seal (24073, Summon Coffin Bottles) is
+  # removed: a later rogue quest whose spell the 2001 client doesn't have. Spell audit, 2026-12-20.
+  plugin::return_items(\%itemcount);
 }
 sub EVENT_COMBAT {
   if ($combat_state == 1) {

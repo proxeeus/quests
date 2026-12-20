@@ -28,12 +28,9 @@ function event_trade(e)
 		e.other:Faction(404,10,0);
 		e.other:SummonItem(10603);
 		e.other:AddEXP(50000);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 54008,item2 = 54007})) then -- A Dimly Glowing Ring, Note to Stofo
-		e.self:Emote("scans the note quickly and gasps. Hardly glancing at you, he begins examining the ring, tearing through notes and books scattered about his dark room. As he pores over a scroll of parchment covered in strange texts his eyes light up, 'Yes, yes this is it! Ofala really found something quite remarkable in this one! Watch my friend.' The slim Erudite slips the ring onto his finger and the gem begins to throb, Stofo seems to draw the power into himself for a moment then carefully places the ring back onto his desk. He closes his eyes a moment then turns to you, the darkness in his eyes almost lends fear for a moment before he smiles. 'Thank you my friend, this stone is very dangerous, but I believe that I have accessed the powers within me through it. Take these words and use them well, perhaps the power shall work for you as well, and please tell my dear sister hello.'");
-		e.other:Ding();
-		e.other:SummonItem(59016); -- Spell: Scryer's Trespass
-		e.other:AddEXP(1750000);
 	end
+	-- The Dimly Glowing Ring and Note to Stofo (54008, 54007) hand-in for Spell: Scryer's Trespass (59016) is removed:
+	-- a later quest whose spell the 2001 client doesn't have. Spell audit, 2026-12-20.
 	item_lib.return_items(e.self, e.other, e.trade);
 end
 

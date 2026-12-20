@@ -40,18 +40,8 @@ sub EVENT_ITEM {
 		quest::ding();
 		quest::givecash(0,8,0,0);
 	}
-	elsif(plugin::check_handin(\%itemcount,31492 => 1)){
-		quest::say("It is true that the return of Marnek could create difficulties for us, especially if this has the blessing of Solusek Ro himself. Therefore, I command you to deliver to me any further information you uncover regarding the plans of the Burning Dead, and likewise I order you to return here at my bidding for further instructions in this matter. Now, begone.");
-		quest::summonitem(31496);
-		quest::faction(239,1);
-		quest::faction(303,1);
-		quest::faction(278,-3);
-		quest::faction(275,-3);
-		quest::faction(245,-3);
-		quest::faction(1522,-3);
-		quest::exp(6400);
-		quest::ding();
-	}
+	# The Ghostly Bridle (31492) hand-in for the Bridle of Sir Ariam (31496, Summon Horse) is removed: a later
+	# horse quest whose spell the 2001 client doesn't have. Spell audit, 2026-12-20.
 	elsif(plugin::check_handin(\%itemcount,18758 => 1)){ #Tattered Note
 		quest::say("Just what I need in this outfit, another waste of flesh. Here, put this on. Go bother Talorial for a while - I'm sure he has some menial task for you. Return to me when you have become more experienced in our art, I will be able to further instruct you on how to progress through your early ranks, as well as in some of the various [trades] you will have available to you. You'd better prove yourself of value to me. I hear I can get a few plat for the skull of an idiot on the black market, and I could make a fortune from your type. Now, get outta here!");
 		quest::ding();

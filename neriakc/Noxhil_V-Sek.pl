@@ -48,10 +48,9 @@ sub EVENT_ITEM {
 		quest::faction(245,-10); #Eldritch Collective
 		quest::faction(1522,-10); #Primordial Malice
 		quest::exp(17150);#5% level 8 experience, comments on alla's suggest the reward is this much.
-		#Lesser summon corpse was not in the game when I played, and not one of the rewards.
-		#However, it is a level 12 necro spell now, and I have no clue if it was added to the
-		#list of rewards on live, so I'm adding it for completeness. -Kilelen
-		quest::summonitem(quest::ChooseRandom(15035, 15362, 15445, 28216));#Random level 12 Necromancer spell (Bind Affinity, Convoke Shadow, Lifedraw, Lesser Summon Corpse
+		#Lesser summon corpse was not in the game when I played, and not one of the rewards. -Kilelen
+		#It is a later spell the 2001 client doesn't have, so it is out of the list again (spell audit, 2026-12-20).
+		quest::summonitem(quest::ChooseRandom(15035, 15362, 15445));#Random level 12 Necromancer spell (Bind Affinity, Convoke Shadow, Lifedraw)
 	}
   plugin::return_items(\%itemcount);
 }#END of FILE Zone:neriakc  ID:42042 -- Noxhil_V`Sek 
