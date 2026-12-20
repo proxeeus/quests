@@ -34,11 +34,13 @@ sub EVENT_SAY {
     quest::stoptimer(10);
     quest::stoptimer(11);
     quest::stoptimer(12);
+    quest::stoptimer(13);
     quest::stoptimer(100);
     quest::settimer(100,40); # Get the conversation out the way in 40s, or depop
   }
   if($text=~/talon southpaw/i) {
     quest::say("Master Talon Southpaw!! He was my master. Dead, he became. Off to the elements. I keep his special hand with me. Perhaps I should have it returned. Maybe I shall find a young adventurer to [return the hand to Cabilis].");
+    quest::stoptimer($_) for (10, 11, 12, 13); # stop the dance, or timer 13 depops it mid-talk
     quest::stoptimer(100);
     quest::settimer(100,30); # Get the conversation out the way in 30s, or depop
   }

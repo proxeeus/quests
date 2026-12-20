@@ -24,7 +24,8 @@ sub EVENT_SAY {
 sub EVENT_ITEM {
   my $cash = $copper + $silver * 10 + $gold * 100 + $platinum * 1000;
 
-  if (($cash >= 1000000) && plugin::check_handin(\%itemcount, 22815=> 1)) { #Check for 10000 gold
+  # The shield needs apprehensive or better (wiki:Lodizal_Shell_Shield_Quest) and 10000 gold.
+  if ($faction <= 6 && $cash >= 1000000 && plugin::check_handin(\%itemcount, 22815 => 1)) {
     quest::emote("skillfully crafts the section of Lodizal's shell into the shape of a shield. He then attaches sturdy cured walrus hide leather straps to the inner side of the shield and inscribes intricate glowing runes on the shield's face. When he is finished, he hands you the shield and claps loudly.");
     quest::summonitem(22816);
     quest::exp(150000);
@@ -32,10 +33,11 @@ sub EVENT_ITEM {
     quest::faction(431, -60);
   }
   else {
+    # Items first: givecash sets Stop_Return, which would make return_items keep them.
+    plugin::return_items(\%itemcount);
     if ($cash) {
       quest::say("Sorry stranger, but that is not enough to barter with.");
       quest::givecash($copper, $silver, $gold, $platinum);
     }
-    plugin::return_items(\%itemcount);
   }
 }

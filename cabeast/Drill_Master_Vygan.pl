@@ -20,7 +20,7 @@ sub EVENT_SAY {
 	if ($text=~/upgrade the partisan pike/i) {
 		quest::say("It seems as though a traitor is among our people. Someone has smuggled shackle keys to the slaves. The froglok slaves have been escaping into the swamplands and there we can hear the whistle of their contact who escorts them to freedom. We must put a stop to this! I desire three things. Your partisan pike, the head of the Iksar traitor and the whistle of the escort. Bring these to me and I shall give you the militia pike.");
 	}
-	if ($text=~/what geozite tool/i) {
+	if ($text=~/geozite tool/i && $text!~/want a geozite tool/i) {
 		quest::say("The Geozite Tool is used to sharpen the pikes of the Legion of Cabilis. Only it can produce the serrated edges necessary for these deadly weapons. They are not handed out to just any broodling. The tool is only given to warriors who serve the legion. Do you [want a geozite tool]?");
 	}
 	if ($text=~/want a geozite tool/i) {
@@ -80,6 +80,7 @@ sub EVENT_ITEM {
 	}
 	elsif (plugin::check_handin(\%itemcount, 5135 =>1 )) {
 		quest::say("Ah, I have heard much of your deeds as of late $name, but there is still much to be [done].");
+		quest::summonitem(5135); #Legionnaire's Mancatcher
 	}
 	elsif (plugin::check_handin(\%itemcount, 48006 =>1 )) {
 		quest::say("Hmm. . . even if the writing wasn't as smudged as it is, I still would not be able to decipher the hidden message. You must now take this and find someone with the ability to read it. I hear there is such a person on patrol but I cannot recall where.");

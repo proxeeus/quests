@@ -7,13 +7,16 @@
 # Necro skull cap 5, returns A metal key, you have to give it to Tin Banker Assistant
 
 sub EVENT_ITEM {
+  # Level 20 is needed (wiki, era guide); refuse before anything is taken
+  if ($ulevel < 20) {
+    plugin::return_items(\%itemcount);
+    return;
+  }
   if (plugin::check_handin(\%itemcount, 12848 => 1, 12850 => 1, 12851 => 1, 12610 => 1)) {
-    if ($ulevel > 20) {
-      quest::summonitem(12849); # Item: Metal Key
-		quest::exp(500);
-		quest::ding();
-		quest::emote("takes your hand and guides it into his ribcage. You feel something odd. It is a metal key!!");
-    }
+    quest::summonitem(12849); # Item: Metal Key
+    quest::exp(500);
+    quest::ding();
+    quest::emote("takes your hand and guides it into his ribcage. You feel something odd. It is a metal key!!");
   }
   elsif (plugin::check_handin(\%itemcount, 12848 => 1)) {
     quest::emote("stops working and begins to open his creaking jaw.");

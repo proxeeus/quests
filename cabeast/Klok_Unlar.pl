@@ -13,6 +13,7 @@ sub EVENT_ITEM {
     quest::say("Wait! What is this? A device of some kind? It looks kind of like some sort of lockpick. BUGRIN!! Get in here and answer some questions at once!!");
     quest::spawn2(106137,0,0,120,563,4, -1); 
   }
+  plugin::return_items(\%itemcount);
 }
 #END of FILE Zone:cabeast  ID:3051 -- Klok_Unlar 
 

@@ -22,13 +22,14 @@ sub EVENT_ITEM {
     my $itemid = quest::ChooseRandom(10036, 22503, 16976, 10037, 10033, 10049, 10031, 10053, 10035, 10051, 10034, 10050, 10032, 10048);
     quest::summonitem($itemid);
   }
-  elsif (plugin::check_handin(\%itemcount, 30068 => 1)) { # Bulthar Herdmaster Tusk
-    quest::say("Such wasteful creatures the Bulthar are. It is a shame they are not intelligent enough to realize the harm they do to the very oceans that sustain them.");
+  # Trunks need indifferent or better (wiki:Bulthar_Trunks); refused trunks come back through return_items.
+  elsif ($faction <= 5 && plugin::check_handin(\%itemcount, 30068 => 1)) { # Herd Leaders Trunk
+    quest::say("With the Bulthar herd leader dead we can hope that they will move on to less occupied waters.");
     quest::faction(432, 30);
     quest::faction(431, -60);
     quest::summonitem(22817);
   }
-  elsif (plugin::check_handin(\%itemcount, 30067 => 2)) { # Regular Bulthar Tusks
+  elsif ($faction <= 5 && plugin::check_handin(\%itemcount, 30067 => 2)) { # Bulthar Trunks
     quest::say("Such wasteful creatures the Bulthar are. It is a shame they are not intelligent enough to realize the harm they do to the very oceans that sustain them.");
     quest::faction(432, 30);
     quest::faction(431, -60);

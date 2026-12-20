@@ -15,7 +15,7 @@ quest::say("Yes. You need to know the weapons required. Fill the pack with javel
  if ($text=~/footman moglok/i) {
    quest::say("My dear friend, Warlord Hikyg of the Swamp Gate has encountered some difficulty with a Trooper Moglok. He requested that I find a brave soldier to take charge of the situation. Are you willing to [assist Warlord Hikyg]?");
  }
- if ($text=~/assist warlord kikyg/i) {
+ if ($text=~/assist warlord hikyg/i) {
    quest::say("Good. Take this note to Footman Moglok of the swamp garrison. He shall instruct you on your mission.");
    quest::summonitem(18234);
  }

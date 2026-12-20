@@ -9,7 +9,9 @@ sub EVENT_SAY {
   }
 }
 sub EVENT_ITEM {
-  if(plugin::check_handin(\%itemcount,12466=>3) && $gold>=5) {
+  my $cash = $copper + 10 * $silver + 100 * $gold + 1000 * $platinum;
+  # Fee first: check_handin removes the scales, so they must stay in %itemcount to be returned when the fee is short.
+  if($cash >= 500 && plugin::check_handin(\%itemcount, 12466 => 3)) { # 5 gold, or any coins worth as much
     quest::emote("quickly inserts the scales into a half finished coif and hands you the coif. 'I am afraid that is not enough and I cannot possibly complete the task while on duty. You must go and find an additional three Scaled Wolf Scales and take them, along with the Unfinished Coif, to the nearest forge and complete the smithing yourself. I hope you are a blacksmith.'");
     quest::summonitem(12468);
   }

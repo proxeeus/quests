@@ -47,7 +47,7 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-  if($gold == 5) {
+  if($copper + 10 * $silver + 100 * $gold + 1000 * $platinum == 500) { # 5 gold, or any coins worth the same
     quest::emote("flings the coins into the air and they all fall neatly into his oversized coin pouch. <Tink, tink, tink, tink, TINK!!>");
     quest::say("Gaze upon my awsome powers of the arcane!! You, a simple $race, shall see my power. Allakabam!!");
     quest::spawn2("96352","0","0","3111","5738","7","187.0");

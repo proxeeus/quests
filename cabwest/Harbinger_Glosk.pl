@@ -15,7 +15,7 @@ sub EVENT_SAY {
 		quest::emote("halts his chanting.");
 		quest::say("You dare to interrupt me? You had best have a good reason. I care not for small talk.");
 	}
-	if ($text=~/new revenant/i) {
+	if ($text=~/new revenant/i && $faction <= 3) { # kindly or better with Brood of Kotiz (wiki)
 		quest::emote("ceases in his chanting and gazes into your mind. 'Yes. You are. You shall do as I command. Take this. It is incomplete and must be ready for the emperor within the half season. You must find the [Four Missing Gems]. When you have them, then you will have to Quest for the [Grand Forge of Dalnir]. Within it's fire, all shall combine. Return the Sceptre to me with your Revenant Skullcap. Go.'"); 
 		quest::summonitem(12873); #Unfinished Sceptre
 	}

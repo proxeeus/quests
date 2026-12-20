@@ -19,10 +19,14 @@ My time is precious, my talent supreme... 30 Gold is my price and also provide m
 }
 
 sub EVENT_ITEM {
-  if(($itemcount{13260} == 3) && ($gold == 30)) {
+  my $paid = $platinum * 1000 + $gold * 100 + $silver * 10 + $copper;
+  my $sold = 0;
+  if ($paid == 3000 && plugin::check_handin(\%itemcount, 13260 => 3)) {
     quest::emote("looks over his shoulder and then to and fro.");
     quest::say("Eh, you didn't get this from meh.");
-    quest::summonitem(14032);
+    quest::summonitem(14024); # Giant Wasp Venom
+    quest::exp(100); # P2002 value
+    $sold = 1;
   }
   if (plugin::check_handin(\%itemcount, 18955 => 1)) {
     quest::say("So Lon has sworn allegiance to a temple. What a fool, but he is a skilled fool. My word is my bond and if he asks for the gem, then so be it. Unfortunately I traded it for a much-needed axe. It was in the middle of a dungeon and... well, that is a long story. If you want to get the gem, take this axe back to the [one who once owned it].");
@@ -30,6 +34,9 @@ sub EVENT_ITEM {
     quest::summonitem(12366);
   }
   plugin::return_items(\%itemcount);
+  if ($paid > 0 && !$sold) {
+    quest::givecash($copper, $silver, $gold, $platinum);
+  }
 }
 
 # EOF

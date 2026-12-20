@@ -59,4 +59,5 @@ sub EVENT_ITEM
 		quest::summonitem(18073);
 		quest::exp(2000);
 	}
+	plugin::return_items(\%itemcount);
 }
