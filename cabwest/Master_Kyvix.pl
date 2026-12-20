@@ -2,7 +2,7 @@ sub EVENT_SAY {
   if($text=~/hail/i) {
     quest::say("Quite busy!! Quite busy!! Things must be done. [New components] to be collected!!");
   }
-  if($text=~/hail/i && plugin::check_hasitem($client, 4246)) {
+  if($text=~/hail/i && plugin::check_hasitem($client, 4264)) { # Occultist Skullcap
     quest::say("So you are expecting to earn your way to rank of revenant, eh? You shall when I have the base and stem of the candle your occultist skullcap.");
   }
   if($text=~/new components/i) {
@@ -38,7 +38,7 @@ sub EVENT_ITEM {
     quest::faction(441,20); # Faction: Legion of Cabilis
     quest::faction(443,20); # Faction: Brood of Kotiz
   }
-  if (plugin::check_handin(\%itemcount, 12853 => 1, 12852 => 1, 4264 => 1 )) { 
+  if ($faction <= 4 && plugin::check_handin(\%itemcount, 12853 => 1, 12852 => 1, 4264 => 1)) { # amiable or better with Brood of Kotiz (wiki: high amiable)
 #Stem of Candlestick, Foot of Candlestick, occultist skullcap
     quest::emote("grabs the candle parts and puts them in an odd pouch, then takes your cap which disintegrates in his palm. He hands you another cap.");
     quest::say("Welcome, Revenant $name. You have done well. The Harbinger awaits you. He seeks a [new revenant].");

@@ -17,8 +17,9 @@ sub EVENT_SAY
     quest::faction( 442,3 );
     quest::faction( 444,3 );
     quest::faction( 445,3 );
-   
+
   }
+  plugin::return_items(\%itemcount);
 }
 
 sub EVENT_COMBAT

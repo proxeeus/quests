@@ -23,6 +23,7 @@ sub EVENT_ITEM {
   quest::ding();
   quest::faction(444,20);
   quest::faction(441,10);
+  quest::depop_withtimer(); # he darts into the darkness; the spawn point keeps its respawn
  }
  plugin::return_items(\%itemcount);
 }

@@ -25,6 +25,7 @@ sub EVENT_ITEM {
 	quest::faction(441,20);
     quest::faction(443,20);
   }
+  plugin::return_items(\%itemcount);
 }
 #END of FILE Zone:cabwest  ID:2846 -- Jondin 
 

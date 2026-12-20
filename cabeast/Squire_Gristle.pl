@@ -18,6 +18,8 @@ sub EVENT_ITEM {
   quest::emote("takes the bag and tome from you and in return gives you the item that you have been thinking of all of this time.");
   quest::say("Lucky you. You have earned a second chance. Praise Cazic-Thule!");
   quest::summonitem(5120);
+  quest::faction(440,2); #Cabilis Residents
+  quest::faction(441,2); #Legion of Cabilis
   quest::ding();
  }
   plugin::return_items(\%itemcount);

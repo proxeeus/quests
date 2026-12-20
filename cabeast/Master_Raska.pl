@@ -5,6 +5,9 @@ sub EVENT_SAY {
   elsif($text=~/whiff/i){
     quest::say("A whiff is the sound of a tail striking air. A whiff is you. Inexperienced. I can help you, if you want to earn the [second shackle].");
   }
+  elsif($text=~/second shackle/i && $faction > 4){ # Swift Tails below amiable (wiki: "need Amiable faction or higher")
+    quest::say("You have not yet proven yourself to the Swift Tails."); # PLACEHOLDER: no source for the refusal text
+  }
   elsif($text=~/second shackle/i){
     quest::say("Then you shall perform the first rite. Take this pack. To the Outlands you will go. You will fill and combine the pack with one of each of the following: goblin scout beads, a large scorpion pincer, a froglok skipper skipping stone, and a sabertooth cub canine. Bring these to me and you shall prove yourself a monk.");
     quest::summonitem(17026);
@@ -24,6 +27,7 @@ sub EVENT_ITEM {
  if(plugin::check_handin(\%itemcount, 12427 => 1)){
   quest::say("You have succeeded, young $name! You have proven yourself a skilled monk. You will now wear the shackle of clay. You will now be required to increase your intensity of training in hopes that you may soon be able to earn your [shackle of stone].");
   quest::summonitem(4191);
+  quest::givecash(0,0,4,0); # 4 gold, from the wiki
   quest::exp(5000);
   quest::ding();
   quest::faction(444,20);
@@ -35,6 +39,7 @@ sub EVENT_ITEM {
 	quest::say("You will get nothing until I hold two bandit masks and the shackles of dust and clay.");
   quest::say("You have done supremely, $name. You have earned your shackle of stone. Mistress Niska will now help you on your way to earning the shackle of rock. May the elements guide you to the next rung.");
   quest::summonitem(4192);
+  quest::givecash(0,0,3,0); # 3 gold, from the wiki
   quest::exp(10000);
   quest::ding();
   quest::faction(444,20);

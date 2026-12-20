@@ -3,7 +3,7 @@ sub EVENT_SAY {
   quest::settimer(1, 1);
    quest::emote("bows with elegance and grace. You can see her arms rippling with muscles. 'Greetings. We are the Swifttails. We are the harnessers of the elements. We are the tails of discipline. To achieve rebirth into our caste is a great honor indeed. We can be identified by our adornments. You should display that which we have given you to adorn your arms with pride. You do have your bracer, correct?'");
   }
-  elsif($text=~/i don't/i){
+  elsif($text=~/i don't|do not|^no\b/i){
    quest::emote("hisses at you. 'You dare disgrace us? If you have truely lost the marking of our caste, you will need to take this note and speak to the Toilmaster immediately. Read it on the way and praise the will of Cazic-Thule.'");
    quest::summonitem(18271);
   }
@@ -56,6 +56,7 @@ sub EVENT_ITEM {
   quest::say("This is not all. Bring me the item this caste seeks and the shackles of stone and rock.");
   quest::say("Very good!! Here is your Shackle of Copper. The Emperor shall be pleased that I, Mistress Niska, have slain the outlander. Do you have some time? I need someone to be my [personal courier]. Will you?");
   quest::summonitem(4194);
+  quest::givecash(0,0,15,0); # 15 gold, from the wiki
   quest::exp(40000);
   quest::ding();
   quest::faction(444,20);
@@ -81,6 +82,8 @@ sub EVENT_ITEM {
     quest::emote("takes the bag and tome from you and in return gives you the item that you have been thinking of all this time");
     quest::say("Lucky you. You have earned a second chance. Praise Cazic-Thule!");
     quest::summonitem(4190);
+    quest::faction(441,2); #Legion of Cabilis
+    quest::faction(444,2); #Swift Tails
   }
   #do all other handins first with plugin, then let it do disciplines
   plugin::try_tome_handins(\%itemcount, $class, 'Monk');

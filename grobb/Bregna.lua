@@ -1,5 +1,4 @@
 -- Bregna's Big Mistake
--- Aid Garuuk
 -- Converted to .lua by Speedz
 -- added saylink by robregen
 
@@ -24,11 +23,6 @@ function event_trade(e)
 		e.other:SummonItem(12212);
 		e.other:Ding();
 		e.other:AddEXP(100);
-	elseif (item_lib.check_turn_in(e.trade, {item1 = 26632, item2 = 26640, item3 = 29921, item4 = 26662})) then -- Aid Garuuk
-		e.self:Say("Ere. take dis back to Garuuk, K.");
-		e.other:SummonItem(28740);
-		e.other:Ding();
-		e.other:AddEXP(10000);
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

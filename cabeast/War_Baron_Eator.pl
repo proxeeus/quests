@@ -31,9 +31,6 @@ sub EVENT_ITEM {
   quest::faction(441,10);
  }
      if (plugin::check_handin(\%itemcount, 12899 =>1, 12898 =>1, 12896 =>1, 5132 =>1 )) {
-	 quest::emote("shines a bright smile which quickly fades to a frown. 'The memory is not complete. ..sniff, sniff.. A reward for my memory and your footman's pike.'");
-	 quest::emote("shines a bright smile which quickly fades to a frown. 'The memory is not complete. ..sniff, sniff.. A reward for my memory and your footman's pike.'");
-	 quest::emote("shines a bright smile which quickly fades to a frown. 'The memory is not complete. ..sniff, sniff.. A reward for my memory and your footman's pike.'");
   quest::emote("gulps down a wad of phlegm. 'My memory has returned! $name! You are no footman. I grant you the rank of soldier. Go and forge your weapon. Do not return to me until you become a [brave trooper of the empire]. In the meantime, report back to Drill Master Kyg about Footman Moglok.'");
   quest::summonitem(12476);
   quest::faction( 440,2);
@@ -45,9 +42,6 @@ sub EVENT_ITEM {
    quest::exp(800);
 }
 if (plugin::check_handin(\%itemcount, 18073 => 1, 18072 => 1, 18074 => 1, 5134 => 1 )) {
-	quest::say("I await three letters of recommendation and your trooper pike.");
-	quest::say("I await three letters of recommendation and your trooper pike.");
-	quest::say("I await three letters of recommendation and your trooper pike.");
    quest::emote("takes away your pike and hands you plans not for a pike head, but for the crown of another polearm. 'It is time to wield the weapon of a [true warrior of the legion]. You have done well, Legionnaire $name!'");
   quest::summonitem(12478);
   quest::faction( 440,2);
