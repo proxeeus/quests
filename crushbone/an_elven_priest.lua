@@ -17,6 +17,15 @@ function event_trade(e)
 		e.other:SummonItem(6305);
 		e.other:Ding();
 		e.other:AddEXP(10000);
+	else
+		for i = 1, 4 do
+			local inst = e.trade["item" .. i];
+			if(inst.valid and (inst:GetID() == 6315 or inst:GetID() == 1900)) then -- only one of mace and cloth
+				e.self:Say("Have you the other item I require?");
+				item_lib.return_items(e.self, e.other, e.trade, 0); -- 0: without the "no need for this" line (false doesn't turn it off)
+				return;
+			end
+		end
 	end
 	item_lib.return_items(e.self, e.other, e.trade);
 end

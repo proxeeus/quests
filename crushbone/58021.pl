@@ -24,7 +24,7 @@ sub EVENT_ITEM{
     quest::faction(312,10);
     quest::faction(322,10);
     quest::faction(290,10);
-    quest::depop();
+    quest::depop_withtimer();
   }
   
   #Taskmaster earring
@@ -33,7 +33,7 @@ sub EVENT_ITEM{
     quest::summonitem(18905);
      quest::ding(); quest::exp(15000);
     
-    quest::depop();
+    quest::depop_withtimer();
   }
 }
 
