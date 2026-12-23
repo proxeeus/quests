@@ -14,7 +14,8 @@ sub EVENT_COMBAT {
 
 sub EVENT_DEATH {
   quest::say("You have run me through! Beware the Pirates of Gunthak.. They will avenge me.. Unngh!!");
-  quest::spawn2(69149,0,0,-5386.8,783.0,12.9,331.6);
+  # Where he falls, and only one at a time.
+  quest::unique_spawn(69149,0,0,$npc->GetX(),$npc->GetY(),$npc->GetZ(),$npc->GetHeading());
 }
 
 sub EVENT_DEATH_COMPLETE {

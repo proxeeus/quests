@@ -3,9 +3,13 @@
 # Ocean of Tears
 # Aramid September 2006
 
+sub EVENT_SPAWN {
+  # Five minutes from the kill, hailed or not.
+  quest::settimer("depop",300);
+}
+
 sub EVENT_SAY {
  if($text=~/hail/i) {
-  quest::settimer("depop",320);
   quest::say("Did you take this person's life, $class?");
   }
  if($text=~/yes/i) {
