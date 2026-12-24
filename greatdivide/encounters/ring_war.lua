@@ -90,11 +90,44 @@ local victory_posts = {
 	[118175] = { x =  -7, y = -788, z = 51, h = 230 },	-- Garadain_Glacierbane
 };
 
+-- How close the owner of a bot must be to Aldikar to get the orders from him, after ^ring summon.
+local orders_range = 100;
+
+-- A bot with a ring contract can start the war too (^ring summon, zone/bot_events.cpp in the server). It has no
+-- Declaration of War to hand in: the server leaves the bot (contract_bot) and its owner (contract_owner) on Sentry
+-- Badain and signals him. From then on ringtenmaster keeps them as war_bot and war_owner, and the server reads
+-- war_bot when Narandi dies: only that bot gets its ring. A war started by a hand-in has neither.
+function Set_War_Bot(bot_id, owner_id)
+	local master = eq.get_entity_list():GetNPCByNPCTypeID(118170);
+	if(not master.valid) then
+		return;
+	end
+
+	if(bot_id == nil) then
+		master:DeleteEntityVariable("war_bot");
+		master:DeleteEntityVariable("war_owner");
+	else
+		master:SetEntityVariable("war_bot", bot_id);
+		master:SetEntityVariable("war_owner", owner_id);
+	end
+end
+
+-- The character id of the player whose bot started this war; nil if it was started by a hand-in.
+function War_Owner_ID()
+	local master = eq.get_entity_list():GetNPCByNPCTypeID(118170);
+	if(master.valid) then
+		return tonumber(master:GetEntityVariable("war_owner"));
+	end
+	return nil;
+end
+
 -- Fail_Event is triggered when 
 -- Aldikar dies
 -- and/or
 -- any Kromrif reaches its last checkpoint.
 function Fail_Event()
+
+	Set_War_Bot(nil);	-- the bot can start another war for its ring
 
 	-- Signal warlost to despawn thurgadina and spawn Coldain corpses
 	eq.signal(118213, 1);
@@ -134,6 +167,8 @@ end
 -- Stop_Event is the "technical" function  formally stopping the event (different from a Loss)
 -- It's the final routine to be called when the entire event is over, regardless of player outcome.
 function Stop_Event()
+	Set_War_Bot(nil);
+
 	-- Condition 1 is the general mobs in the zone
 	eq.spawn_condition("greatdivide", 0, 1, 1);
 	eq.spawn_condition("greatdivide", 0, 2, 0);
@@ -440,6 +475,9 @@ function Seneschal_Signal(e)
 		e.self:Say("Lastly, Corbin will hide his men in the worm caves to the south, call on him for a surprise attack. Remember where these men are stationed, outlander. Should they call out for help you may wish to send some of your people to aid them.");
 		e.self:Say("The leader of this invasion is a powerful Kromrif named Narandi. Rumor has it that he is more powerful than any ten of his peers. He must fall. When he is slain you must show his head and the ninth ring to me.");
 		e.self:Say("Scout Zrelik here will follow you and serve as your herald. He will relay your orders to the troops. Show me your ninth ring now to verify your identity and I will give you the orders to memorize.");
+		if(War_Owner_ID() ~= nil) then	-- the bot has shown its ring: its owner gets the orders
+			eq.set_timer('contract_orders', 5000);
+		end
 	elseif(e.signal == 20) then
 		e.self:Shout("You'll be begging Brell for forgiveness by the day's end, vile beast!");
 		eq.signal(118126, 21);	-- Banter with Narandi
@@ -459,6 +497,37 @@ function Seneschal_Signal(e)
 	end
 end
 
+function Give_Orders(e, player)
+	player:SummonItem(18511);	-- Orders of Engagement
+	e.self:Say("Commit these orders to memory, "..player:GetName()..", have them ready to speak at a moment's notice. When you are finished memorizing, repeat them to me. Tell your soldiers to prepare themselves. When the orders are handed to Zrelik we will take up our positions.");
+end
+
+-- After ^ring summon: the orders for the bot's owner, as soon as they are at the council.
+function Seneschal_Timer(e)
+	if(e.timer == 'contract_orders') then
+		local owner_id = War_Owner_ID();
+		if(pre_event == false or owner_id == nil) then
+			eq.stop_timer(e.timer);
+			return;
+		end
+
+		local owner = eq.get_entity_list():GetClientByCharID(owner_id);
+		if(owner.valid and Distance_2D(e.self, owner:GetX(), owner:GetY()) <= orders_range) then
+			eq.stop_timer(e.timer);
+			if(owner:CountItem(18511) == 0) then
+				Give_Orders(e, owner);
+			end
+		end
+	end
+end
+
+-- The same owner can ask for the orders again if they are lost.
+function Seneschal_Say(e)
+	if(e.message:findi("hail") and pre_event == true and War_Owner_ID() == e.other:CharacterID() and e.other:CountItem(18511) == 0) then
+		Give_Orders(e, e.other);
+	end
+end
+
 function Seneschal_Trade(e)
 	local item_lib = require("items");
 	if (item_lib.check_turn_in(e.trade, {item1 = 1739, item2 = 30369})) then	-- Narandi's Head x1, Coldain Ring #9 x1
@@ -473,8 +542,7 @@ function Seneschal_Trade(e)
 		e.other:SummonItem(30385);	-- Ring of Dain Frostreaver IV
 	elseif ((item_lib.check_turn_in(e.trade, {item1 = 30369})) and pre_event == true) then	-- Coldain Ring #9 x1
 		e.other:SummonItem(30369);	-- Give back Coldain Ring #9
-		e.other:SummonItem(18511);	-- Orders of Engagement
-		e.self:Say("Commit these orders to memory, "..e.other:GetName()..", have them ready to speak at a moment's notice. When you are finished memorizing, repeat them to me. Tell your soldiers to prepare themselves. When the orders are handed to Zrelik we will take up our positions.");
+		Give_Orders(e, e.other);
 	end
 	item_lib.return_items(e.self, e.other, e.trade);
 end
@@ -582,7 +650,8 @@ end
 
 function Zrelik_Trade(e)
 	local item_lib = require("items");
-	if (item_lib.check_turn_in(e.trade, {item1 = 18511})) then
+	-- Only before the war: a second set of orders would start it again.
+	if (pre_event == true and item_lib.check_turn_in(e.trade, {item1 = 18511})) then
 		e.self:Say("At yer service, "..e.other:GetName()..". Remember now, before issuing me an order ya must disengage from any combat and be sure yer speakin to me. I advise you to avoid combat at all costs, your leadership is crucial.");
 		e.self:SetRunning(true);
 		e.self:SetFollowID(e.other:GetID());
@@ -621,18 +690,44 @@ function Badain_Spawn(e)
 	e.self:MoveTo(-144, -534, 76,263, true);
 end
 
+-- Sentry Badain calls the council. Both ways to start the war come here.
+function Start_Council(e, name)
+	e.self:Emote("breathes deeply and blows into an ornate horn. The sound echos through the mountain pass. All local inhabitants scurry to take cover.");
+	e.self:Say("I'll be right with you, "..name..".");
+	eq.spawn2(118214, 0, 0,141,-1086, 20, 507);	-- Force #Sentry_Badain to spawn (not on any spawn_conditions to prevent depops) and start the pre-war event
+	eq.spawn_condition("greatdivide", 0, 1, 0);
+	eq.signal(118170, 5);	-- Start the time limit for the orders
+	e.self:Depop(true);
+end
+
+-- ^ring summon: a bot starts its own war.
+function Badain_Contract(e)
+	if(e.signal ~= 1) then
+		return;
+	end
+
+	local bot_id = e.self:GetEntityVariable("contract_bot");
+	local owner_id = e.self:GetEntityVariable("contract_owner");
+	e.self:DeleteEntityVariable("contract_bot");
+	e.self:DeleteEntityVariable("contract_owner");
+
+	local owner = eq.get_entity_list():GetClientByCharID(tonumber(owner_id) or 0);
+	if(bot_id == "" or not owner.valid) then
+		return;
+	end
+
+	Set_War_Bot(bot_id, owner_id);
+	Start_Council(e, owner:GetName());
+end
+
 -- Giving Sentry Badain the Declaration of War & the Ring #9 triggers a pre-event where a council of Coldains
 -- will take place near Thurgadin.
 function Badain_Trade(e)
 	local item_lib = require("items");
 	if (item_lib.check_turn_in(e.trade, {item1 = 1567, item2 = 30369})) then	-- Declaration of War x1, Coldain Ring #9 x1
 		e.other:SummonItem(30369);	-- Give back Ring #9
-		e.self:Emote("breathes deeply and blows into an ornate horn. The sound echos through the mountain pass. All local inhabitants scurry to take cover.");
-		e.self:Say("I'll be right with you, "..e.other:GetName()..".");
-		eq.spawn2(118214, 0, 0,141,-1086, 20, 507);	-- Force #Sentry_Badain to spawn (not on any spawn_conditions to prevent depops) and start the pre-war event
-		eq.spawn_condition("greatdivide", 0, 1, 0);
-		eq.signal(118170, 5);	-- Start the time limit for the orders
-		e.self:Depop(true);
+		Set_War_Bot(nil);	-- a player's own war: no bot gets a ring
+		Start_Council(e, e.other:GetName());
 	end
 	item_lib.return_items(e.self, e.other, e.trade);
 end
@@ -806,6 +901,7 @@ function event_encounter_load(e)
 
 	-- Sentry Badain (regular): trigger the War pre-event
 	eq.register_npc_event('ring_war', Event.trade,			118067, Badain_Trade);
+	eq.register_npc_event('ring_war', Event.signal,			118067, Badain_Contract);
 	
 	-- Sentry Badain (triggered)
 	eq.register_npc_event('ring_war', Event.waypoint_arrive,118214, Badain_Waypoint);
@@ -823,6 +919,8 @@ function event_encounter_load(e)
 	eq.register_npc_event('ring_war', Event.death_complete, 118166, Seneschal_Death);
 	eq.register_npc_event('ring_war', Event.signal,			118166, Seneschal_Signal);
 	eq.register_npc_event('ring_war', Event.trade,			118166, Seneschal_Trade);
+	eq.register_npc_event('ring_war', Event.timer,			118166, Seneschal_Timer);
+	eq.register_npc_event('ring_war', Event.say,			118166, Seneschal_Say);
 
 	-- Misc Giants
 	-- Kromrif High Priest
