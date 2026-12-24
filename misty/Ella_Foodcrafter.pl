@@ -5,7 +5,7 @@ sub EVENT_SAY {
   if ($text=~/hail/i) {
     quest::say("Hi, hi. I've got a lot to do, many mouths to feed, some filthy goblins to smack. If you don't need me for something, please let me go back to my work. Karana watch over you.");
   }
-  if ($text=~/two tasks/i) {
+  if ($text=~/two tasks/i && quest::get_data("ella_two_tasks_" . $client->CharacterID())) { # only after the note; a lost bowl can be asked for again
     quest::say("Well, ya ask before ya act. That's a good sign. What I need isn't easy to find. First, I need a mixture. Plain sounding enough but it's a special one. Cleanses the mind and focuses the earth's energies into a forest walker's mind. I don't know how to make it. I don't even know what it's called. I merely know it exists and we'll be needing it for our task. When ya do find how to make it ya can mix it in that bowl. Keep it when you're done, it's a good bowl.");
 	quest::summonitem(17860);
   }
@@ -17,6 +17,7 @@ sub EVENT_SAY {
 sub EVENT_ITEM {
   if (plugin::check_handin(\%itemcount, 18959 => 1)) {
     quest::say("Hmmm. I've been waiting for someone to bring me this. I'm sorry such a young one as you has taken up this task. Maybe the sky god blesses ya though. Aye, ya have that look in your eye. Our task is to focus the blessings of the gods and cleanse the filth from the land. I have two tasks for ya.");  
+	quest::set_data("ella_two_tasks_" . $client->CharacterID(), "1");
 	quest::exp(1000);
 	quest::ding();
   }

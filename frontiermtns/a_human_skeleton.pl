@@ -7,7 +7,7 @@ sub EVENT_ITEM {
     quest::summonitem(20476);
 	quest::exp(1000);
 	quest::ding();
-    quest::depop();
+    quest::depop_withtimer();
   }
   plugin::return_items(\%itemcount);
 }

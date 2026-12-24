@@ -2,7 +2,7 @@
 #
 
 sub EVENT_SPAWN {
-  quest::settimer("despawn",300);
+  quest::settimer("despawn",600); # 10 minutes, the same as his reavers
   quest::shout("We come for you, fools. Your reign of weakness over the powers of the land comes to an end now!");
 }
 
