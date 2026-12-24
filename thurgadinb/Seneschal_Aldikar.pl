@@ -35,7 +35,7 @@ sub EVENT_ITEM {
 	
 	
 	if($entity_list->GetNPCByNPCTypeID(129098) && plugin::check_handin(\%itemcount, 30164 => 1) )  {
-		quest::say("Well done %t, I have heard of your victory over the Ry'Gorr. If you are willing to assist the crown further please follow me.");
+		quest::say("Well done $name, I have heard of your victory over the Ry'Gorr. If you are willing to assist the crown further please follow me.");
 		quest::summonitem(30164);
 		quest::moveto(5, 780, 37, 260,true);
 		$ringQuest = "true";

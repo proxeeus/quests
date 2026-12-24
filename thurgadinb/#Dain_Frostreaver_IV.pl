@@ -47,7 +47,8 @@ sub EVENT_SAY {
 
 sub EVENT_ITEM {
 #Handin for the 9th ring. Needs correct dialogue
-  if(plugin::check_handin(\%itemcount, 1500 => 1, 30164 => 1) && ($faction <= 5 || $faction >= 8)) {
+#Dubious (7) or better. Test the faction first: check_handin takes the items, and return_items can't give them back after that.
+  if($faction <= 7 && plugin::check_handin(\%itemcount, 1500 => 1, 30164 => 1)) {
     quest::say("The people of Thurgadin are in your debt, $name. Please accept the Coldain Hero's Ring as a token of our gratitude. The curse has been removed from the blade as well. I hope you find it useful against our common foes. When you are interested in assisting me further please show me the blade. Until that day, may Brell bless and protect you.");
     quest::summonitem(30369); #9th ring
     quest::summonitem(1465); #dirk of the Dain
@@ -70,9 +71,18 @@ sub EVENT_ITEM {
 	quest::ding();
   }
 #Dirk handin for the 10th ring
-  elsif(plugin::check_handin(\%itemcount, 1465 => 1) && $faction == 1) {
+  elsif($faction == 1 && plugin::check_handin(\%itemcount, 1465 => 1)) {
     quest::say("My good $name, you have served me well. You have flushed out all who sought to oppose me and my people. I am afraid I need to call upon you and your friends one final time. The dissention and treason ran deeper than I had anticipated. Our population has been cleansed, but we lost a full third of our army to the poisonous words of those rebels. In retaliation for your deeds, the Kromrif have made plans to attack us in this, our weakest hour. Can I count on your help outlander?");
     quest::summonitem(1465);
+  }
+#10th ring: an ally gets Protection of the Dain, and the ring back.
+#Below ally he keeps the ring on purpose, as Seneschal Aldikar warns after the Ring War.
+  elsif(plugin::check_handin(\%itemcount, 30385 => 1)) {
+    if($faction == 1) {
+      quest::say("$name, your deeds have changed the fate of my people forever. Not since the sacrifice of Colin Dain himself has anyone so selflessly risked so much for our well being. Accept this blessing as a token of my gratitude.");
+      quest::summonitem(30385); # Ring of Dain Frostreaver IV
+      quest::summonitem(1747); # Protection of the Dain
+    }
   }
   # Runed Coldain Prayer Shawl (7th shawl)
   elsif(plugin::check_handin(\%itemcount, 1199 => 1) || plugin::check_handin(\%itemcount, 8895 => 1)) {

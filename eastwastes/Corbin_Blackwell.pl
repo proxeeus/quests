@@ -41,7 +41,11 @@ sub EVENT_ITEM {
 }
 
 sub EVENT_WAYPOINT_DEPART {
+    # Grid 234 is a patrol: he turns round at its end and passes these waypoints again
+    return if ($npc->EntityVariableExists("ambushed"));
+
     if ($wp == 39) {
+        $npc->SetEntityVariable("ambushed", 1);
         quest::say("Uh oh, looks like they were tipped off somehow... I hope you can handle them.");
         quest::spawn2(116569, 0, 0, -2139, 168, 150, 114); # NPC: Commander_Bahreck
         quest::settimer("depop", 1200);

@@ -1,7 +1,10 @@
 #Oracle of Ry'Gorr for ring 8
 
 sub EVENT_SPAWN {
-  quest::settimer(99,2);
+  # Only the one Gloradin spawns for ring 8 goes away again. The normal ones have a spawn point.
+  if ($npc->GetSpawnPointID() == 0) {
+    quest::settimer(99,2);
+  }
 }
 
 sub EVENT_TIMER {
@@ -14,6 +17,6 @@ sub EVENT_TIMER {
     quest::stoptimer(99);
   }
   elsif ($timer == 92) {
-    quest::depopall(116006);
+    quest::depop();
   }
 }
