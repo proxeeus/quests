@@ -67,6 +67,10 @@ local major_wave_cooldown_time = 5 * 60 * 1000;
 -- The final time it'll take to reset Great Divide to it's basic state. 30 minutes is the default.
 local stop_event_time	 = 30 * 60 * 1000;
 
+-- How long the player has to give Zrelik the Orders of Engagement, counted from the hand-in to Sentry Badain.
+-- After that Great Divide goes back to normal without a war.
+local orders_time_limit = 30 * 60 * 1000;
+
 -- Fail_Event is triggered when 
 -- Aldikar dies
 -- and/or
@@ -246,11 +250,15 @@ function Zrelik_Say(e)
 	elseif(e.message:findi("corbin, attack!") and pre_event == false) then
 		e.self:Shout(""..e.other:GetName().." is in need of yer help Corbin. Bring yer men!");
 		eq.signal(118173, 10);
+	elseif(e.message:findi("garadain to my side!") and pre_event == false) then
+		e.self:Shout("Garadain, get yer men and c'mere on the double! "..e.other:GetName().." needs ye!");
+		eq.signal(118175, 10);
 	end
 end
 
 function Master_Signal(e)
 	if (e.signal == 1) then
+		eq.stop_timer('orders_time_limit');
 		eq.spawn_condition("greatdivide", 0, 3, 1);
 	elseif (e.signal == 2) then 
 		-- Banter can happen between Aldikar & Narandi
@@ -277,6 +285,8 @@ function Master_Signal(e)
 	elseif(e.signal == 4) then	-- Event Success
 		Win_Event();
 		eq.set_timer("stop_event", stop_event_time);
+	elseif(e.signal == 5) then	-- Sentry Badain got the Declaration of War
+		eq.set_timer('orders_time_limit', orders_time_limit);
 	end
 end
 
@@ -297,6 +307,11 @@ function Master_Timer(e)
 	elseif(e.timer == "stop_event") then	-- Global Stop Event
 		eq.stop_timer(e.timer);
 		Stop_Event();
+	elseif(e.timer == 'orders_time_limit') then
+		eq.stop_timer(e.timer);
+		if(pre_event == true) then	-- nobody gave Zrelik the orders
+			Stop_Event();
+		end
 	end
 end
 
@@ -526,8 +541,10 @@ function Badain_Trade(e)
 		e.self:Say("I'll be right with you, "..e.other:GetName()..".");
 		eq.spawn2(118214, 0, 0,141,-1086, 20, 507);	-- Force #Sentry_Badain to spawn (not on any spawn_conditions to prevent depops) and start the pre-war event
 		eq.spawn_condition("greatdivide", 0, 1, 0);
+		eq.signal(118170, 5);	-- Start the time limit for the orders
 		e.self:Depop(true);
 	end
+	item_lib.return_items(e.self, e.other, e.trade);
 end
 
 function Badain_Waypoint(e)

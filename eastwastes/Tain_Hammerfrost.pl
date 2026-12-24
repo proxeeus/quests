@@ -62,6 +62,7 @@ sub EVENT_ITEM {
 	quest::ding();
     quest::exp(80000);
   }
+  plugin::return_items(\%itemcount);
 }
 
 sub EVENT_TIMER {

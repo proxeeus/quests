@@ -16,6 +16,7 @@ sub EVENT_ITEM {
 	quest::exp(100);
 	quest::ding();
   }
+  plugin::return_items(\%itemcount);
 }
 
 sub EVENT_COMBAT {

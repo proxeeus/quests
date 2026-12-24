@@ -26,6 +26,7 @@ sub EVENT_ITEM {
 
     quest::say("Many seasons ago I stood here in life with my comrades, the best warriors Thurgadin had to offer. Along with our faithful wolven army we were poised to eliminate the Kromrif presence in the region. Somehow, the enemy was made aware of our plans and just before our attack, a group of Ry'Gorr oracles charmed our wolves, forcing them to tear down their own masters. We were caught by surprise and died a savage death.");
   }
+  plugin::return_items(\%itemcount);
 }
 
 sub EVENT_SIGNAL {

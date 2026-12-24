@@ -22,6 +22,7 @@ sub EVENT_ITEM {
 	quest::shout("Take me if you can outlander! Your hunt ends here...I hope you enjoy the taste of Kromrif Steel!");
     quest::moveto(3303,-1623,163.3);
   }
+  plugin::return_items(\%itemcount);
 }
 
 sub EVENT_SPAWN{
