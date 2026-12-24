@@ -71,6 +71,25 @@ local stop_event_time	 = 30 * 60 * 1000;
 -- After that Great Divide goes back to normal without a war.
 local orders_time_limit = 30 * 60 * 1000;
 
+-- Called troops follow Zrelik. They walk back to their posts when he has stood still this many seconds and they
+-- have reached him. A new order starts the count again.
+local troops_wait_time = 5;
+
+-- The troops that are away from their posts, by entity id: where they were sent (x, y) and how long they have waited there.
+local called_troops = {};
+
+-- True from Narandi's death until Great Divide is reset: the officers' posts are then their places near Thurgadin.
+local war_won = false;
+
+-- Where the officers stand after a victory, for the extra event rewards.
+local victory_posts = {
+	[118171] = { x = -44, y = -792, z = 51, h = 230 },	-- Churn_the_Axeman
+	[118172] = { x = -37, y = -788, z = 51, h = 230 },	-- Kargin_the_Archer
+	[118173] = { x = -27, y = -788, z = 51, h = 230 },	-- Corbin_Blackwell
+	[118174] = { x = -17, y = -788, z = 51, h = 230 },	-- Dobbin_Crossaxe
+	[118175] = { x =  -7, y = -788, z = 51, h = 230 },	-- Garadain_Glacierbane
+};
+
 -- Fail_Event is triggered when 
 -- Aldikar dies
 -- and/or
@@ -143,6 +162,8 @@ function Stop_Event()
 	pre_event = true;
 	badain_pre_event_wp_1 = false;
 	badain_pre_event_wp_2 = false;
+	war_won = false;
+	called_troops = {};
 	
 	current_spawn_condition = 3;
 	eq.depop_all(118177);	-- Zrelik
@@ -155,6 +176,8 @@ function Stop_Event()
 end
 
 function Win_Event()
+	war_won = true;
+
 	-- Signal all remaining Generals to go back near Thurgadin for the extra event rewards
 	eq.signal(118171, 20);	-- Churn_the_Axeman
 	eq.signal(118172, 20);	-- Kargin_the_Archer
@@ -190,6 +213,8 @@ function Start_Event()
 	eq.spawn_condition("greatdivide", 0, 2, 1);
 
 	pre_event = false;
+	eq.set_timer('zrelik_position', 2000);	-- Runs on Zrelik: both callers are his events
+
 	if(current_spawn_condition == nil) then
 		current_spawn_condition = 3;
 	end
@@ -256,6 +281,70 @@ function Zrelik_Say(e)
 	end
 end
 
+-- Keeps the position that the called troops run to up to date while Zrelik follows the player.
+function Zrelik_Timer(e)
+	if(e.timer == 'zrelik_position') then
+		if(current_x_position == nil or Distance_2D(e.self, current_x_position, current_y_position) > 5) then
+			current_x_position = e.self:GetX();
+			current_y_position = e.self:GetY();
+			current_z_position = e.self:GetZ();
+		end
+	end
+end
+
+function Distance_2D(mob, x, y)
+	return math.sqrt((mob:GetX() - x) ^ 2 + (mob:GetY() - y) ^ 2);
+end
+
+-- An order from Zrelik: run to him and stay with him.
+function Come_To_Zrelik(e)
+	called_troops[e.self:GetID()] = { x = current_x_position, y = current_y_position, waited = 0 };
+	e.self:SetRunning(true);
+	e.self:MoveTo(current_x_position + math.random(1,10), current_y_position + math.random(1,10), current_z_position,0, true);
+	eq.set_timer('called', 1000);
+end
+
+-- The officers answer an order, but not every time while they are already with Zrelik.
+function Officer_Answer(e)
+	if(called_troops[e.self:GetID()] == nil) then
+		e.self:Shout("Hold 'em off, outlander. We'll be right there!");
+	end
+end
+
+function Go_To_Post(e)
+	eq.stop_timer('called');
+	called_troops[e.self:GetID()] = nil;
+
+	e.self:SetRunning(true);
+	local post = victory_posts[e.self:GetNPCTypeID()];
+	if(war_won and post ~= nil) then
+		e.self:MoveTo(post.x, post.y, post.z, post.h, true);
+	else
+		e.self:MoveTo(e.self:GetSpawnPointX(), e.self:GetSpawnPointY(), e.self:GetSpawnPointZ(), e.self:GetSpawnPointH(), true);
+	end
+end
+
+-- Runs every second on each called soldier and officer.
+function Troops_Timer(e)
+	if(e.timer ~= 'called') then
+		return;
+	end
+
+	local troop = called_troops[e.self:GetID()];
+	if(troop == nil) then	-- the event was reset
+		eq.stop_timer('called');
+	elseif(e.self:IsEngaged()) then	-- the count starts after the fight
+		troop.waited = 0;
+	elseif(troop.x ~= current_x_position or troop.y ~= current_y_position) then	-- Zrelik has moved on
+		Come_To_Zrelik(e);
+	elseif(Distance_2D(e.self, troop.x, troop.y) <= 20) then	-- at Zrelik's side (he sends them up to 10 off on each axis)
+		troop.waited = troop.waited + 1;
+		if(troop.waited >= troops_wait_time) then
+			Go_To_Post(e);
+		end
+	end
+end
+
 function Master_Signal(e)
 	if (e.signal == 1) then
 		eq.stop_timer('orders_time_limit');
@@ -280,6 +369,7 @@ function Master_Signal(e)
 		end
 
 	elseif(e.signal == 3) then	-- Event Failure
+		eq.stop_timer('wave_cooldown');	-- A wave master may be dead already: no further wave
 		Fail_Event();
 		eq.set_timer("stop_event", stop_event_time);
 	elseif(e.signal == 4) then	-- Event Success
@@ -591,14 +681,12 @@ function Garadain_Signal(e)
 		e.self:Say("With all due respect, Seneschal, I feel my men are best suited for the eastern post. If the outlander has rounded up enough soldiers to hold 'em off from the south then they'll definitely test us in the gorge. We'll be needin' a solid defense there.");
 		eq.signal(118166, 2);	-- Prompt an answer from Aldikar
 	elseif(e.signal == 10) then
-		e.self:Shout("Hold 'em off, outlander. We'll be right there!");
+		Officer_Answer(e);
 		eq.signal(118135, 10);	-- Signal Royal Clerics to come to the rescue
 		eq.signal(118151, 10);
-		e.self:SetRunning(true);
-		e.self:MoveTo(current_x_position + math.random(1,10), current_y_position + math.random(1,10), current_z_position,0, true);
-	elseif(e.signal == 20) then
-		e.self:SetRunning(true);
-		e.self:MoveTo(-7, -788, 51, 230, true);
+		Come_To_Zrelik(e);
+	elseif(e.signal == 20) then	-- Victory
+		Go_To_Post(e);
 	end
 end
 
@@ -607,52 +695,44 @@ function Churn_Signal(e)
 		e.self:Say("Understood sir.");
 		eq.signal(118214, 1);	-- Prompt an answer from Badain
 	elseif(e.signal == 10) then
-		e.self:Shout("Hold 'em off, outlander. We'll be right there!");
+		Officer_Answer(e);
 		eq.signal(118161, 10);	-- Signal Royal Axemen to come to the rescue
-		e.self:SetRunning(true);
-		e.self:MoveTo(current_x_position + math.random(1,10), current_y_position + math.random(1,10), current_z_position,0, true);
-	elseif(e.signal == 20) then
-		e.self:SetRunning(true);
-		e.self:MoveTo(-44, -792, 51, 230, true);
+		Come_To_Zrelik(e);
+	elseif(e.signal == 20) then	-- Victory
+		Go_To_Post(e);
 	end
 end
 
 function Dobbin_Signal(e)
 	if(e.signal == 10) then
-		e.self:Shout("Hold 'em off, outlander. We'll be right there!");
+		Officer_Answer(e);
 		eq.signal(118211, 10);	-- Signal Royal Guards to come to the rescue
 		eq.signal(118134, 10);	
-		e.self:SetRunning(true);
-		e.self:MoveTo(current_x_position + math.random(1,10), current_y_position + math.random(1,10), current_z_position,0, true);
-	elseif(e.signal == 20) then
-		e.self:SetRunning(true);
-		e.self:MoveTo(-17, -788, 51, 230, true);
+		Come_To_Zrelik(e);
+	elseif(e.signal == 20) then	-- Victory
+		Go_To_Post(e);
 	end
 end
 
 function Corbin_Signal(e)
 	if(e.signal == 10) then
-		e.self:Shout("Hold 'em off, outlander. We'll be right there!");
+		Officer_Answer(e);
 		eq.signal(118140, 10);	-- Signal Royal Soldiers to come to the rescue
 		eq.signal(118131, 10);	
-		e.self:SetRunning(true);
-		e.self:MoveTo(current_x_position + math.random(1,10), current_y_position + math.random(1,10), current_z_position,0, true);
-	elseif(e.signal == 20) then
-		e.self:SetRunning(true);
-		e.self:MoveTo(-27, -788, 51, 230, true);
+		Come_To_Zrelik(e);
+	elseif(e.signal == 20) then	-- Victory
+		Go_To_Post(e);
 	end
 end
 
 function Kargin_Signal(e)
 	if(e.signal == 10) then
-		e.self:Shout("Hold 'em off, outlander. We'll be right there!");
+		Officer_Answer(e);
 		eq.signal(118141, 10);	-- Signal Royal Archers to come to the rescue
 		eq.signal(118212, 10);	
-		e.self:SetRunning(true);
-		e.self:MoveTo(current_x_position + math.random(1,10), current_y_position + math.random(1,10), current_z_position,0, true);
-	elseif(e.signal == 20) then
-		e.self:SetRunning(true);
-		e.self:MoveTo(-37, -788, 51, 230, true);
+		Come_To_Zrelik(e);
+	elseif(e.signal == 20) then	-- Victory
+		Go_To_Post(e);
 	end
 end
 
@@ -664,8 +744,7 @@ end
 
 function Coldains_Signal(e)
 	if(e.signal == 10) then
-		e.self:SetRunning(true);
-		e.self:MoveTo(current_x_position + math.random(1,10), current_y_position + math.random(1,10), current_z_position,0, true);
+		Come_To_Zrelik(e);
 	end
 end
 
@@ -737,6 +816,7 @@ function event_encounter_load(e)
 	-- Zrelik: War event starter
 	eq.register_npc_event('ring_war', Event.say,            118177, Zrelik_Say);
 	eq.register_npc_event('ring_war', Event.trade,          118177, Zrelik_Trade);
+	eq.register_npc_event('ring_war', Event.timer,          118177, Zrelik_Timer);
 
 	-- Aldikar
 	eq.register_npc_event('ring_war', Event.spawn,          118166, Seneschal_Spawn);
@@ -825,6 +905,11 @@ function event_encounter_load(e)
 	-- Churn's Royal Axeman Squad
 	eq.register_npc_event('ring_war', Event.spawn,			118161, Coldains_Spawn);
 	eq.register_npc_event('ring_war', Event.signal,			118161, Coldains_Signal);
+
+	-- Officers and soldiers who were called: follow Zrelik, then walk back to their posts
+	for _, npc_id in ipairs({118171, 118172, 118173, 118174, 118175, 118211, 118134, 118135, 118151, 118140, 118131, 118141, 118212, 118161}) do
+		eq.register_npc_event('ring_war', Event.timer,		npc_id, Troops_Timer);
+	end
 
 	-- "False" conversational Narandi
 	eq.register_npc_event('ring_war', Event.signal,			118126, Narandi_Banter);
