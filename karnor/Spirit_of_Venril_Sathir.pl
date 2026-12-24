@@ -29,6 +29,7 @@ sub EVENT_ITEM {
     $mob1attack->AddToHateList($client, 1);
     quest::depop();
   }
+  plugin::return_items(\%itemcount);
 }
 
 # EOF zone: karnor ID: 102123 NPC: Spirit_of_Venril_Sathir

@@ -20,8 +20,9 @@ sub EVENT_ITEM {
     $z = $npc->GetZ();
     $h = $npc->GetHeading();
     quest::spawn2(102123,0,0,$x,$y,$z,$h);
-    quest::depop();
+    quest::depop_withtimer();
   }
+  plugin::return_items(\%itemcount);
 }
 
 # EOF zone: karnor ID: 102099 NPC: Venril_Sathirs_remains
