@@ -23,6 +23,7 @@ sub EVENT_ITEM {
 	quest::faction(419,-30); #krif
 	quest::faction(448,-30); #kzek
   }
+  plugin::return_items(\%itemcount);
 }
 
 sub EVENT_DEATH_COMPLETE {
