@@ -28,7 +28,7 @@ sub EVENT_ITEM {
   quest::faction(444,-20);
   quest::ding();
   quest::exp(2500);
-  quest::depop();
+  quest::depop_withtimer();
  }
  elsif(plugin::check_handin(\%itemcount, 12429 => 1)){
   quest::emote("quickly stashes the flute inside of his ribcage, where it joins another. 'If you want the true Flute of Zan-Fi, you'll have to take it from me!'"); #Made this up, no text available
