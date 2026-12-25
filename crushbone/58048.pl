@@ -6,7 +6,7 @@ sub EVENT_SAY{
   if($text=~/taskmaster/i){
     quest::say("The taskmaster?? He is that large orc who runs around with that [bronze earring] in his ear.");
   }
-  if($text=~/what bronze earring/i){
+  if($text=~/bronze earring/i){
     quest::say("Yeah, a bronze earring; He wears it like a newly crowned king. If I ever had that earring I know I would stand a chance at escape.");
   }
 }
