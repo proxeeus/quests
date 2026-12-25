@@ -1,6 +1,6 @@
 sub EVENT_ITEM{
-  if($item1 == 18904){
-    quest::say("The slaves...thank you! Here, this will help defend you against those vile orcs.");
+  if(plugin::check_handin(\%itemcount, 18904 => 1)){
+    quest::say("I have no words for the gratitude I feel. So many of our young ones have been captured by the filthy orcs. Please, take this for saving my sister.");
     quest::exp(30000);
     quest::ding();
     my $random = int(rand(5));
@@ -15,4 +15,5 @@ sub EVENT_ITEM{
     if($random == 4){
       quest::summonitem(2011); } #leggings
   }
+  plugin::return_items(\%itemcount);
 }

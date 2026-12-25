@@ -1,5 +1,5 @@
 sub EVENT_ITEM{
-  if($item1 == 18903){
+  if(plugin::check_handin(\%itemcount, 18903 => 1)){
     quest::say("My brother still lives? Thank you for this news. Please, take this with my deepest thanks.");
     quest::exp(30000);
     quest::ding();
@@ -15,4 +15,5 @@ sub EVENT_ITEM{
     if($random == 4){
       quest::summonitem(2011); } #leggings
   }
+  plugin::return_items(\%itemcount);
 }

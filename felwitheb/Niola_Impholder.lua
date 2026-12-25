@@ -46,7 +46,7 @@ function event_trade(e)
 		e.other:Faction(239,-25,0); -- The Dead
 		e.other:AddEXP(100);
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 18902})) then
-		e.self:Say("She is still alive? OH, thank you for this news.");
+		e.self:Say("What? Not as supposed? What can he... Well, that's all well and good. You, I assume, wish a reward for your 'valiant work'? Well, here you go, adventurer.");
 		e.other:SummonItem(1307);
 		e.other:Ding();
 		e.other:AddEXP(30000);
