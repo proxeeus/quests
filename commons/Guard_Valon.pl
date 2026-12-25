@@ -13,6 +13,10 @@ sub EVENT_SAY {
     quest::say("Sir Lucan would be proud!! Patrol the Commonlands and watch for any orc pawns. Should you find any orc pawn picks on them, I will pay you for every four you return to me. Be off, then! For the glory of Freeport!!");
   }
   if ($text=~/hunt dervish cutthroats/i) {
+    if ($faction > 5) { # indifferent or better with the freeport militia
+      quest::emote("will not speak to you, yet.");
+      return;
+    }
     quest::say("You will make a fine reserve!! Take this bag and fill it with Dervish Cutthroat Insignia Rings. When they are combined and returned to me you shall be accepted into the Reserve Freeport Militia!!");
     quest::summonitem(17975);
   }
@@ -25,7 +29,7 @@ sub EVENT_ITEM {
 	quest::exp(68590);	# 1% at level 19 (P1999)
 	quest::ding();
   }
-  elsif (plugin::check_handin(\%itemcount, 12272 => 1)) {
+  elsif ($faction <= 5 && plugin::check_handin(\%itemcount, 12272 => 1)) {
     quest::say("Excellent work, $name!! You are quite formidable. Maybe soon you shall aid in our efforts to rid the Northern part of Freeport of the paladins!! Until then keep up the good work. Take this Armory Token to the Militia Armorer
 in the Militia House in Freeport to receive your tunic. He may not be there, but I assure you he will show up at some time. On the second floor. Hail Sir Lucan!!");
     quest::summonitem(12273);
@@ -33,11 +37,14 @@ in the Militia House in Freeport to receive your tunic. He may not be there, but
 	quest::ding();
   }
   else {
+    if ($faction > 5 && $itemcount{12272}) {
+      quest::emote("will not speak to you, yet.");
+    }
     plugin::return_items(\%itemcount);
     return 1;
   }
   quest::faction(330,10); #freeport militia
-  quest::faction(229,10); #coalition of tradefolk 
+  quest::faction(336,10); #coalition of tradefolk underground
   quest::faction(281,-30); #knights of truth
   quest::faction(362,-30); #priests of marr
 }
