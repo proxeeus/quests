@@ -16,14 +16,15 @@ sub EVENT_SAY {
   if ($text=~/magical lute/i) {
     quest::say("One that would make me the greatest bard in all the lands! Are you on a similar [quest]?");
   }
-  if ($text=~/quest/i) {
-    quest::say("Excellent. I have stayed here far too long, and I wish to go to my eternal slumber. But before I do so, I ask for one [last request].");
-  }
+  # "last request" contains "quest", so it is checked first
   if ($text=~/last request/i) {
+    quest::say("Give me the Mystical Lute Body you have. I will return it, don't worry. I only wish to hold an instrument one last time before I leave.");
+  }
+  elsif ($text=~/quest/i) {
     quest::say("Well then, I would ask you a favor for one in return. If I bring that cursed dragon here, will you [kill it] for me?");
   }
   if ($text=~/kill it/i) {
-    quest::say("Give me the Mystical Lute Body you have. I will return it, don't worry. I only wish to hold an instrument one last time before I leave.");
+    quest::say("Excellent. I have stayed here far too long, and I wish to go to my eternal slumber. But before I do so, I ask for one [last request].");
   }
 }
 
@@ -33,6 +34,9 @@ sub EVENT_ITEM {
     quest::summonitem(20536); #Mystical Lute Body
     quest::attack($name);
     $spawn=1;
+  }
+  else {
+    plugin::return_items(\%itemcount);
   }
 }
 
