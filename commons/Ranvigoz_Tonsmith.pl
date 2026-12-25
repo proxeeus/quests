@@ -19,7 +19,7 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-  if ($faction <= 5) {
+  if ($faction <= 4) {
     if (plugin::check_handin(\%itemcount, 4177 => 1)) {
       quest::summonitem(4185);
     }
@@ -37,10 +37,10 @@ sub EVENT_ITEM {
       return 1;
     }
     quest::say("Here is your armor. I hope it fits better now.");
-    quest::faction(229,10); #coalition of tradefolk
-    quest::faction(281,10); #knights of truth
-    quest::faction(291,10); #merchants of qeynos
-    quest::faction(5017,10); #coalition of tradefolk iii
+  }
+  else {
+    quest::emote("will not speak to you, yet.");
+    plugin::return_items(\%itemcount);
   }
 }
 
