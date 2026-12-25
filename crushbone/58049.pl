@@ -11,29 +11,33 @@ sub EVENT_SAY{
   }
 }
 sub EVENT_ITEM{
+  if($faction > 7){ # worse than dubious
+    plugin::return_items(\%itemcount);
+    return;
+  }
   #Shackle key
-  if($copper >= 1){
-    quest::say("Please!! I need a key with a number 19!!");
-  }
-  if($item1 == 20019){
+  if(plugin::check_handin(\%itemcount, 20019 => 1)){
     quest::say("Good work!! I shall be on my way. Farewell my friend!!");
-    quest::givecash(0,3,2,0);
-     quest::ding(); quest::exp(10000);
-    
-    quest::faction(246,10);
-    quest::faction(276,10);
-    quest::faction(325,10);
-    quest::depop();
+    quest::givecash(0,6,0,0);
+    quest::ding(); quest::exp(10000);
+    quest::faction(326,1); # Emerald Warriors
+    quest::faction(325,1); # Merchants of Felwithe
+    quest::faction(276,1); # Kelethin Merchants
+    quest::faction(270,-1); # Indigo Brotherhood
+    quest::depop_withtimer();
   }
-  
   #Taskmaster earring
-  if($item1 == 10351){
+  elsif(plugin::check_handin(\%itemcount, 10351 => 1)){
     quest::say("You killed the taskmaster?!  Absolutely amazing! The orcs will be fighting among themselves for power now and I can disappear in the commotion. Thanks, friend! Take this for your deeds!");
     quest::summonitem(18904);
-     quest::ding(); quest::exp(15000);
-    
-    quest::depop();
+    quest::ding(); quest::exp(15000);
+    quest::depop_withtimer();
   }
+  #A copper or a wrong item
+  else{
+    quest::say("Please!! I need a key with a number 19!!");
+  }
+  plugin::return_items(\%itemcount);
 }
 
 sub EVENT_COMBAT 

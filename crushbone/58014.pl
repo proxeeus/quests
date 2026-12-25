@@ -11,28 +11,33 @@ sub EVENT_SAY{
   }
 }
 sub EVENT_ITEM{
-  #Shackle key
-  if($copper >= 1 || $item1 != 20021){
-    quest::say("Please!! I need a key with a number 21!!");
+  if($faction > 7){ # worse than dubious
+    plugin::return_items(\%itemcount);
+    return;
   }
-  if($item1 == 20021){
+  #Shackle key
+  if(plugin::check_handin(\%itemcount, 20021 => 1)){
     quest::say("Good work!! I shall be on my way. Farewell my friend!!");
     quest::givecash(0,2,2,2);
-     quest::ding(); quest::exp(10000);
-    
-    quest::faction(275,10);
-    quest::faction(279,10);
-    quest::depop();
+    quest::ding(); quest::exp(10000);
+    quest::faction(275,1); # Keepers of the Art
+    quest::faction(279,1); # King Tearis Thex
+    quest::faction(246,1); # Faydarks Champions
+    quest::faction(239,-1); # The Dead
+    quest::depop_withtimer();
   }
-  
   #Taskmaster earring
-  if($item1 == 10351){
+  elsif(plugin::check_handin(\%itemcount, 10351 => 1)){
     quest::say("You killed the taskmaster?!  Absolutely amazing! The orcs will be fighting among themselves for power now and I can disappear in the commotion. Thanks, friend! Take this for your deeds!");
     quest::summonitem(18902);
-     quest::ding(); quest::exp(15000);
-    
-    quest::depop();
+    quest::ding(); quest::exp(15000);
+    quest::depop_withtimer();
   }
+  #A copper or a wrong item
+  else{
+    quest::say("Please!! I need a key with a number 21!!");
+  }
+  plugin::return_items(\%itemcount);
 }
 
 sub EVENT_COMBAT 

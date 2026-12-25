@@ -11,30 +11,33 @@ sub EVENT_SAY{
   }
 }
 sub EVENT_ITEM{
-  #Shackle key
-  if($copper >= 1 || $item1 != 20016){
-    quest::say("No, no!! I do not need this!! Get me key number 16!!");
+  if($faction > 7){ # worse than dubious
+    plugin::return_items(\%itemcount);
+    return;
   }
-  if($item1 == 20016){
+  #Shackle key
+  if(plugin::check_handin(\%itemcount, 20016 => 1)){
     quest::say("Good work!! I shall be on my way. Farewell my friend!!");
-    quest::givecash(0,5,3,0);
-     quest::ding(); quest::exp(10000);
-    
-    quest::faction(274,10);
-    quest::faction(312,10);
-    quest::faction(322,10);
-    quest::faction(290,10);
+    quest::givecash(0,0,5,0);
+    quest::ding(); quest::exp(10000);
+    quest::faction(227,1); # Clerics of Underfoot
+    quest::faction(274,1); # Kazon Stormhammer
+    quest::faction(293,1); # Miners Guild 249
+    quest::faction(232,-1); # Craknek Warriors
     quest::depop_withtimer();
   }
-  
   #Taskmaster earring
-  if($item1 == 10351){
+  elsif(plugin::check_handin(\%itemcount, 10351 => 1)){
     quest::say("You killed the taskmaster?!  Absolutely amazing! The orcs will be fighting among themselves for power now and I can disappear in the commotion. Thanks, friend! Take this for your deeds!");
     quest::summonitem(18905);
-     quest::ding(); quest::exp(15000);
-    
+    quest::ding(); quest::exp(15000);
     quest::depop_withtimer();
   }
+  #A copper or a wrong item
+  else{
+    quest::say("No, no!! I do not need this!! Get me key number 16!!");
+  }
+  plugin::return_items(\%itemcount);
 }
 
 sub EVENT_COMBAT 
