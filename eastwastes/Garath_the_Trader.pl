@@ -15,27 +15,22 @@ sub EVENT_SAY {
 
 sub EVENT_ITEM {
 
-  # Priceless Velium Battlehammer => Priceless Velium Fist Wraps
-  if (plugin::check_handin(\%itemcount, 27301 => 1)) {
-    quest::summonitem(5833);
+  # Each weapon is a straight trade, and he takes several at once
+  my %swap = (
+    27301 => 5833,   # Priceless Velium Battlehammer => Priceless Velium Fist Wraps
+    27321 => 27320,  # Primal Velium Battlehammer => Primal Velium Fist Wraps
+    27300 => 5834,   # Priceless Velium Warsword => Priceless Velium Knight's Sword
+    27328 => 5835,   # Primal Velium Warsword => Primal Velium Knight's Sword
+  );
+  my $traded = 0;
+  foreach my $weapon (keys %swap) {
+    if (plugin::check_handin(\%itemcount, $weapon => 1)) {
+      quest::summonitem($swap{$weapon});
+      $traded = 1;
+    }
   }
 
-  # Primal Velium Battlehammer => Primal Velium Fist Wraps
-  elsif (plugin::check_handin(\%itemcount, 27321 => 1)) {
-    quest::summonitem(27320);
-  }
-
-  # Priceless Velium Warsword => Priceless Velium Knight's Sword
-  elsif (plugin::check_handin(\%itemcount, 27300 => 1)) {
-    quest::summonitem(5834);
-  }
-
-  # Primal Velium Warsword => Primal Velium Knight's Sword
-  elsif (plugin::check_handin(\%itemcount, 27328 => 1)) {
-    quest::summonitem(5835);
-  }
-
-  else {
+  if (!$traded) {
     plugin::return_items(\%itemcount);
     return 1;
   }
