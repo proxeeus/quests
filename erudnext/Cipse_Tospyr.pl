@@ -24,22 +24,19 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-  if ($gold == 3) {
-    $npc->CastSpell(203,$userid);
-  }
+  # donation in gold => spell: Cure Disease, Cure Poison, Healing
+  my %service = (2 => 213, 3 => 203, 4 => 12);
 
-  elsif ($gold == 2) {
-    $npc->CastSpell(213,$userid);
-  }
+  # items go back before any coin: return_items does nothing right after givecash
+  plugin::return_items(\%itemcount);
 
-  elsif ($gold == 4) {
-    $npc->CastSpell(12,$userid);
+  if ($platinum == 0 && $silver == 0 && $copper == 0 && $service{$gold + 0}) {
+    $npc->CastSpell($service{$gold + 0}, $userid);
   }
-
-  else {
+  elsif ($platinum > 0 || $gold > 0 || $silver > 0 || $copper > 0) {
     quest::say("We don't offer any services at that price");
-    quest::givecash($copper,$silver,$gold,$platinum);
+    quest::givecash($copper, $silver, $gold, $platinum);
   }
 }
-  
+
 #END of FILE Zone:erudnext
