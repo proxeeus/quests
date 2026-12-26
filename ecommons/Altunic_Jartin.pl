@@ -62,6 +62,9 @@ sub EVENT_ITEM
 		quest::ding();
 		quest::exp(5000);
 	}
+
+	# Give back whatever he has no use for.
+	plugin::return_items(\%itemcount);
 }
 
 #END of FILE Zone:ecommons  ID:22058 -- Altunic_Jartin 
