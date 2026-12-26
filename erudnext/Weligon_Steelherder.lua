@@ -16,8 +16,14 @@ function event_say(e)
 	elseif(e.message:findi("deepwater task")) then   
 		if(e.other:GetFaction(e.self) > 5) then
 			e.self:Say("We, the Deepwater Knights, know of your vile ways. You had best leave while you can.");
-		elseif(e.other:GetFaction(e.self) < 4) then
+		elseif(e.other:GetFaction(e.self) < 5) then
 			e.self:Say("We here at the Deepwater Temple must tend to the [Peacekeeper battlestaff] and the [Deepwater harpoon] as well as other duties such as [ocean protection]. There is always something we must do.");  
+		else
+			e.self:Say("There is no reason to dislike you, but we of the Deepwater Knights must see more done for our cause before we truly accept you.");
+		end
+	elseif(e.other:GetFaction(e.self) > 4 and (e.message:findi("harpoon") or e.message:findi("battlestaff") or e.message:findi("ocean protection") or e.message:findi("diseased shark") or e.message:findi("pearls of odus") or e.message:findi("prove allegiance"))) then -- his tasks need amiable or better
+		if(e.other:GetFaction(e.self) > 5) then
+			e.self:Say("We, the Deepwater Knights, know of your vile ways. You had best leave while you can.");
 		else
 			e.self:Say("There is no reason to dislike you, but we of the Deepwater Knights must see more done for our cause before we truly accept you.");
 		end
@@ -42,8 +48,9 @@ end
 
 function event_trade(e)
 	local item_lib = require("items");
+	local amiable = e.other:GetFaction(e.self) < 5; -- his tasks need amiable or better, the guild note does not
 
-	if(item_lib.check_turn_in(e.trade, {item1 = 13876})) then
+	if(amiable and item_lib.check_turn_in(e.trade, {item1 = 13876})) then
 		e.self:Say("Very good, my dear young follower of Prexus. You will learn that swimming is a strong skill among the Deepwater Knights. Keep this up and you may wield a Deepwater harpoon soon enough. For now, you shall wear this barnacle breastplate. It is strong enough to aid a young knight in his quest for perfection.");
 		e.other:SummonItem(12194);
 		e.other:Ding();
@@ -51,7 +58,7 @@ function event_trade(e)
 		e.other:Faction(266,10,0); 	--  High Council of Erudin
 		e.other:Faction(265,-15,0); --  Heretics
 		e.other:AddEXP(100);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 13879})) then -- Pearls of Odus Handin: full bag of pearls
+	elseif(amiable and item_lib.check_turn_in(e.trade, {item1 = 13879})) then -- Pearls of Odus Handin: full bag of pearls
 		e.self:Say("Fine work, Deepwater Knight. You have proven yourself an excellent addition to our ranks. These shall be used to create more Peacekeeper staffs. Oh yes, I almost forgot your reward. Here you are. Now, go, and serve Prexus.");
 		e.other:SummonItem(eq.ChooseRandom(2104, 2106, 2108, 2111, 2112));
 		e.other:Ding();
@@ -59,7 +66,7 @@ function event_trade(e)
 		e.other:Faction(266,10,0); 	--  High Council of Erudin
 		e.other:Faction(265,-15,0); --  Heretics
 		e.other:AddEXP(100);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 18835,item2 = 13838,item3 = 13839,item4 = 13840})) then -- Bridge Quest Handin: 3 heads + sealed list
+	elseif(amiable and item_lib.check_turn_in(e.trade, {item1 = 18835,item2 = 13838,item3 = 13839,item4 = 13840})) then -- Bridge Quest Handin: 3 heads + sealed list
 		e.self:Say("It is done!! I pray to Prexus that the knowledge of the bridge's design has departed from this world with the passing of these intelligent men. A pity they had to die. As for you, the other states may not tolerate your presence any longer, but you have proven that allegiance to Erudin is paramount among all Erudites. I am afraid the [harpoon is no more]!! I bestow upon you Deep Six, my personal cutlass!! May you wield it in the name of Erudin.");
 		e.other:SummonItem(5377);
 		e.other:Ding();
