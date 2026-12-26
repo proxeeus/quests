@@ -18,6 +18,8 @@ function event_trade(e)
 		e.other:Faction(266,10,0);
 		e.other:Faction(265,-15,0);
 		e.other:AddEXP(100);
+		e.other:GiveCash(9,0,0,0);
+		e.other:SummonItem(eq.ChooseRandom(2104, 2106, 2108, 2111, 2112)); -- Patchwork Tunic, Cloak, Sleeves, Pants, Boots
 	end
 	item_lib.return_items(e.self, e.other, e.trade);
 end
