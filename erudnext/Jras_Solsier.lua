@@ -8,12 +8,23 @@ function event_say(e)
 	end
 end
 
+local function has_item(trade, id)
+	for i = 1, 4 do
+		local inst = trade["item" .. i];
+		if(inst.valid and inst:GetID() == id) then
+			return true;
+		end
+	end
+	return false;
+end
+
 function event_trade(e)
 	local item_lib = require("items");
 
-	if(item_lib.check_turn_in(e.trade, {item1 = 13825})) then
+	if(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13825})) then -- Poacher's Head, needs amiable or better
 		e.self:Say("You have served us well. The harmony of the forest shall be preserved. I have word that theses infidels were all working for one man. Find me evidence pertaining to this man. Surely one of these poachers has something which could aid in finding this man. We must stop him to stop the poachers. Go in peace.");
-		e.other:SummonItem(10004);
+		e.other:SummonItem(eq.ChooseRandom(10004, 10015, 7017, 7008, 13003)); -- Copper Band, Malachite, Fishing Spear, Rusty Rapier, Small Lantern
+		e.other:GiveCash(0,math.random(5, 17),0,0); -- 5 to 17 silver, an estimate: the wiki only says "a small amount of coin"
 		e.other:Ding();
 		e.other:Faction(298,20,0);
 		e.other:Faction(266,20,0);
@@ -27,6 +38,8 @@ function event_trade(e)
 		e.other:Faction(266,20,0);
 		e.other:Faction(265,-20,0);
 		e.other:AddEXP(500);
+	elseif(has_item(e.trade, 13825)) then -- below amiable: the head goes back
+		e.self:Say("You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this."); -- Rarnan Lapice's and Lumi Stergnon's line, the wiki has none for him
 	end
 	item_lib.return_items(e.self, e.other, e.trade);
 end
