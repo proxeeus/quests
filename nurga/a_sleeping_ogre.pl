@@ -8,7 +8,7 @@ sub EVENT_ITEM {
  if(plugin::check_handin(\%itemcount, 1685 => 1)){
   # Monk Epic 1.0
   quest::say("Your path of wanton destruction ends here, $name. Gwan and Eejag were impatient and hot-headed. You will not defeat me, for I have the patience and perseverance of stone, unlike the children you have beaten before me.");
-  quest::depop();
+  quest::depop_withtimer();
   # Spawn: Trunt
   my $x = $npc->GetX();
   my $y = $npc->GetY();
@@ -16,4 +16,5 @@ sub EVENT_ITEM {
   my $h = $npc->GetHeading();
   quest::spawn2(107161,0,0,$x,$y,$z,$h);
  }
+ plugin::return_items(\%itemcount);
 }
