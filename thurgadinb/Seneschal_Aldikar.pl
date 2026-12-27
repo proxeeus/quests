@@ -3,10 +3,10 @@ my $isInPrivateQuarters = undef;
 
 sub EVENT_SIGNAL {
 	if($signal==1) {
-		quest::moveto(5,780,38,260,true);
+		quest::moveto(5,780,38,260,1);
 	}
 	if($signal==2) {
-		quest::moveto(-3,693,69,258,true);
+		quest::moveto(-3,693,69,258,1);
 		$isInPrivateQuarters = undef;
 	}
 }
@@ -40,7 +40,7 @@ sub EVENT_ITEM {
 	if($entity_list->GetNPCByNPCTypeID(129098) && plugin::check_handin(\%itemcount, 30164 => 1) )  {
 		quest::say("Well done $name, I have heard of your victory over the Ry'Gorr. If you are willing to assist the crown further please follow me.");
 		quest::summonitem(30164);
-		quest::moveto(5, 780, 37, 260,true);
+		quest::moveto(5, 780, 37, 260,1);
 		$ringQuest = "true";
 
 	}
@@ -86,7 +86,7 @@ sub EVENT_TIMER {
 		
 		if($entity_list->GetNPCByNPCTypeID(129098)){
 			$isInPrivateQuarters = undef;
-			quest::moveto(-3,693,69,258,true);
+			quest::moveto(-3,693,69,258,1);
 		}
 	}
 }

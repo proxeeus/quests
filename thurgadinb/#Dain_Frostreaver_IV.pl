@@ -1,10 +1,10 @@
 sub EVENT_SIGNAL {
 	if($signal==1) {
-		quest::moveto(-6,774,66,224,true);
+		quest::moveto(-6,774,66,224,1);
 		
 	}
 	if($signal==2) {
-		quest::moveto(4,690,69,256,true);
+		quest::moveto(4,690,69,256,1);
 		
 	}
 }
