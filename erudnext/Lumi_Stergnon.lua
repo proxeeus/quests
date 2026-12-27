@@ -2,15 +2,19 @@ function event_say(e)
 	local fac = e.other:GetFaction(e.self);
 
 	if(e.message:findi("hail")) then
-		e.self:Say("Peace and tranquility be with you, $name.  Are you a [new acolyte of peace] or are you [here to pay homage] to the child of tranquility?");
+		e.self:Say("Peace and tranquility be with you, " .. e.other:GetName() .. ".  Are you a [new acolyte of peace] or are you [here to pay homage] to the child of tranquility?");
 	elseif(e.message:findi("new acolyte of peace")) then
 		e.self:Say("Then you shall learn the ways of Quellious and learn to do as you are told by higher ranking members. It is time for you to do the lesser duties of a young priest. Which will it be? [Retrieve the Peacekeeper staffs] or [battle the undead]?")
 	elseif(e.message:findi("retrieve the Peacekeeper staffs")) then
 		e.self:Say("Then take this note to the woodworker in Toxxulia Forest. His name is Emil Parsini. He shall have the staff to be returned to the temple.");
 		e.other:SummonItem(18833); -- A Sealed Letter for Emil Parsini
 	elseif(e.message:findi("battle the undead")) then
-		e.self:Say("Then you shall venture to Toxxulia Forest. There has been an increase in skeleton sightings lately. I do not know their origin, but I believe that your efforts will reduce their numbers! Take this box. Return it to me when you have filled it with the bones of these undead creatures and combined it. May Quellious' light guide you.");
-		e.other:SummonItem(17941); -- Box for Bones
+		if(fac <= 4) then -- needs amiable or better
+			e.self:Say("Then you shall venture to Toxxulia Forest. There has been an increase in skeleton sightings lately. I do not know their origin, but I believe that your efforts will reduce their numbers! Take this box. Return it to me when you have filled it with the bones of these undead creatures and combined it. May Quellious' light guide you.");
+			e.other:SummonItem(17941); -- Box for Bones
+		else
+			e.self:Say("You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this.");
+		end
 	elseif(fac <= 4) then
 		if(e.message:findi("important missions")) then
 			e.self:Say("We have need of skilled priests. We have learned that a High Guard battle staff has been stolen. We require a priest to [track down the staff].")
@@ -26,7 +30,7 @@ end
 function event_trade(e)
 	local item_lib = require("items");
 
-	if(item_lib.check_turn_in(e.trade, {item1 = 13882})) then -- A Box of Bones
+	if(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13882})) then -- A Box of Bones, needs amiable or better
 		e.self:Say("This is fabulous work, my friend! You have served your people well. Take this as a gift. I hope it can be of use to you. We need proof of these skeletons' origins. Continue the eradication of the undead and find out who creates them. Once you know, bring their head to me.");
 		e.other:Faction(298,10,0);  -- Peace Keepers (Quellious temple)      
 		e.other:Faction(266,5,0);  -- High Council of Erudin      
