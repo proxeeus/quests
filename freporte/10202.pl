@@ -6,6 +6,6 @@ sub EVENT_ITEM {
     quest::signal(10128);
   quest::summonitem(19918);
   quest::depop();
-    
   }
+  plugin::return_items(\%itemcount);
 }
