@@ -21,10 +21,8 @@ function event_waypoint_arrive(e)
 	end
 end
 
-function event_signal(e)
-	if(e.wp == 14) then
-		e.self:Say("Ooooh.. Bllaughhh.. Ooh.. I need some tonic.");
-	end
+function event_signal(e) -- from Flynn, after his joke
+	e.self:Say("Ooooh.. Bllaughhh.. Ooh.. I need some tonic.");
 end
 
 function event_trade(e)

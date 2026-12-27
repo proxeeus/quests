@@ -1,9 +1,8 @@
+-- Vasty Deep Water: she is here by night and in Erudin Palace by day (erudnint/Nolusia_Finharn.lua).
 function event_say(e)
 	if(e.message:findi("hail")) then
-		e.self:Say("Greetings, " .. e.other:GetName() .. "! Has Lanken sent you to see me? Are you a [visitor or citizen of Erudin]?");
-	elseif(e.message:findi("visitor of erudin")) then
-		e.self:Say("Then, remember, inside the palace walls, never speak the names of those defilers who have passed on. I shall be at the Vasty Inn later tonight. I can answer your questions there.");
-	elseif(e.message:findi("moodoro")) then
+		e.self:Say("Good evening. Are not the stars beautiful? Somewhere out there, I imagine there is another world and another person staring right back at me. If you have business with me, please save it for the morning in the palace.");
+	elseif(e.message:findi("moodoro") or e.message:findi("your brother")) then
 		e.self:Say("Moodoro Finharn is my brother. He was a good boy up until he met that accursed halfling named [Flynn] Merrington.");
 	elseif(e.message:findi("flynn")) then
 		e.self:Say("Flynn Merrington talked my brother into stealing waters from the [Vasty Deep] and selling them to any buyers they could find. The waters from the Vasty Deep are sacred. That is why they started their [business].");
@@ -38,6 +37,7 @@ function event_trade(e)
 		e.other:Faction(265,-10); -- Heretics
 		e.other:Faction(267,5,0); -- High Guard of Erudin
 		e.other:AddEXP(100);
+		e.other:GiveCash(11,0,0,0); -- 11 copper, from the wiki
 		e.other:SummonItem(eq.ChooseRandom(13122, 5019, 6017));
 	end
 	item_lib.return_items(e.self, e.other, e.trade);
