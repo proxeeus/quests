@@ -18,6 +18,9 @@ sub EVENT_SPAWN {
 
 
 sub EVENT_SAY {
+	if($text=~/hail/i && !$ringQuest && $faction <= 4) { # amiable or better, not while he leads a player to his room
+		quest::say("And a good day to you, $race. I must say that I'm impressed that your people were even able to make it to our continent, let alone survive the frigid temperatures of it. I am Seneschal Aldikar, Commander of the Armies of Thurgadin, known by some as the Sword of the Dain. My armies are currently undergoing intensive training and are ready for a full assault on Kael Drakkel as soon as his majesty gives the order.");
+	}
 	if($text=~/i will accept this task/i && $ringQuest && $isInPrivateQuarters){
 		quest::say("In this box, place the accursed dirk of the fallen Rodrick. With it combine the heads of every traitor you dispose of. When this is done give the box and the velium insignia ring to the Dain directly. On behalf of the crown and all good Coldain, I thank you ... May Brell be with you.");
 		quest::summonitem(17055); 
