@@ -17,7 +17,7 @@ function event_say(e)
 		e.other:SummonItem(19633);
 	elseif(e.message:findi("dismal warrior boot")) then
 		e.self:Say("To assemble Dismal Warrior Mail Boots you will need to obtain two bricks of crude iron and smelt them in a [forge] with a Water Flask and this crude Boot Mold. Once that is done combine the Crude Iron Boots with two Ruined Coyote Pelts, and two Dune Spiderling Hairs in the Mail Assembly Kit.");
-		e.other:SummonItem(19632);
+		e.other:SummonItem(19634); -- Crude Boot Mold
 	elseif(e.message:findi("dismal warrior vambrace")) then
 		e.self:Say("To assemble Dismal Warrior Vambraces you will need to obtain two bricks of crude iron and smelt them in a [forge] with a Water Flask and this Crude Vambrace Mold. Once that is done combine the Crude Iron Vambraces with a Low Quality Coyote Pelt and two Desert Tarantula Patella in the Mail Assembly Kit.");
 		e.other:SummonItem(19635);
@@ -30,7 +30,7 @@ end
 function event_trade(e)
 	local item_lib = require("items");
 
-	if(item_lib.check_turn_in(e.trade, {item1 = 26644})) then
+	if(item_lib.check_turn_in(e.trade, {item1 = 19843})) then -- Note to Rolfic Gohar
 		e.self:Say("I see now we have similar interests. I will help you get outfitted in an affordable suit of armor to help you in your endeavors. You will need this Mail Assembly Kit to aid you in the construction of the armor. The materials required depend on the armor section you desire to craft. Do you plan to construct a [dismal warrior helm], a [dismal warrior bracer], [dismal warrior gauntlets], [dismal warrior boots], [dismal warrior vambraces], [dismal warrior greaves], or a [dismal warrior breastplate].");
 		e.other:SummonItem(17124);
 		e.other:Ding();

@@ -37,6 +37,7 @@ function event_trade(e)
 			e.other:Faction(281,1,0);
 			e.other:Faction(291,1,0);
 			e.other:AddEXP(15);
+			e.other:GiveCash(0,0,math.random(1,3),0); -- 1 to 3 gold per tonic
 			Tumpy_Tonic = Tumpy_Tonic - 1;
 		until Tumpy_Tonic == 0
 	end

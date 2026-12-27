@@ -2,14 +2,14 @@ function event_say(e)
 
 		if(e.message:findi("hail")) then
 			e.self:Say("What do you need?  Be specific. I'm busy right now!");
+		elseif(e.message:findi("unjeweled dragon head hilt")) then
+			e.self:Say("That just looks like it's missing some gems. I'm not quite sure what type of gems either but I can tell you two things about them just by the settings.  They were all different. and they all were very. very expensive. If I try to put the wrong kind of gems in these slots. it may be ruined forever.  I'll do whatever you want though. Just bring me the three gems you want me to try and put in the hilt.");
+		elseif(e.message:findi("severely damaged dragon head hilt")) then
+			e.self:Say("Where in the world did you drag that up?!' He peers closely at the severely damaged dragon head hilt. 'This metal is the same material that some mages use to make powerful golems and this other metal looks like rejesiam ore. If you can find some of those materials, I can fix this hilt up easily.");
 		elseif(e.message:findi("hilt")) then
 			e.self:Say("What is it you need to be knowing about hilts?  Do you need one made or [repaired]?");
 		elseif(e.message:findi("repaired")) then
 			e.self:Say("Well, tell me the name of the hilt you need repaired and I'll see what I can do.");
-		elseif(e.message:findi("unjeweled dragon head hilt")) then
-			e.self:Say("That just looks like it's missing some gems. I'm not quite sure what type of gems either but I can tell you two things about them just by the settings.  They were all different. and they all were very. very expensive. If I try to put the wrong kind of gems in these slots. it may be ruined forever.  I'll do whatever you want though. Just bring me the three gems you want me to try and put in the hilt.");
-		elseif(e.message:findi("Severely Damaged Dragon Head Hilt")) then
-			e.self:Say("Unfortunately, this hilt can only be reforged with the proper components. You might have a rough time finding the correct ore types needed for this hilt. I'll do whatever you want though. Just bring me the two components you want me to use to try and reforge this hilt with and I'll do it.");
 		elseif(e.message:findi("golem")) then
 			e.self:Say("That metal is used as the 'soul' of powerful magical constructions like golems. I do not know any place in this world where you could find a golem with a living center as powerful as this once was.");
 		elseif(e.message:findi("rejesiam")) then
