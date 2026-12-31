@@ -38,7 +38,7 @@ quest::say("There are many campaigns we administer from within our city, Paineel
 }
  }
 sub EVENT_ITEM {
-  if(plugin::check_handin(\%itemcount, 1761=> 1)) {
+  if($faction <= 5 && plugin::check_handin(\%itemcount, 1761=> 1)) { # Kobold Molar, indifferent or better
     quest::say("Not bad, $name. Here is your reward. If you slay enough of these dogs, Sheltuin may have a more important task for you to perform.");
     my $random_result = int(rand(10));
     if($random_result==1) {

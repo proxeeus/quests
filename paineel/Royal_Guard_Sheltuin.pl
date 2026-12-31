@@ -15,6 +15,15 @@ if($text=~/interested/i)
 if($text=~/fool/i)
 {quest::say("Whoever it is. obviously is not an Erudite. even though he appears to be. Only an outsider would take us to be such idiots as to fall for their pitiful attempt at disguise. Or perhaps....well. never mind that. I want you to enter the kobold lair and find these crates. Return one to me and we'll decide what to do from there.");
 }
+
+if($text=~/important task/i)
+{quest::say("According to the evidence we've uncovered, it appears the kobolds are nothing but pawns to harass us. Or perhaps even all of Odus. If they wish to play these games, then we'll humor them. We'll take their pawn with one of our knights. Will you [be the knight], $name?");
+}
+
+if($text=~/be the knight/i)
+{quest::say("Then you will deliver this chest for us. Don't worry about what's inside it. Although we enjoy our solitude, we do make allies. We also make use of those allies. We will do so now. Take the chest to Lyris Moonbane below the human city of Qeynos. You will then follow her instructions and complete any tasks she assigns you. In return, she will send you back with what we wish. Fear is our armor.");
+quest::summonitem(1792);#Heavy Locked Chest
+}
               }
 
 sub EVENT_ITEM
@@ -37,6 +46,22 @@ if(plugin::check_handin(\%itemcount, 1776 => 1,1777 => 1, 18174 => 1, 1778 =>1))
     quest::say("'Honestly $name, I thought you would not return. Such strength and intelligence in a Knight of Fear I have not seen for quite some time. Wear this in pride of the ancient Ridossan. Perhaps when you are ready, i will give you a more [important task]. This conspiracy must be stopped.'");
     quest::exp(137180);
     quest::summonitem(1764);#Leggings of Ridossan       
+    quest::faction(265,20); #Heretics
+    quest::faction(242,-20); #Deepwater Knights
+    quest::faction(254,-20); #Gate Callers
+    quest::faction(231,-20); #Craftkeepers
+    quest::faction(233,-20); #Crimson Hands
+                           }
+if(plugin::check_handin(\%itemcount, 1892 => 1)){#Empty Jar
+
+    quest::say("Well done, $name! Now we need only wait for the kobolds to start dying off and our plan will be complete. Should only take 8 years or so. One such as yourself will wear this ancient armor well. The Tunic of the crusader Ridossan is now yours. He shall watch over and praise you in your triumphs... your defeats on the other hand... well, never mind that.");
+    quest::exp(137180);
+    quest::summonitem(1765);#Tunic of Ridossan
+    quest::faction(265,40); #Heretics
+    quest::faction(242,-40); #Deepwater Knights
+    quest::faction(254,-40); #Gate Callers
+    quest::faction(231,-40); #Craftkeepers
+    quest::faction(233,-40); #Crimson Hands
                            }
     plugin::return_items(\%itemcount);
 }

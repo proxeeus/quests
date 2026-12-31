@@ -8,20 +8,20 @@ sub EVENT_SAY {
   if($text=~/hail/i) {
     quest::say("Hello. Please leave me be. I am studying several interesting essays on mana storage devices.");
   }
-  if($text=~/i wish to speak to you on a matter of the soul/i) {
-    quest::say("I haven't heard anyone say that in a while. I am surprised that you want to follow the legacy of Azraxs. Take this book and write down the instructions on how to complete your soul trap and then give the book back to me.");
+  elsif($text=~/matter of the soul/i && $faction <= 3) { #kindly or better
+    quest::say("Hrmm. That's a phrase I have not heard for some time, and one I thought I would not hear again, any time soon. So another fool seeks Azrax's legacy, eh? Well, so be it. Take this and follow its instructions. When you are finished reading and scribing, give it back to me.");
     quest::summonitem(18956); #Tattered Book
+  }
+  elsif($text=~/crystal of capturing/i && $faction <= 3) {
+    quest::say("Ah. An interesting little item. Of great use in so many different ways. Its creation is a thing of some mystery. Few in the land know the particulars of its making. Find yourself the enchanter Jalen Goldsinger. Often he roams the misty forests of Tox.");
   }
 }
 
 sub EVENT_ITEM {
-  if(plugin::check_handin(\%itemcount, 18956 => 1)) { #Tattered Book
-    quest::say("Here is the first part. Now, go and gather the components from the list. Once your trap is ready, you will know what to do.");
+  if($faction <= 3 && plugin::check_handin(\%itemcount, 18956 => 1)) { #Tattered Book, kindly or better
+    quest::say("For your sake, I wish you a quick and painless death. For mine, I wish you a slow and painful one, as a warning to any fool who wishes to follow in your path.");
     quest::summonitem(17803); #Soul Trap
   }
-  else {
-    quest::say("I don't need this.");
-    plugin::check_handin(\%itemcount);
-  }
+  plugin::return_items(\%itemcount);
 }
 #END of FILE Zone:paineel  ID:75029 -- Ernax_the_Scholar

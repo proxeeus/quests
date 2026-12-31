@@ -14,9 +14,14 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-  if(plugin::check_handin(\%itemcount, 13716 => 1, 16989 => 1, 1437 => 1, 7005 => 1)) { #Kerran Doll, Ichor, Initiate Symbol of Cazic Thule, Giant Snake Fang
+  if($faction <= 5 && plugin::check_handin(\%itemcount, 13716 => 1, 16989 => 1, 1437 => 1, 7005 => 1)) { #Indifferent or better: Kerran Doll, Ichor, Initiate Symbol of Cazic Thule, Giant Snake Fang
     quest::say("Excellent work, $name. You are well on your way to proving yourself worthy to serve Cazic Thule.");
     quest::summonitem(1438); #Disciple Symbol of Cazic Thule
+    quest::faction(265,10);  #Heretics
+    quest::faction(231,-30); #Craftkeepers
+    quest::faction(233,-30); #Crimson Hands
+    quest::faction(242,-30); #Deepwater Knights
+    quest::faction(254,-30); #Gate Callers
     quest::exp(2000);
   }
   plugin::return_items(\%itemcount);

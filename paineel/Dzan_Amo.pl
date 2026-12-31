@@ -16,7 +16,7 @@ sub EVENT_SAY {
 sub EVENT_ITEM {
   if(plugin::check_handin(\%itemcount, 13069 => 2, 13250 => 2)) { #Bat Fur x 2, Fire Beetle Leg x 2
     quest::say("Very good young one. Here is something to assist in your studies of the principles of terror.");
-    #quest::summonitem(); #Cleric scroll? Still need to figure out true reward.
+    quest::summonitem(quest::ChooseRandom(15203,15207,15201,15208,15209,15014,15205,15210)); #Cure Poison, Divine Aura, Flash of Light, Lull, Spook the Dead, Strike, True North, Yaulp
     quest::faction(265, 5);  #Heretics
     quest::faction(242, -5);  #Deepwater Knights
     quest::faction(254, -5); #Gate Callers

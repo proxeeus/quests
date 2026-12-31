@@ -1,5 +1,10 @@
-function event_say(e) -- no matter what you say, he'll always respond to this text.
-	e.self:Say('Close the door and be gone fool! You are going to give away my hiding spot!');
+function event_say(e)
+	if(e.message:findi("reanimation")) then
+		-- the wiki's line, with the lightstone he takes here in place of the Fire Beetle Eye
+		e.self:Say("So you want the powder of reanimation, eh? Well, you can have it if you can get it from that terrible abomination I have created! Perhaps you have a greater lightstone for me so that I may see my way out of here!");
+	else
+		e.self:Say('Close the door and be gone fool! You are going to give away my hiding spot!');
+	end
 end
 
 function event_trade(e)

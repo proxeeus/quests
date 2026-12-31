@@ -14,7 +14,7 @@ sub EVENT_SAY {
 	if($text=~/hail/i) {
 		quest::say("I hope you have a good reason for disturbing my contemplations. Perhaps you [seek the knowledge] of those who meditate within this Temple of Fear?");
 	}
-	if($text=~/I seek knowledge/i) {
+	if($text=~/seek (the )?knowledge/i) {
 		quest::say("It is the secrets of Fear you seek, but first you must prove your devotion to our temple. There are pack rats within the city that have a habit of getting into things. Some of these rats have ingested a concoction developed by the necromancers of this great city. The rats have since died and, due to the concoction, their undead corpses now roam the fields. Bring me four livers from these undead rats so that we may examine them.");
 	}
 	if($text=~/duties/i) {
@@ -51,8 +51,10 @@ sub EVENT_ITEM {
 		quest::faction(233,-100); # Crimson Hands
 		quest::exp(100);
 	}
-	elsif (plugin::check_handin(\%itemcount, 13270 => 4)) {
+	elsif ($faction <= 5 && plugin::check_handin(\%itemcount, 13270 => 4)) { # Infected Rat Livers, indifferent or better
 		quest::say("Well done, go now and continue your contemplations of fear. Keep up with your [duties] and you will soon be reaping the rewards granted by our Lord Cazic-Thule!!");
+		quest::summonitem(1437); # Initiate Symbol of Cazic Thule
+		quest::givecash(8,5,0,0);
 		quest::exp("200");
 		quest::faction("265","10");
 		quest::faction("231","-30");
@@ -60,9 +62,10 @@ sub EVENT_ITEM {
 		quest::faction("242","-30");
 		quest::faction("254","-30");
 	} 
-	elsif (plugin::check_handin(\%itemcount, 13074 => 1, 16990 => 1, 14102 => 1, 14103 => 1)) {
-		quest::say("Excellent Job $name. These components will help with our research immeasurably. You will soon be reaping the rewards granted by our Lord Cazic-Thule!! If you want to further assist our research effots, talk to Atdehim Sqonci.");
-		quest::summonitem("1437");
+	elsif ($faction <= 4 && plugin::check_handin(\%itemcount, 13074 => 1, 16990 => 1, 14102 => 1, 14103 => 1)) { # Zombie Skin, Embalming Dust, Charred Bone Chips, Vial of Tunare's Breath, amiable or better
+		quest::say("Excellent work, young apostle of Fright. Our chanters have successfully summoned the avatar. Hurry and hand him this mundane helm so that he may forge it into a valuable symbol of your devotion to the principles of Fear!");
+		quest::summonitem(14101); # Mundane Helm
+		quest::unique_spawn(75169,0,0,457,1230,-37,256); # Avatar of Fright, in the same room as the Avatar of Dread, 17 units beside him
 		quest::exp("1000");
 		quest::faction("265","150");
 		quest::faction("231","-30");

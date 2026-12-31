@@ -11,7 +11,8 @@ end
 function event_trade(e)
 	local item_lib = require("items");
 	
-	if(item_lib.check_turn_in(e.trade, {item1 = 16540,item2 = 13739,item3 = 14111,item4 = 14112}) and e.other:GetFaction(e.self) < 5) then
+	-- the faction comes first: check_turn_in takes the items out of the trade, and they would be lost
+	if(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 16540,item2 = 13739,item3 = 14111,item4 = 14112})) then
 		e.self:Say("Commendable work, you have proven yourself a valuable member of our order. Our chanters have summoned the avatar of Dread. Hurry and take him this mundane shield so that he may forge it into a truly valuable symbol of your devotion to the lord of Fear!");
 		e.other:SummonItem(14105);
 		e.other:Ding();
@@ -22,7 +23,7 @@ function event_trade(e)
 		e.other:Faction(233,-400,0);
 		e.other:AddEXP(1000);
 		e.other:GiveCash(math.random(9),math.random(9),math.random(9),math.random(9));
-		eq.unique_spawn(75164,0,0,474,1230,-37,256); -- spawn avatar of dread
+		eq.unique_spawn(75168,0,0,474,1230,-37,256); -- spawn avatar of dread
 	else
 		item_lib.return_items(e.self, e.other, e.trade, false);
 		e.self:Say("I require all four reagents, anything less is useless. Incompetence will get you nowhere amongst the faithful of Cazic-Thule!");

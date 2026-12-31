@@ -20,6 +20,8 @@ sub EVENT_ITEM {
     quest::faction(242,-30);  #Deepwater Knights
     quest::faction(231,-30);  #Craftkeepers
     quest::faction(233,-30);  #Crimson Hands
+    quest::givecash(9,0,4,0);
+    quest::exp(500);
   }
   if(plugin::check_handin(\%itemcount, 9967 => 1)) { #Karran's Head
     quest::say("Ah, it seems as if he was not a very cooperative kitty. So much for family. Oh well, take this token change as a show of my appreciation. Cazic-Thule shines on you in all his glorious fear this day, young one.");

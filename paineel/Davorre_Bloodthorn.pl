@@ -14,14 +14,14 @@ sub EVENT_SAY {
   if($text=~/experienced/i) { #Experienced Courier
     quest::say("Ahhhh, a youth doth approach me with such confidence! That is to be commended in and of itself. Ordinarily, I would turn you away without a second glance, but perhaps you can be of some use. Tell me, child, are you [willing to assist] me in a small, yet important, task?");
   }
-  if($text=~/willing to assist/i) { #Experienced Courier
+  if($text=~/willing to assist/i && $faction <= 4) { #Experienced Courier, amiable or better
     quest::say("Good, child. Deliver this note to Veisha Fathomwalker. You shall find her patrolling the outer regions of Toxxulia Forest. I trust that you will keep your eyes to yourself in this matter. Now go, and please travel within the veil of night, so you will not be seen by those whose minds are still clouded with delusions of Erudin's grandeur.");
     quest::summonitem(12998); #Rolled up Note
   }
 }
 
 sub EVENT_ITEM {
-  if(plugin::check_handin(\%itemcount, 12997 => 1)) { #Veisha's Engagement Ring
+  if($faction <= 4 && plugin::check_handin(\%itemcount, 12997 => 1)) { #Veisha's Engagement Ring
     quest::say("Only a few years have passed and her heart has already forgotten me. No doubt she has found another to warm her bed. Go, find her new lover, and bring me nothing less than his head.");
     quest::faction(265,5);  #Heretics
     quest::faction(242,-5);  #Deepwater Knights
@@ -29,7 +29,7 @@ sub EVENT_ITEM {
     quest::faction(231,-5);  #Craftkeepers
     quest::faction(233,-5);  #Crimson Hands
   }
-  elsif(plugin::check_handin(\%itemcount, 12996 => 1)) { #Phaeril Nightshire's Head
+  elsif($faction <= 4 && plugin::check_handin(\%itemcount, 12996 => 1)) { #Phaeril Nightshire's Head
     quest::say("Apparently her choice in suitors has drifted to the most pathetic of wretches ever to slither Odus. You have done well, child. I ask of you one last task before my message to Veisha is complete. Here, deliver this to her with my most sincere regards.");
     quest::summonitem(12995); #A Locked Chest
     quest::faction(265,5);  #Heretics
@@ -38,7 +38,7 @@ sub EVENT_ITEM {
     quest::faction(231,-5);  #Craftkeepers
     quest::faction(233,-5);  #Crimson Hands
   }
-  elsif(plugin::check_handin(\%itemcount, 12994 => 1)) { #Veisha Fathomwalker's Head
+  elsif($faction <= 4 && plugin::check_handin(\%itemcount, 12994 => 1)) { #Veisha Fathomwalker's Head
     quest::say("My revenge has been satisfied. Thank you, my child. You have proven yourself to be a most worthy asset to our cause. Here, I no longer have any use for this, my ties to the old life are now severed.");
     quest::summonitem(5526); #Battle Worn Halberd
     quest::exp(6000);
