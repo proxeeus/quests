@@ -23,6 +23,7 @@ sub EVENT_ITEM {
       quest::faction(227,100); # Clerics of Underfoot
       quest::faction(274,100); # Kazon Stormhammer
       quest::faction(293,75); # Miners Guild 249
+      quest::exp(100);
    }
    if (($faction <= 4) && (plugin::check_handin(\%itemcount, 12279 => 1))) {
       quest::say("The chalice is returned!! Praise be to Brell!! You have proven yourself to our church and have earned our respect. Let me welcome you into our brotherhood with the Cape of Underfoot. Wear it with pride as all of our finest paladins do.");

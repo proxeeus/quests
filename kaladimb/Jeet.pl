@@ -72,9 +72,9 @@ sub EVENT_ITEM {
       quest::faction(223, -10); # Circle Of Unseen Hands
       quest::faction(379, -10); # Butcherblock Bandits
       quest::faction(241, 10);  # Deeppockets
-      quest::faction(244, -10); # Ebon Mask
+      quest::faction(5008, -10); # Hall of the Ebon Mask
       quest::exp(5000);
-      quest::summonitem(quest::ChooseRandom(2108,2124,2118,2116,2120,2123));
+      quest::summonitem(quest::ChooseRandom(2113,2114,2119,2121,2122)); # Small Tattered Skullcap, Mask, Belt, Wristbands, Gloves
      }
    elsif (($faction <= 4) && (plugin::check_handin(\%itemcount, 13282 => 1))) { # Scrap Metal
         quest::say("Great work!! We need this junk for something and we sure didn't need this rat sucking up any of our gems. Here. This is a Mining Cap 628. It's not much, but it is the mark of our miners and provides light for mining purposes. Hold onto it. You never know when we may call upon you to produce it.");
@@ -82,7 +82,7 @@ sub EVENT_ITEM {
       quest::faction(223, -10); # Circle Of Unseen Hands
       quest::faction(379, -10); # Butcherblock Bandits
       quest::faction(241, 10);  # Deeppockets
-      quest::faction(244, -10); # Ebon Mask
+      quest::faction(5008, -10); # Hall of the Ebon Mask
       quest::exp(5000);
       quest::summonitem(12165); # Miners Cap 628
    }
@@ -92,7 +92,7 @@ sub EVENT_ITEM {
       quest::faction(223, -10); # Circle Of Unseen Hands
       quest::faction(379, -10); # Butcherblock Bandits
       quest::faction(241, 10);  # Deeppockets
-      quest::faction(244, -10); # Ebon Mask
+      quest::faction(5008, -10); # Hall of the Ebon Mask
       quest::exp(5000);
       quest::givecash(0, 2, 0, 0);
       quest::summonitem(quest::ChooseRandom(10009, 10015, 10500));
@@ -103,7 +103,7 @@ sub EVENT_ITEM {
       quest::faction(223, -10); # Circle Of Unseen Hands
       quest::faction(379, -10); # Butcherblock Bandits
       quest::faction(241, 10);  # Deeppockets
-      quest::faction(244, -10); # Ebon Mask
+      quest::faction(5008, -10); # Hall of the Ebon Mask
       quest::exp(5000);
       quest::summonitem(10005);
    }

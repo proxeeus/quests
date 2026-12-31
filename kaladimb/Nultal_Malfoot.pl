@@ -15,7 +15,7 @@ sub EVENT_ITEM {
     quest::say("Be healed!");
     $npc->CastSpell(17,$userid); #Light Healing
   }
-  if(plugin::check_handin(\%itemcount, 14030 => 4)) { #Skunk Scent Gland
+  if($faction <= 4 && plugin::check_handin(\%itemcount, 14030 => 4)) { #Skunk Scent Gland
     quest::say("I thank you for your good deed. I trust it was not a problem. Take this scroll. A cleric of this cathedral will find it useful. May the power of Underfoot be with you.");
     quest::summonitem(quest::ChooseRandom(15203,15229,15560,15036,15216)); #Random Spell: Cure Poison, Fear, Furor, Gate, Stun
     quest::faction(227,5); #Clerics of Underfoot

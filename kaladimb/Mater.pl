@@ -62,7 +62,7 @@ sub EVENT_ITEM {
          quest::faction(223, -10); # Circle Of Unseen Hands
          quest::faction(379, -10); # Butcherblock Bandits
          quest::faction(241, 10);  # Deeppockets
-         quest::faction(244, -10); # Ebon Mask
+         quest::faction(5008, -10); # Hall of the Ebon Mask
          quest::exp(5000);
          quest::summonitem(12161); # Mining Pick 628
       }
@@ -79,7 +79,7 @@ sub EVENT_ITEM {
       quest::faction(223, -5); # Circle of Unseen Hands
       quest::faction(379, -5); # Butcherblock Bandits
       quest::faction(241, 5); # Deeppoockets
-      quest::faction(244, -15); # Ebon Mask
+      quest::faction(5008, -15); # Hall of the Ebon Mask
       quest::exp(100);
    }
    
