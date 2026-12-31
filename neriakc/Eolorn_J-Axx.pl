@@ -17,7 +17,7 @@ sub EVENT_SAY {
   if($text=~/take/i) {
     quest::say("We have rogues operating in a few great cities. We send young rogues to retrieve the monthly take. We have been awaiting the Freeport delivery. The last youth I sent must have been killed along the way. I will need a new runner to [retrieve the chest].");
   }
-  if($text=~/chest/i) {
+  if($text=~/retrieve the chest/i && $faction <= 4) { #amiable or better
     quest::say("You seem able enough. Here. Take this note to Freeport. Go through the Commonlands and be careful not to encounter any Freeport guards. There is a network of aqueducts accessible through hidden passages. Search the outside walls of Freeport. Take the note to Giz. She will meet you at night, on an island in the harbor. Good luck.");
     quest::summonitem(18844);
   }
@@ -36,12 +36,23 @@ sub EVENT_ITEM {
 		quest::say("You wanna be part of the Ebon Mask, huh? Well, you'll need to impress me. Here's your guild tunic. Return to me when you have become more experienced in our art, I will be able to further instruct you on how to progress through your early ranks, as well as in some of the various [trades] you will have available to you. Go find Hekzin, he'll have some work for you, I'm sure. Don't screw up, kid. That pretty face of yours would make a fine trophy, got it? Now, quit breathin' my air, and go get some work done.");
 		quest::ding();
 		quest::summonitem(13581); #Old Black Tunic*
-		quest::faction(244,100); #Ebon Mask
+		quest::faction(5008,100); #Hall of the Ebon Mask
 		quest::faction(262,-5); #Guard of Qeynos
 		quest::faction(320,-25); #Wolves of the North
 		quest::faction(263,-10); #Guardians of the Vale
 		quest::faction(329,-25); #Carson McCabe
 		quest::exp(100);
+	}
+	if($faction <= 4 && plugin::check_handin(\%itemcount, 13891 => 1)) { #Locked Chest, amiable or better
+		quest::say("You have returned with the Freeport take. Good work. Here, take this for your trouble."); #text made up
+		quest::summonitem(1051); #Rat Pelt Cape
+		quest::givecash(0,8,0,0); #coin and experience aren't on the wiki, these are Tani N`Mar's
+		quest::exp(5000);
+		quest::faction(5008,5); #Hall of the Ebon Mask
+		quest::faction(262,-5); #Guards of Qeynos
+		quest::faction(320,-5); #Wolves of the North
+		quest::faction(263,-5); #Guardians of the Vale
+		quest::faction(329,-5); #Carson McCabe
 	}
 	#do all other handins first with plugin, then let it do disciplines
 	plugin::try_tome_handins(\%itemcount, $class, 'Rogue');

@@ -1,5 +1,5 @@
 #Loveal_S-Nez.pl
-#Sir Lindeal's Testimony/Thex Mallet/SK Trainer
+#Sir Lindeal's Testimony/Thex Mallet/Messages For Neriak/SK Trainer
 
 sub EVENT_SAY { 
 	if($text=~/Hail/i){
@@ -8,7 +8,10 @@ sub EVENT_SAY {
 	if($text=~/delegated duties/i){
 		quest::say("Why do you ask? I know why. Glory has captured your affections. Those who seek glory find death. Still, you may be of some use. Before I assign you a task, I must be assured of your power. I require you to [perform a test].");
 	}
-	if($text=~/perform a test/i){
+	if($text=~/perform a test/i && $faction > 5){
+		quest::say("How dare you enter my presence?! In the name of the Dead I should strike you down!");
+	}
+	elsif($text=~/perform a test/i){
 		quest::say("In the Lavastorm Mountain Range there have been sightings of a paladin, one Sir Lindeal. He has compromised our routes between.. well, that is none of your concern. All you need to know is that this paladin of the Temple of Marr must be sent to his everlasting life. Do so and prove your worth to us. I await your proof. Use no assistance. If you are truly his equal then I shall know. I know all.");
 	}
 	if($text=~/appointed tasks/i){
@@ -16,6 +19,9 @@ sub EVENT_SAY {
 	}
 	if($text=~/Thex Mallet/i){
 		quest::say("All you can know is that the Thex Mallet is desired by our Queen. If we are not successful in its retrieval, it will be our heads which adorn her trophy room. We have learned its location and believe it to be broken into three separate pieces.");
+	}
+	if($text=~/befallen/i){
+		quest::say("Long ago, Befallen was a military outpost of the Koada'Dal. When they fled this continent for Faydwer, they hastily abandoned the place. All save Commander Windstream. He and a few stayed on to seek the lost [Thex Mallet]. All that is known is that he never found it. In the centuries since, Befallen has become a haven for the undead.");
 	}
 	if($text=~/Queen Cristanos Thex/i){
 		quest::say("The Queen of the Teir'Dal is the most powerful of all. It is she who should sit on the throne and not King Naythox. The Dead are her humble servants. We await the day when she shall finally take her rightful position as ruler of Neriak.");
@@ -25,7 +31,7 @@ sub EVENT_SAY {
 	}
 }
 sub EVENT_ITEM {
-	if(plugin::check_handin(\%itemcount, 18828 => 1)){#Testimony
+	if($faction <= 4 && plugin::check_handin(\%itemcount, 18828 => 1)){#Testimony, amiable or better
 		quest::say("So you have succeeded where others have failed. You show promise. Take this then. You shall be a valuable asset to the Dead and soon this shall be of value to one so great. This will help you on your way. Are you still interested in my [appointed tasks]?");
 		quest::summonitem(2317);#Cloak of the Undead Eye
 		quest::givecash(0,14,0,0);#14 silver
@@ -37,7 +43,7 @@ sub EVENT_ITEM {
 		quest::faction(245,-10); #Eldritch Collective
 		quest::faction(1522,-10); #Primordial Malice		
 	}
-	if(plugin::check_handin(\%itemcount, 13390 => 1)){#Thex Mallet
+	if($faction <= 4 && plugin::check_handin(\%itemcount, 13390 => 1)){#Thex Mallet, amiable or better
 		quest::say("Oh how grand it is!! Look at it!! I feel the power trembling within. Who would have thought such an item would be abandoned? You have performed supremely. Queen Cristanos shall reward me greatly and I shall reward you greatly. Here is my weapon from years past.. the Reaper of the Dead. I believe it has one soul still trapped within.");
 		quest::summonitem(5374);#Reaper of the Dead
 		quest::givecash(0,14,0,0);#14 silver
@@ -48,6 +54,20 @@ sub EVENT_ITEM {
 		quest::faction(275,-10); #Keepers of Art
 		quest::faction(245,-10); #Eldritch Collective
 		quest::faction(1522,-10); #Primordial Malice		
+	}
+	if($faction <= 4 && plugin::check_handin(\%itemcount, 18889 => 1)){#Letter To Loveal, amiable or better
+		quest::say("I see my expeditionary unit has encountered problems. I must send a dragoon unit to [Befallen] at once. I must not allow the [Thex Mallet] to fall into the hands of some simple adventurer. Here is payment for your quick service.");
+		quest::summonitem(13009, 2);#Bandages
+		quest::summonitem(13005, 2);#Iron Ration
+		quest::summonitem(13002);#Torch
+		quest::givecash(0,8,0,0);#8 silver; coin and experience aren't on the wiki, these are Tani N`Mar's
+		quest::exp(5000);
+		quest::faction(239, 5); #The Dead
+		quest::faction(303, 5); #Queen Cristanos Thex
+		quest::faction(278,-10); #King Naythox Thex
+		quest::faction(275,-10); #Keepers of Art
+		quest::faction(245,-10); #Eldritch Collective
+		quest::faction(1522,-10); #Primordial Malice
 	}
   	#do all other handins first with plugin, then let it do disciplines
   	plugin::try_tome_handins(\%itemcount, $class, 'Shadowknight');
