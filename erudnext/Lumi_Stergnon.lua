@@ -6,8 +6,12 @@ function event_say(e)
 	elseif(e.message:findi("new acolyte of peace")) then
 		e.self:Say("Then you shall learn the ways of Quellious and learn to do as you are told by higher ranking members. It is time for you to do the lesser duties of a young priest. Which will it be? [Retrieve the Peacekeeper staffs] or [battle the undead]?")
 	elseif(e.message:findi("retrieve the Peacekeeper staffs")) then
-		e.self:Say("Then take this note to the woodworker in Toxxulia Forest. His name is Emil Parsini. He shall have the staff to be returned to the temple.");
-		e.other:SummonItem(18833); -- A Sealed Letter for Emil Parsini
+		if(fac <= 4) then -- needs amiable or better
+			e.self:Say("Then take this note to the woodworker in Toxxulia Forest. His name is Emil Parsini. He shall have the staff to be returned to the temple.");
+			e.other:SummonItem(18833); -- A Sealed Letter for Emil Parsini
+		else
+			e.self:Say("You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this.");
+		end
 	elseif(e.message:findi("battle the undead")) then
 		if(fac <= 4) then -- needs amiable or better
 			e.self:Say("Then you shall venture to Toxxulia Forest. There has been an increase in skeleton sightings lately. I do not know their origin, but I believe that your efforts will reduce their numbers! Take this box. Return it to me when you have filled it with the bones of these undead creatures and combined it. May Quellious' light guide you.");
@@ -15,13 +19,15 @@ function event_say(e)
 		else
 			e.self:Say("You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this.");
 		end
-	elseif(fac <= 4) then
-		if(e.message:findi("important missions")) then
-			e.self:Say("We have need of skilled priests. We have learned that a High Guard battle staff has been stolen. We require a priest to [track down the staff].")
-		elseif(e.message:findi("here to pay homage")) then
-			e.self:Say("Then respect our temple and keep your prayers silent.");
+	elseif(e.message:findi("important missions")) then
+		e.self:Say("We have need of skilled priests. We have learned that a High Guard battle staff has been stolen. We require a priest to [track down the staff].");
+	elseif(e.message:findi("here to pay homage")) then
+		e.self:Say("Then respect our temple and keep your prayers silent.");
+	elseif(e.message:findi("track down the staff")) then
+		if(fac <= 4) then -- needs amiable or better
+			e.self:Say("In the mountain keep called High Hold, we have heard there is a person hiring mercenaries for an attempt to obtain a High Guard battle staff. We are missing one of our staffs and believe this person has it. Go to Highpass Hold and find this person. Return the High Guard battle staff to me!");
 		else
-			e.self:Say("You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this.")
+			e.self:Say("You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this.");
 		end
 	end
 end
@@ -46,6 +52,10 @@ function event_trade(e)
 		e.other:AddEXP(600);      
 		e.other:GiveCash(12,11,0,0);
 		e.other:SummonItem(eq.ChooseRandom(17005,17002,10018,2144,2145,2146,6011,6016,6012));
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 13827,item2 = 13828})) then -- Staff Segments A and B
+		-- no source has the end of this quest: the hand-in is made up, so it has no text, exp, coin or faction
+		e.other:SummonItem(13815); -- Battle Staff (High Guard Battle Staff)
+		e.other:Ding();
 	end
 	item_lib.return_items(e.self, e.other, e.trade);
 end

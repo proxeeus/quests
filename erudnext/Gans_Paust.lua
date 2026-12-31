@@ -42,6 +42,9 @@ function event_trade(e)
 		e.self:Say("Excellent! Thank you for checking on my brother, I am glad to hear that he is well.  Here is something that shall help you on your way.");
 		e.other:SummonItem(1763);
 		e.other:Ding();
+		e.other:Faction(242,2,0); -- Deepwater Knights. The wiki has no amounts: these are Breya Nostulia's
+		e.other:Faction(266,2,0); -- High Council of Erudin
+		e.other:Faction(265,-2,0); -- Heretics
 		e.other:AddEXP(300);
 	end
 	item_lib.return_items(e.self, e.other, e.trade);

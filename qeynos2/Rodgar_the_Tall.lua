@@ -16,7 +16,7 @@ function event_trade(e)
 		e.other:SummonItem(13824); -- Wooden Shards
 		e.other:Ding();
 		e.other:Faction(291,10,0); -- +Merchants of Qeynos
-		e.other:Faction(223,10,0); -- -Circle Of Unseen Hands
+		e.other:Faction(223,-10,0); -- -Circle Of Unseen Hands
 		e.other:Faction(219,10,0); -- +Antonius Bayle
 		e.other:Faction(229,10,0); -- +Coalition of Tradefolk
 		e.other:Faction(262,10,0); -- +Guards of Qeynos

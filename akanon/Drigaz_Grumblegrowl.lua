@@ -16,6 +16,7 @@ function event_trade(e)
 		e.other:Faction(288,20,0);
 		e.other:Faction(255,20,0);
 		e.other:Faction(238,-20,0);
+		e.other:Faction(240,5,0); -- Deepmuses
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

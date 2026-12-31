@@ -17,7 +17,7 @@ end
 		e.other:Faction(266,5,0);
 		e.other:Faction(267,5,0);
 		e.other:AddEXP(1500);
-		e.other:GiveCash(50,0,0,0);
+		e.other:GiveCash(0,0,0,50); -- 50 platinum
 	end
 	item_lib.return_items(e.self, e.other, e.trade);
 end
