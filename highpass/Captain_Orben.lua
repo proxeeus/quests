@@ -3,7 +3,7 @@ function event_say(e)
 	
 	if(e.message:findi("hail")) then
 		e.self:Say("Greetings, traveler! I am Captain Orben of the Highpass Guards. I keep watch over my men and the [volunteers] here at the West Gate. It's been a busy [job] here lately, with the [gnoll raids] and all.");
-	elseif(fac < 7) then
+	elseif(fac < 8) then -- dubious or better
 		if(e.message:findi("job")) then
 			e.self:Say("We're short-handed around here, as usual. Would you like to help us out with the [Volunteer Watch]?");
 		elseif(e.message:findi("volunteer")) then
@@ -21,7 +21,12 @@ function event_trade(e)
 	local scalp = 0;
 	local item_lib =require("items");
 	
-	if(item_lib.check_turn_in(e.trade, {item1 = 13792,item2 = 13792,item3 = 13792,item4 = 13792})) then
+	-- look at the faction before check_turn_in takes the scalps, so that a refused player gets them back
+	if(fac >= 8) then
+		if(e.trade.item1.valid or e.trade.item2.valid or e.trade.item3.valid or e.trade.item4.valid) then
+			e.self:Say("I will not aid beings such as you.");
+		end
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 13792,item2 = 13792,item3 = 13792,item4 = 13792})) then
 			scalp = 4;
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13792,item2 = 13792,item3 = 13792})) then
 			scalp = 3;
@@ -32,27 +37,22 @@ function event_trade(e)
 	end
 	
 	if(scalp > 0) then
-		if(fac < 7) then
-			repeat
-				local random_copper = eq.ChooseRandom(0,1,2,3,4,5,6,7,8);
-				local random_silver = eq.ChooseRandom(0,1,2,3,4,5,6);
-				local random_gold = eq.ChooseRandom(0,1,2,3);
-				local random_plat = eq.ChooseRandom(0,1);
-				e.self:Say("Great work! Maybe you can help us out again sometime?");
-				e.other:Ding();
-				e.other:Faction(332,5,0);
-				e.other:Faction(329,2,0);
-				e.other:Faction(331,2,0);
-				e.other:Faction(230,2,0);
-				e.other:Faction(330,2,0);
-				e.other:AddEXP(1000);
-				e.other:GiveCash(random_copper,random_silver,random_gold,random_plat);
-				scalp = scalp - 1;
-			until scalp == 0
-		else
-			e.self:Say("I will not aid beings such as you."); -- text made up. faction too low and eat items.
-			scalp = 0;
-		end
+		repeat
+			local random_copper = eq.ChooseRandom(0,1,2,3,4,5,6,7,8);
+			local random_silver = eq.ChooseRandom(0,1,2,3,4,5,6);
+			local random_gold = eq.ChooseRandom(0,1,2,3);
+			local random_plat = eq.ChooseRandom(0,1);
+			e.self:Say("Great work! Maybe you can help us out again sometime?");
+			e.other:Ding();
+			e.other:Faction(332,5,0);
+			e.other:Faction(329,2,0);
+			e.other:Faction(331,2,0);
+			e.other:Faction(230,2,0);
+			e.other:Faction(330,2,0);
+			e.other:AddEXP(1000);
+			e.other:GiveCash(random_copper,random_silver,random_gold,random_plat);
+			scalp = scalp - 1;
+		until scalp == 0
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end
