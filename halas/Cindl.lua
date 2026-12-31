@@ -15,7 +15,7 @@ function event_trade(e)
 	local item_lib = require("items");
 	if(item_lib.check_turn_in(e.trade, {item1 = 13761})) then
 		e.self:Say("This is much appreciated! Please accept this used armor in return and a gold piece as well, fer yer troubles. Ye've done well! I may have a [second job] fer ye, if ye like?");
-		e.other:SummonItem(eq.ChooseRandom(2131, 2134, 2127, 2126, 2129, 2125, 2133));
+		e.other:SummonItem(eq.ChooseRandom(2131, 2134, 2127, 2126, 2129, 2125, 2133, 2136, 2130, 2135, 2132, 2128, 2171));
 		e.other:Ding();
 		e.other:Faction(328, 5);
 		e.other:Faction(320, 5);

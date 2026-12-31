@@ -1,8 +1,16 @@
+-- The errand is for friends of the Shamen of Justice (327). Her own faction is Merchants of Halas, where a new shaman of Halas
+-- is only indifferent.
+local function trusted_by_shamen(client)
+	return client:GetModCharacterFactionLevel(327) >= 100;	-- amiable or better
+end
+
 function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("Hmph. Hello, how are ye an' how do ye do? Now, what are ye planning to buy?");
 		eq.signal(29043, 1);
-	elseif(e.message:findi("Jinkus sent me to assist you")) then
+	elseif(e.message:findi("jinkus sent") and not trusted_by_shamen(e.other)) then
+		e.self:Say("The scales o' the Shamans o' Justice dinnae tip in yer favor. Ye'd best flee while ye still have the chance.");
+	elseif(e.message:findi("jinkus sent")) then
 		e.self:Say("So, ye're the next to be tested, then, eh?! I pray ye're able to return. Ye'll need to take this note to Einhorst in Clan McMannus' fishing village in the Plains o' Karana. He'll hand ye the monthly Karana clover shipment to be returned to me. Just remember, dinnae stop running! Do ye [need directions to Clan McMannus]?"); 
 		e.other:SummonItem(18831); 								-- Tattered Note identifying as Message to Clan McMannus
 	elseif(e.message:findi("need directions to Clan McMannus")) then
@@ -59,11 +67,12 @@ function event_trade(e)
 		elseif(rewardr < 7) then
 			e.other:SummonItem(eq.ChooseRandom(2031,2036,2030,2034,2027,2038,2026,2029,2025,2032,2028,2033));	-- Complete Set of Large Leather Items
 		elseif(rewardr < 10) then
-			e.other:SummonItem(eq.ChooseRandom(5043,6032,6030,7022,7024,94155,6031));							-- All SHM usable tarnished weaponry
+			e.other:SummonItem(eq.ChooseRandom(5043,6032,6030,7022,7024,6033,6031));							-- All SHM usable tarnished weaponry
 		else
 			e.other:SummonItem(2912); 																			-- Polar Bear Cloak
 		end
 	end
+	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 -- DEVELOPER: KOVOU

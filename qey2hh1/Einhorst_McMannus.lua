@@ -15,8 +15,7 @@ function event_say(e)
 	elseif(e.message:findi("searching for the fugitive")) then
 		e.self:Say("I see they have sent someone to hunt the scoundrel down.  I am afraid I haven't seen the barbarian thief in quite some time.  You can search and search for him here in the western plains, but I doubt you shall find him.  Good luck.");
 	elseif(e.message:findi("lion meat shipment")) then
-		e.self:Say("Oh, yes, the lion meat shipment. Aye, it's here somewhere. Just a moment. Ah! Here you go. Apologize for the delay in this.");
-		e.other:SummonItem(13961); -- Lion Meat Shipment
+		e.self:Say("That would be splendid! Go to Misla and tell her you will deliver the [lion meat] to Halas. She will instruct you. Thank you, my friend.");
 	end
 end
 
