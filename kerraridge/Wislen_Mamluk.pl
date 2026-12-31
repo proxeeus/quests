@@ -11,18 +11,17 @@ quest::say("Mostly they like [catfish], but  Wislen not have any luck today.");}
 }
 
 sub EVENT_ITEM{
-  if ($itemcount{22748} == 1){
+  if (plugin::check_handin(\%itemcount, 22748 => 1)){
     quest::say("You caught catfish? Errr. Wislen thanks you. Here. Take this. It's one of my best fishing poles.");
     quest::summonitem(46996);
     quest::faction(1513,15);      # Sharvahl
     quest::faction(382,15);      # Kera Isle
      quest::ding(); quest::exp(10); }
-  elsif ($itemcount{13019} == 1){
-    quest::say("Fish! Fish! Not again Fish! Take it back, I have too many.");
-    quest::summonitem(13019);}
+  elsif ($itemcount{13019}){
+    quest::say("Fish! Fish! Not again Fish! Take it back, I have too many.");}
   else {
- quest::say("I have no use for this");
- plugin::return_items(\%itemcount);}
+ quest::say("I have no use for this");}
+ plugin::return_items(\%itemcount);  # gives a stack back whole
 }
 
 sub EVENT_COMBAT{
