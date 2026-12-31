@@ -28,10 +28,12 @@ function event_trade(e)
 
 	if(item_lib.check_turn_in(e.trade, {item1 = 13921})) then
 		e.self:Say("Bless you, my child. Marr is grateful, as are we. Here is our thanks. Let it bring you greater strength to defeat the Militia. Go and continue the crusade. Soon you will be strong enough to slay the [true organizer].");
+		e.other:SummonItem(eq.ChooseRandom(15560,15230,15219,15229,15222,15012)); -- the wiki names no scrolls: same list as for the head
+		e.self:CastSpell(200,e.other:GetID()); -- Minor Healing
 		e.other:Ding();
 		e.other:Faction(281,3,0);
 		e.other:Faction(362,3,0);
-		e.other:Faction(336,-10,0);
+		e.other:Faction(271,-10,0); -- Dismal Rage
 		e.other:Faction(330,-10,0);
 		e.other:Faction(311,10,0);
 		e.other:AddEXP(5000);
@@ -41,7 +43,7 @@ function event_trade(e)
 		e.other:Ding();
 		e.other:Faction(281,3,0);
 		e.other:Faction(362,3,0);
-		e.other:Faction(336,-10,0);
+		e.other:Faction(271,-10,0); -- Dismal Rage
 		e.other:Faction(330,-10,0);
 		e.other:Faction(311,10,0);
 		e.other:AddEXP(5000);

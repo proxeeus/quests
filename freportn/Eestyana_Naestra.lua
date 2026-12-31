@@ -11,7 +11,7 @@ function event_trade(e)
 
 	if(item_lib.check_turn_in(e.trade, {item1 = 18822})) then
 		e.self:Say("You must be the young member of the Hall of Truth who was sent by Theron. I am glad to see you avoided any interference. Please take this as a reward for your service.");
-		e.other:SummonItem(9985);
+		e.other:SummonItem(eq.ChooseRandom(9985,13869,17001,9001,14003)); -- Courage, Marr's Sustenance, Wrist Pouch, Buckler, Potion of Disease Warding
 		e.other:Ding();
 		e.other:Faction(281,10,0);
 		e.other:Faction(271,-15,0);

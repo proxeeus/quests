@@ -38,10 +38,13 @@ sub EVENT_ITEM
     #Give a note ID:18937
     quest::summonitem(18937);
   }
-  if(plugin::check_handin(\%itemcount, 18937 => 1, 13947 => 1, 18828 => 1, 12197 => 1 ))
+  # Below warmly he takes nothing, so return_items gives the four items back
+  if($faction > 2 && $itemcount{18937} && $itemcount{13947} && $itemcount{18828} && $itemcount{12197})
   {
-    if($faction <= 2)
-    {
+    quest::say("You have not yet proven yourself!");
+  }
+  elsif(plugin::check_handin(\%itemcount, 18937 => 1, 13947 => 1, 18828 => 1, 12197 => 1 ))
+  {
 		quest::say("You have proven yourself worthy to hold Soulfire. Do not let her slip into the hands of evil. There are many who wish to free the many trapped souls of shadowknights and necromancers trapped inside the blade. The power of the blade can be called upon to heal you if need be. May Rodcet Nife and the twins of Marr hold you in their glory.");
 		quest::shout("All hail $name, wielder of Soulfire!");
 		# Give Priest of Life Faction
@@ -57,11 +60,6 @@ sub EVENT_ITEM
 		quest::ding(); 
 		quest::exp(200);
 		quest::summonitem(5504);
-    }
-    else
-    {
-      quest::say("You have not yet proven yourself!");
-    }
   }
   plugin::return_items(\%itemcount);
 }

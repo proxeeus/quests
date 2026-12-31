@@ -37,7 +37,7 @@ function event_trade(e)
 		e.self:Say("Hail, adventurer! I... what's this? Where did you get this? Never mind.. I.. I never thought we would find [him]!");
 		e.other:SummonItem(6701);
 		e.other:Ding();
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 18827})) then --a testimony of truth
+	elseif(e.other:GetFaction(e.self) <= 2 and item_lib.check_turn_in(e.trade, {item1 = 18827})) then --a testimony of truth, needs warmly
 		e.self:Say("Praise be to Marr!! You have done the impossible!! Sir Lucan is finally sent to the higher courts of the Tribunal. The city now has a chance to prosper. The Hall of Truth has been redeemed and gives you thanks. Take this, it is the Sword of Faith. May you wield it with righteousness. Beware of the remainder of the militia. They will be hunting for your head.");
 		e.other:SummonItem(13947); -- Brilliant Sword of Faith
 		e.other:Ding();
