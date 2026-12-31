@@ -11,7 +11,7 @@ function event_death_complete(e)
 	eq.signal(6187,0);
 	eq.signal(6188,0);
 	eq.stop_timer("depop");
-	e.self::Say("Big mistake, my friend!! The Circle of Unseen Hands shall surely find and cut you down for the death of the nephew of Renux Herkanor. My bodyguards will be waiting for you!!");
+	e.self:Say("Big mistake, my friend!! The Circle of Unseen Hands shall surely find and cut you down for the death of the nephew of Renux Herkanor. My bodyguards will be waiting for you!!");
 end
 
 function event_timer(e)
@@ -29,5 +29,7 @@ function event_say(e)
 end
 
 function event_combat(e)
-	e.self::Say("You have made a big mistake choosing to battle a high member of the Circle of Unseen Hands. Now you shall pay!!");
+	if(e.joined) then
+		e.self:Say("You have made a big mistake choosing to battle a high member of the Circle of Unseen Hands. Now you shall pay!!");
+	end
 end

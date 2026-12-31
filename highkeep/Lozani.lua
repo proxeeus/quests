@@ -10,11 +10,35 @@ function event_say(e)
 	end
 end
 
+-- The wanted items are in the trade, checked on a copy so the trade itself is left as it is.
+local function has_items(trade, wanted)
+	local copy = {};
+	for key, value in pairs(trade) do
+		copy[key] = value;
+	end
+	return require("items").check_turn_in(copy, wanted);
+end
+
+-- Hand back all items, so return_items doesn't add its line for each one. It still returns the coin.
+local function give_back(e)
+	for i = 1, 4 do
+		local inst = e.trade["item" .. i];
+		if(inst.valid) then
+			e.other:PushItemOnCursor(inst);
+			e.trade["item" .. i] = ItemInst();
+		end
+	end
+end
+
 function event_trade(e)
 	local item_lib = require("items");
 	local scroll = 0;
 
-	if(item_lib.check_turn_in(e.trade, {item1 = 13225,gold = 4})) then -- Illegible Scroll and 4 gold#
+	if(e.other:GetFaction(e.self) > 4 and (has_items(e.trade, {item1 = 13225}) or has_items(e.trade, {item1 = 13845}))) then -- below amiable (wiki Illegible_Scrolls)
+		-- PLACEHOLDER: the wiki asks for amiable or better but doesn't give his refusal. Same line as Tergon Brenclog in Ak'Anon.
+		e.self:Say("I do not know you well enough to trust you with the secrets of the Collective. Prove your worth to the Library first.");
+		give_back(e);
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 13225,gold = 4})) then -- Illegible Scroll and 4 gold#
 		e.self:Say("I managed to decipher this one.");
 		scroll = 1;
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13845,item2 = 13845})) then -- Illegible Cantrip

@@ -10,4 +10,53 @@ function event_say(e)
 	end
 end
 
+-- The wanted items are in the trade, checked on a copy so the trade itself is left as it is.
+local function has_items(trade, wanted)
+	local copy = {};
+	for key, value in pairs(trade) do
+		copy[key] = value;
+	end
+	return require("items").check_turn_in(copy, wanted);
+end
+
+-- Hand back all items, so return_items doesn't add its line for each one. It still returns the coin.
+local function give_back(e)
+	for i = 1, 4 do
+		local inst = e.trade["item" .. i];
+		if(inst.valid) then
+			e.other:PushItemOnCursor(inst);
+			e.trade["item" .. i] = ItemInst();
+		end
+	end
+end
+
+-- The same offer as in High Keep (highkeep/Lozani.lua): keep the two hand-ins alike.
+function event_trade(e)
+	local item_lib = require("items");
+	local scroll = 0;
+
+	if(e.other:GetFaction(e.self) > 4 and (has_items(e.trade, {item1 = 13225}) or has_items(e.trade, {item1 = 13845}))) then -- below amiable (wiki Illegible_Scrolls)
+		-- PLACEHOLDER: the wiki asks for amiable or better but doesn't give his refusal. Same line as Tergon Brenclog in Ak'Anon.
+		e.self:Say("I do not know you well enough to trust you with the secrets of the Collective. Prove your worth to the Library first.");
+		give_back(e);
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 13225,gold = 4})) then -- Illegible Scroll and 4 gold
+		e.self:Say("Hmmm... Aha! Well, I think this is it. A fine spell. I hope you need it because you are not getting your gold back.");
+		scroll = 1;
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 13845,item2 = 13845})) then -- Illegible Cantrip x 2
+		e.self:Say("And the winning spell is... Here, you do the honors.");
+		scroll = 1;
+	end
+	if(scroll == 1) then
+		e.other:SummonItem(eq.ChooseRandom(15200, 15042, 15226, 13360, 15246, 15276));
+		e.other:Ding();
+		e.other:Faction(255,5,0); -- Gem Choppers
+		e.other:Faction(333,5,0); -- King AkAnon
+		e.other:Faction(288,5,0); -- Merchants of AkAnon
+		e.other:Faction(238,-5,0); -- Dark Reflection
+		e.other:Faction(239,-5,0); -- The Dead
+		e.other:AddEXP(100);
+	end
+	item_lib.return_items(e.self, e.other, e.trade)
+end
+
 -- END of FILE Zone:freporte  ID:Not_Found -- Lozani

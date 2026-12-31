@@ -26,6 +26,13 @@
 
     sub EVENT_ITEM
     {
+    # Bloody Shank ID:13110, from Captain Boshinko in High Keep (wiki The_Bloody_Shank): he attacks and his corpse has the head
+      if(plugin::check_handin(\%itemcount, 13110 => 1))
+      {
+         quest::say("So Slaythe finally found a lackey. Let us see an end to this.");
+         quest::addloot(13111, 1); # Halfling Head (Bronin's Head)
+         quest::attack($name);
+      }
     # Check for A Froglok Leg ID:12192
       if(plugin::check_handin(\%itemcount, 12192 => 1))
       {
