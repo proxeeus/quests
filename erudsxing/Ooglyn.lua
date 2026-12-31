@@ -19,7 +19,8 @@ function event_trade(e)
 end
 
 function event_waypoint_arrive(e)
-	if(e.wp == 7) then
+	-- her everyday grid 7 has a waypoint 7 too: only the swim (grid 66) starts the test
+	if(e.wp == 7 and e.self:GetGrid() == 66) then
 		e.self:Say("Ok, here is place for you to for waiting. Hab fun shaman!");
 		eq.set_timer("depop",360000);
 	end
