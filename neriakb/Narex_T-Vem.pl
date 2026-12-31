@@ -24,7 +24,7 @@ sub EVENT_SAY {
   }
 }
 sub EVENT_ITEM {
-  if(plugin::check_handin(\%itemcount, 13886 => 1)) {#Goblin Supply Pouch
+  if($faction <= 4 && plugin::check_handin(\%itemcount, 13886 => 1)) {#Goblin Supply Pouch, amiable or better
     quest::say("Fine work. I trust the denizens of Lavastorm were not unkind. Please take this featherweight pouch as a reward. May it keep you fleet of foot.");
     quest::summonitem(17972); #Featherweight Pouch
 		quest::faction(270, 2); #Indigo Brotherhood
@@ -33,10 +33,10 @@ sub EVENT_ITEM {
   	quest::faction(1522,-5); #Primordial Malice
   	 quest::ding(); quest::exp(17150);#5% of level 8 experience, quest is for levels 8+  
   }
-  elsif(plugin::check_handin(\%itemcount, 12259 => 4)) {#Leatherfoot Raider Skullcap
-  	quest::say("Yes, you have done well.  Take this, and slay more!");#text made up
+  elsif($faction <= 5 && plugin::check_handin(\%itemcount, 13113 => 4)) {#Leatherfoot Raider Skullcap (the raiders' drop; 12259 is the Rivervale reward), indifferent or better
+  	quest::say("I had my doubts, but you have proven them false. You are a fine warrior. You must continue to refine your talents. I reward you with the footman's voulge! Welcome into our house of warriors. Let us share skills as we share foes.");#text from P2002
   	quest::summonitem(12257);#Footman's Voulge
-  	quest::givemoney(0,0,4,0);#4gp
+  	quest::givecash(0,0,4,0);#4gp
 		quest::faction(270, 2); #Indigo Brotherhood
   	quest::faction(326,-5); #Emerald Warriors
   	quest::faction(311,-5); #Steel Warriors
