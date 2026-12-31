@@ -21,6 +21,9 @@ function event_say(e)
 		e.self:Say("Peh! What am you wanted?! I am Basher Nanrum. You? " .. e.other:GetName() .. " ? Heh, you look for works? Hmm, me tinks you too weakling for [" .. eq.say_link("job",false,"job") .. "] me need done. Hmm.. You might do, mebbe.",e.other:GetName());
 	elseif(e.message:findi("job")) then
 		e.self:Say("Me in charge of making torches for basher patrols. But Nanrum is much too mighty for such stupid job and Nanrum get idea. Dem fire bugses in da desert - dem eyes glowed. And dem don't burneded like torches. If " .. e.other:GetName() .. " getted Nanrum three fire beetle eyes me would giveded " .. e.other:GetName() .. " a shiny thingie dat you wanteded. Go ahed, " .. e.other:GetName() .. " , an' get me da eyes.");
+	elseif(e.message:findi("wheres the skeleton") or e.message:findi("where's the skeleton")) then -- Urako's Big Mistake
+		e.self:Say("Yeah!! Me see that bone man. He over by da Carver. He tink he butcher or sumting!!");
+		eq.unique_spawn(52112,0,0,-459,367,9,258); -- The Butcher, on Carver Cagrek's platform
 	end
 end
 

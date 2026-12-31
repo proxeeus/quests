@@ -7,7 +7,7 @@ function event_say(e)
 	elseif(e.message:findi("sent by hukulk")) then
 		e.self:Say("Ha!! Hukulk accept puny troll now?!! Ha!! You join us and you join fight. Nightkeep enemy is " .. e.other:GetName() .. " enemy!! You help smash [other weak shadowknights]. Them weak. We true power!! You bash good and maybe you do [secret mission] for Treskar. Or I has sum other [work] fer you.");
 	elseif(e.message:findi("other weak shadowknights")) then
-		e.self:Say("Ha! Dem Ogre Greenbloods are weaklings. Dems your enemy. Frogloks are your enemy. Smash all Greenbloods! Smash all Frogloks!");
+		e.self:Say("Other shadowknights is ogre shadowknights! They name is Greenbloods. They no match for Nightkeep! We tear arms from ogre bodies. You not as powerful as Treskar so you smash young Greenbloods. You hunt YOUNG members of Greenblood shadowknights. You bring me three black shadow tunics and me share treasures from Nightkeep vault with puny " .. e.other:GetName() .. ". Go!");
 	elseif(e.message:findi("secret mission")) then -- Should have a faction check. However, since the Trolls haven't eaten you, we'll let you do it.
 		e.self:Say("Nightkeep hear bashers see fungus man spore guardian at Innothule. Him protect young fungus man spores so they grow big, BIG an' attack trolls!! You go find spore guardian. Smash hi big red head!! Bring Treskar that huge mushroom head of his to prove he walk no more. You do this and me give you froglok skin mask.");
 	elseif (e.message:findi("work")) then
@@ -30,7 +30,7 @@ function event_trade(e)
 		e.other:Faction(235,50,0); 	-- Da Bashers (Grobb general guards)
 		e.other:Faction(222,-20,0); 	-- Broken Skull Clan
 		e.other:Faction(308,50,0); 	-- Shadowknights of Night Keep (Troll SK)
-		e.other:Faction(222,-10,0); 	-- Green Blood Knights (Ogre SK)
+		e.other:Faction(261,-10,0); 	-- Green Blood Knights (Ogre SK)
 		e.other:AddEXP(10000); 		-- Appropriate for ~level 10?
 	elseif (item_lib.check_turn_in(e.trade, {item1 = 13782,item2 = 13782,item3 = 13782, item4 = 10307})) then
 		e.self:Say("Dats gud, here take dis armor to helps you be stronger. Come sees me when you want [another] job");
@@ -51,6 +51,15 @@ function event_trade(e)
 		e.self:Say("Dats what I needed. Here you go.");
 		e.other:SummonItem(eq.ChooseRandom(6014, 5023, 6013, 7009, 5013, 5021)); -- Random rusty weapon
 		e.other:Ding();
+		e.other:AddEXP(1000);
+	elseif (item_lib.check_turn_in(e.trade, {item1 = 12199,item2 = 12199,item3 = 12199})) then -- Greenblood Tunics: Black Shadow Tunic
+		e.self:Say("Hmm... You do good job. You surprise Treskar. Maybe you good after all. Maybe Treskar give you [secret mission]. Maybe not.");
+		e.other:SummonItem(eq.ChooseRandom(6014, 5023, 6013, 7009, 5013, 5021)); -- Random rusty weapon
+		e.other:Ding();
+		e.other:Faction(308,10,0); 	-- Shadowknights of Night Keep (Troll SK)
+		e.other:Faction(261,-10,0); 	-- Green Blood Knights (Ogre SK)
+		e.other:Faction(222,-15,0); 	-- Broken Skull Clan
+		e.other:Faction(235,10,0); 	-- Da Bashers (Grobb general guards)
 		e.other:AddEXP(1000);
 	end
 	item_lib.return_items(e.self, e.other, e.trade)

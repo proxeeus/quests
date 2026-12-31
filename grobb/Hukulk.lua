@@ -38,7 +38,7 @@ function event_trade(e)
 		e.other:Faction(222,-25,0);	-- Broken Skull Clan
 		e.other:Faction(235,5,0);	-- Da Bashers
 		e.other:AddEXP(100);
-	elseif (item_lib.check_turn_in(e.trade, {item1 = 13073, item2 = 13073, item3 = 13073, item4 = 13073})) then -- Bone Chips
+	elseif (e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13073, item2 = 13073, item3 = 13073, item4 = 13073})) then -- Bone Chips, needs amiable or better
 		e.self:Say("You good. Take dis. Make much pain and hurt. Make tings bleeds. Kill, hurt all. Innoruuk and me say do, now go. You do much, come bak. Teach you how more hurt and pain make. Go.");
 		e.other:SummonItem(5023);	-- Rusty Two Handed Sword
 		e.other:Ding();
@@ -46,7 +46,8 @@ function event_trade(e)
 		e.other:Faction(261,-10,0);	-- Green Blood Knights
 		e.other:Faction(222,-25,0);	-- Broken Skull Clan
 		e.other:Faction(235,10,0);	-- Da Bashers
-	elseif (item_lib.check_turn_in(e.trade, {item1 = 12201, item2 = 12202})) then -- Happy Love Bracers and Troll Head(Lumpin)
+		e.other:AddEXP(120); -- 8% of level 1, as on the wiki
+	elseif (e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 12201, item2 = 12202})) then -- Happy Love Bracers and Troll Head(Lumpin), needs amiable or better
 		e.self:Say("Ha!! Ha!! Who have last laugh now!! You do good werk.  Now me give you extra helm of Hukulk. Now go away!!");
 		e.other:SummonItem(3316);	-- Helm of Hukulk
 		e.other:Ding();

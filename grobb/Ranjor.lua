@@ -27,10 +27,17 @@ function event_trade(e)
 		e.other:Faction(235,100,0);  	-- Da Basher
 		e.other:Faction(222,-15,0);  -- Broken Skull Clan
 		e.other:AddEXP(100);
+	elseif (e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13409, item2 = 13187, item3 = 13187})) then -- Ranjor's Test: Froglok Meat, 2x Froglok Tadpole Flesh, needs amiable or better
+		e.self:Say("Raar.. Ranjor gives yous a good weapon...yous bash stuff better now!");
+		e.other:Ding();
+		e.other:SummonItem(5025); -- Rusty Two Handed Battle Axe
+		e.other:Faction(235,5,0); -- Da Bashers
+		e.other:Faction(222,-5,0); -- Broken Skull Clan
+		e.other:AddEXP(100);
 	elseif (item_lib.check_turn_in(e.trade, {item1 = 5014, item2 = 5014, gold = 2})) then -- correct text needed
 		e.self:Say("Raar.. Ranjor gives yous a good weapon...yous bash stuff better now!");
 		e.other:Ding();
-		e.other:SummonItem(eq.ChooseRandom(94201,6022,6025,7014,5026));
+		e.other:SummonItem(eq.ChooseRandom(6022,6025,7014,5026));
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end
