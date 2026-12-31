@@ -38,7 +38,10 @@ sub EVENT_SAY {
         if($text=~/mission in the woods/i) {
             quest::say("I have come here to avenge my family.  One season past, they were attacked by a trio of deadly tigers.  I came here to hunt the beasts down, but then I found the local rangers and residents here protect the tigers.  They seem to be legends in these parts.  The tigers even have name's!!  They call them Eenot, Reggit and Kobb.  I wish I had help from a [fellow monk].");
         }
-        if($text=~/fellow monk/i) {
+        if($text=~/fellow monk/i && $faction > 4) { # Ashen Order below amiable (wiki: "Amiable or better")
+            quest::say("You have not yet proven yourself to the Ashen Order."); # PLACEHOLDER: no source for the refusal text
+        }
+        elsif($text=~/fellow monk/i) {
             quest::say("Good!! The rangers are watching me so you must go alone.  I can only wait until the morning, then I must go.  If you find all three tigers, return their pelts to me and I shall reward you with something discovered for monks only.");
             # Spawn Eenot
             quest::unique_spawn(20253, 137, 0, 1499.47, -22.75, 168.35);
@@ -55,7 +58,7 @@ sub EVENT_SAY {
 
 
 sub EVENT_ITEM {
-    if(plugin::check_handin(\%itemcount, 12341 => 1,  12342 => 1,  12343 => 1))
+    if($faction <= 4 && plugin::check_handin(\%itemcount, 12341 => 1,  12342 => 1,  12343 => 1))
     {
 	quest::say("I asked you to hunt down all three of the tigers.");
 	quest::say("I asked you to hunt down all three of the tigers.");

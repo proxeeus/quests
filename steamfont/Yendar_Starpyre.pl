@@ -21,25 +21,27 @@ sub EVENT_SAY {
 sub EVENT_ITEM 
 {
     #Scribbled Parchment ID:28053
-    if($itemcount{28053} == 1) 
+    if(plugin::check_handin(\%itemcount, 28053 => 1))
 	{
       quest::say("I say, this is indeed a challenge. This is written in what I'm sure is the language of the High Priesthood of Innoruuk. I've often wished I could read this, but I have never had the key to unlock the language. Take this for now.");
+      plugin::return_items(\%itemcount); # extra items; it gives nothing back after a reward
       quest::ding(); 
 	  quest::exp(50000);
       #Tattered Parchment ID: 28055
       quest::summonitem(28055);
     }
     #Tattered Parchment ID: 28055, Book of souls ID:28016
-    elsif($itemcount{28055} == 1 && $itemcount{28016} == 1)
+    elsif(plugin::check_handin(\%itemcount, 28055 => 1, 28016 => 1))
 	{
       my $x = $npc->GetX();
       my $y = $npc->GetY();
       my $z = $npc->GetZ();
       my $h = $npc->GetHeading();
       quest::say("My, this is quite a large list! Yes, I can use the names and dates recorded here to help me understand the script. It should be a simple matter now. A moment, please. Aha, yes, there we go. Translated as best I can! I do hope you're not involved in what is described here, as it is quite fiendish. Oi! You, woman! Give that back! $name, that woman there took your letter! I think I should leave you to discuss it with her. Best of luck!.");
+      plugin::return_items(\%itemcount); # extra items
       #Renux Herkanor
       quest::spawn2(12032,0,0,$x - 10,$y + 10,$z,$h);
-      quest::depop();
+      quest::depop_withtimer();
     }
     else 
 	{

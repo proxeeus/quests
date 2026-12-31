@@ -20,16 +20,30 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-  if (plugin::check_handin(\%itemcount, 13766 => 1, $gold >= 96)) {
-    quest::summonitem(2315);
+  my @slots = ([$item1, $item1_charges], [$item2, $item2_charges], [$item3, $item3_charges], [$item4, $item4_charges]);
+
+  # skin, gold, gloves, exp: high quality lion, bear and wolf skin, giant rat pelt. Exp and faction amounts are from P2002
+  foreach my $order ([13766, 96, 2315, 2000], [13752, 25, 2314, 1500], [13755, 13, 2313, 1000], [13054, 6, 2312, 500]) {
+    my ($skin, $price, $gloves, $exp) = @$order;
+    if (plugin::takeItemsCoin(0, 0, $price, 0, $skin => 1)) {
+      quest::say("Ok! Let me see here.. Hmmm.. Oh, excellent.. Here you go. Some of my finest work, if I must say so myself.");
+      quest::ding();
+      quest::summonitem($gloves);
+      quest::faction(269,5);  # Kithicor Residents
+      quest::faction(302,1);  # Protectors of Pine
+      quest::faction(272,1);  # Jaggedpine Treefolk
+      quest::faction(324,-1); # Unkempt Druids
+      quest::exp($exp);
+      my ($used) = grep { $_->[0] == $skin } @slots; # one skin is used, the rest of its stack goes back
+      $used->[0] = 0 if (--$used->[1] < 1);
+      last;
+    }
   }
-  if (plugin::check_handin(\%itemcount, 13752 => 1, $gold >= 25)) {
-    quest::summonitem(2314);
-  }
-  if (plugin::check_handin(\%itemcount, 13054 => 1, $gold >=6)) {
-    quest::say("2312");
-  }
-  if (plugin::check_handin(\%itemcount, 13755 => 1, $gold >=13)) {
-    quest::summonitem(2313);
-  }
+
+  # Skins stack: the plugins would give back one of a stack, or nothing after a reward, so return each slot whole here
+  my @left = grep { $_->[0] } @slots;
+  quest::summonitem($_->[0], $_->[1]) foreach (@left);
+  quest::say("I have no need for this, $name. You can have it back.") if (@left);
+  %itemcount = ();
+  plugin::returnUnusedItems(); # only the coin is left
 }

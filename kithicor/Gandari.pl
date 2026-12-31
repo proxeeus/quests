@@ -24,6 +24,10 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
+    if($faction > 5) { # Kithicor Residents below indifferent (wiki: "at least Indifferent"): give it all back
+		plugin::return_items(\%itemcount);
+		return;
+    }
     if(plugin::check_handin(\%itemcount, 10569 => 1, 10546 => 1, 10033 => 1)) { # bracers
 		quest::summonitem("3189");
 		quest::ding();
