@@ -17,7 +17,11 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-  if (plugin::check_handin(\%itemcount, 13087 =>1 )) {
+  # He wants amiable with the Knights of Truth; below that return_items gives the milk back
+  if ($faction > 4 && $itemcount{13087}) {
+    quest::say("You have yet to earn my trust.");
+  }
+  elsif (plugin::check_handin(\%itemcount, 13087 =>1 )) {
     quest::say("Aaahhhh. Now that is refreshing. Just let me rest for a bit. The note is safe and sound in my bedroll inside the inn.");
     quest::faction( 281,1 );
     quest::faction( 271,-1 );
