@@ -22,7 +22,18 @@ function event_say(e)
 		e.self:Say("Well, he succeeded in whipping the populace into a frenzy. He even got the famous wizard Al'Kabor to help him out by determining the nature of the strange items many of our citizens were finding. Getting that man to do anything not directly related to his research is not an easy thing to accomplish either. Needless to say, at that point I saw the truth and the Prime Healer forgive me for not seeing it sooner. Were it not for the investigations and general outcry of [concerned citizens], we might not be standing here talking today.");
 	elseif(e.message:findi("concerned citizens")) then
 		e.self:Say("Yes, it was citizens like you that helped to save Qeynos that day. We uncovered their plot, captured the man who was in charge and put him to death. Of course, the Bloodsabers retaliated and using their incomplete research still managed to unleash the plague we face now. Though devastating in its own right, you must admit it is rather mild compared to what it might have been. I thank you for your interest. Perhaps you would be willing to [help] me?");
-	elseif(e.message:findi("help")) then
+	elseif(e.message:findi("advanc") and e.message:findi("further")) then
+		-- the badge or briefing he sees on you decides how far you are
+		if(e.other:HasItem(2583)) then -- Researcher's Badge
+			e.self:Say("Interested in helping us further? We continue to gather valuable information. We still require [interrogators] that are able to pry the information we require out those less then willing to talk. Also, Velarte Selire at the Temple of Life is looking for help with his [research] so you may wish to talk with him. Lastly, we now have information we believe may lead us to the [individual that unleashed this plague] in the first place.");
+		elseif(e.other:HasItem(2387)) then -- Interrogator's Badge
+			e.self:Say("Interested in advancing further are you? We have gathered a great deal of information as a result of the latest series of arrests. We do require [interrogators] that are able to pry the information we require out those less then willing to talk. Also, Velarte Selire at the Temple of Life is looking for help with his [research]. You may wish to talk with him.");
+		elseif(e.other:HasItem(2386)) then -- Investigator's Badge
+			e.self:Say("Interested in advancing further are you? Excellent, we are ready to begin the next phase of our operation. We have gathered a great deal of information as a result of the latest series of arrests. What we require most now are [interrogators] that are able to pry the information we require out those less then willing to talk.");
+		else
+			e.self:Say("At this point, I am mainly in need of loyal and trustworthy investigators. I must first gather information on who these people are and exactly how far their influences stretch. However, once I begin to implement the next phase of this operation, you may be able to assist us once again if you prove to be talented enough. For now, simply continue to observe and report.");
+		end
+	elseif(e.message:findi("help") or (e.message:findi("research") and (e.other:HasItem(2387) or e.other:HasItem(2583)))) then
 		e.self:Say("Excellent! The more I learn from my investigators the more I find that these Bloodsabers have stretched their tendrils of influence all throughout our beloved city. Nevertheless, we are committed to exposing these fiends once and for all. Perhaps you would like to become an [investigator]?");
 	elseif(e.message:findi("individual that unleashed this plague")) then
 		e.self:Say("A woman named Azibelle Spavin unleashed the plague. She was the bodyguard and some say concubine of Mordavin Telase. He was put to death for his long list of crimes against Qeynos, which included murder, treason and attempted genocide.  The plague was apparently her revenge. I sent one of my investigators and one of the best guardsmen we have to try and find her and bring her to justice. They are [still missing].");
@@ -32,11 +43,7 @@ function event_say(e)
 		e.self:Say(string.format("Very well then, %s. We will not allow just anyone to wear the official Investigator's Badge and please forgive me. . . But it is hard to tell where one's loyalties lie these days. If you are truly [serious] then there is a duty you must perform first to show you are on the side of Antonius Bayle, the council and the good people Qeynos.",e.other:GetName()));
 	elseif(e.message:findi("serious")) then
 		e.self:Say("There is a guard by the name of Robbie Shilster that patrols the Northern Plains of Karana. He is allied with our enemies and completely corrupt. He is flagrant in his trafficking of contraband goods. His orders are to guard the great wooden bridge to stave off the insect swarms. But our investigators report that he simply stands to the side and watches as the swarm rolls through. You are to execute this man for his treason and bring me his helm. Then, we will talk.");
-	elseif(e.message:findi("advance further") and e.other:HasItem(18289) == true) then
-		e.self:Say("At this point, I am mainly in need of loyal and trustworthy investigators. I must first gather information on who these people are and exactly how far their influences stretch. However, once I begin to implement the next phase of this operation, you may be able to assist us once again if you prove to be talented enough. For now, simply continue to observe and report.");
-	elseif(e.message:findi("advance further") and e.other:HasItem(2386) == true) then
-		e.self:Say("Interested in advancing further are you? Excellent, we are ready to begin the next phase of our operation. We have gathered a great deal of information as a result of the latest series of arrests. We do require [interrogators] that are able to pry the information we require out those less than willing to talk. Also, Velarte Selire at the Temple of Life is looking for help with his [research]. You may wish to talk with him.");
-	elseif(e.message:findi("interrogators") and e.other:HasItem(2386) == true) then
+	elseif(e.message:findi("interrogators") and (e.other:HasItem(2386) or e.other:HasItem(2387) or e.other:HasItem(2583))) then
 		e.self:Say("If you are interested in joining the ranks of our interrogators and helping Qeynos further as we bring these fiends and murderers to justice, turn in your investigator's Badge and I will give you the briefing document you need. I already know I can trust my investigators, so there is no need to further test you.");
 	end
 end
@@ -59,6 +66,21 @@ function event_trade(e)
 		e.other:SummonItem(18292); -- Interrogator's Briefing
 		e.other:Ding();
 		e.other:AddEXP(2000);
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 2583})) then -- Researcher's Badge
+		e.self:Say("Here is my personal seal. Go to the sewers and locate my investigator and show him this seal if he yet lives. Find out what happened to he and guard Helminth. Then if at all possible, complete this operation by finding Azibelle Spavin and execute her. Bring me her head and return me my seal and you shall be rewarded.");
+		e.other:SummonItem(2694); -- Seal of Vegalys
+		e.other:Ding();
+		e.other:AddEXP(2000);
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 2392, item2 = 2694})) then -- Head of Azibelle Spavin, Seal of Vegalys
+		e.self:Say("Good work " .. e.other:GetName() .. "! So Guard Helminth was corrupt? So crafty are these black hearted souls that they can fool even the righteous Kane Bayle himself! I'm sure he will be saddened to hear of this. I too am saddenned by the loss of one of my best investigators. At least we've served justice this day by sending Azibelle Spavin to her dark master. May she rot with her god. Take this Badge of Honor and wear it with pride and distinction.");
+		e.other:SummonItem(2388); -- Qeynos Badge of Honor
+		e.other:Ding();
+		e.other:Faction(219,10,0); -- Antonius Bayle
+		e.other:Faction(262,10,0); -- Guards of Qeynos
+		e.other:Faction(304,-10,0); -- Ring of Scale
+		e.other:Faction(273,-10,0); -- Kane Bayle
+		e.other:Faction(291,10,0); -- Merchants of Qeynos
+		e.other:AddEXP(10000);
 	end
 	
 	item_lib.return_items(e.self, e.other, e.trade)

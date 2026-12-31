@@ -22,6 +22,17 @@ sub EVENT_ITEM {
 		quest::faction(230,5); #Corrupt Qeynos Guards
 		quest::exp(100);
 	}
+	elsif(plugin::check_handin(\%itemcount, 18802 => 1)) { #A Letter To Opal
+		quest::say("What have you brought me, worm? Hmm.. This is disappointing. That Tovax has failed us for the last time. Your loyalty to Bertoxxulous and the Bloodsabers has been noted.");
+		quest::ding();
+		quest::faction(221,50); #Bloodsabers
+		quest::faction(262,-10); #Guards of Qeynos
+		quest::faction(296,10); #Opal Dark Briar
+		quest::faction(341,-10); #Priests of Life
+		quest::faction(230,10); #Corrupt Qeynos Guards
+		quest::exp(8000);
+		quest::givecash(11,11,0,0);
+	}
 	else {
 		#do all other handins first with plugin, then let it do disciplines
 		plugin::try_tome_handins(\%itemcount, $class, 'Shadowknight');

@@ -30,6 +30,7 @@ function event_trade(e)
 		e.other:Faction(262,5,0);
 		e.other:AddEXP(250);
 		e.other:GiveCash(4,0,0,0);
+		e.other:SummonItem(eq.ChooseRandom(7001,13002,13006)); -- Dagger, Torch or Water Flask
 	end
 	
 	item_lib.return_items(e.self, e.other, e.trade)

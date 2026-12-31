@@ -13,6 +13,11 @@ function event_trade(e)
 		e.self:Say("Oh, turning in your key, are you? Very well, defender of life. Here you are.");
 		e.other:SummonItem(eq.ChooseRandom(15126,15126,15248));
 		e.other:Ding();
+	elseif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13296, gold = 100})) then -- Prayer Beads, needs amiable or better
+		e.self:Say("I see your beads need to be charged. Very well, here you are. Use them and good health to you!!!");
+		e.other:SummonItem(13296); -- Prayer Beads, fully charged
+	elseif(e.other:GetFaction(e.self) < 5 and e.trade.item1.valid and e.trade.item1:GetID() == 13296) then -- the beads without the gold: he returns them
+		e.self:Say("As instructed by High Priestess Jahnda I must ask for the beads and a donation of 100 gold coins.");
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

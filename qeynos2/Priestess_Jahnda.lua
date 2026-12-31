@@ -34,6 +34,27 @@ function event_trade(e)
 		e.other:Faction(221,-25,0); -- Bloodsabers
 		e.other:Faction(219,15,0); -- Antonius Bayle
 		e.other:AddEXP(100);
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 13720})) then -- Pouch of Evidence
+		e.self:Say("Excellent work! You are surely under the protection and guidance of the Prime Healer. This evidence will help us greatly to convince Antonius and the guild leaders of Qeynos that the Bloodsabers are here and seek to destroy all we have worked so long for.");
+		-- shares from the 24 rewards listed on the wiki; the skullcap's is a guess
+		local roll = math.random(25);
+		local reward = 14007; -- Potion of Light Healing, 15 in 25
+		if(roll == 25) then
+			reward = 13723; -- Skullcap of Rodcet Nife, 1 in 25
+		elseif(roll > 22) then
+			reward = 13721; -- Shield of Nife, 2 in 25
+		elseif(roll > 15) then
+			reward = 14003; -- Potion of Disease Warding, 7 in 25
+		end
+		e.other:SummonItem(reward);
+		e.other:Ding();
+		e.other:Faction(341,50,0); -- Priests of Life
+		e.other:Faction(280,15,0); -- Knights of Thunder
+		e.other:Faction(262,25,0); -- Guards of Qeynos
+		e.other:Faction(221,-12,0); -- Bloodsabers
+		e.other:Faction(219,7,0); -- Antonius Bayle
+		e.other:AddEXP(16371);
+		e.other:GiveCash(0,0,5,0);
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

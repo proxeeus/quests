@@ -15,7 +15,7 @@
 #
 # *** ITEMS GIVEN OR TAKEN ***
 #
-# Bag of Provisions ID-20456
+# Ruined Backpack ID-13769
 #
 # *** QUESTS INVOLVED IN ***
 #
@@ -23,13 +23,13 @@
 #
 # *** QUESTS AVAILABLE TO ***
 #
-# Anyone flagged by Seta_Bakindo
+# Anyone at amiable faction or better
 #
 ############################################
 
 sub EVENT_SAY {
-   # You must be flagged by Seta_Bakindo for this quest
-   if($FindTomer == 1) {
+   # Tomer talks to everybody. FindTomer is 1 after Seta_Bakindo has sent the player, and 2 after Seta has heard of the rescue
+   if(!defined $qglobals{"FindTomer"} || $qglobals{"FindTomer"} == 1) {
       if($text=~/Hail/i) {
          quest::say("Ahhhgggg.. Those mangy [dogs] put up a tough fight.. If I don't make it back to the [Clan House] soon, it'll all be over for me.");
       }
@@ -42,13 +42,16 @@ sub EVENT_SAY {
       if($text=~/Seta sent me to find you/i) {
          quest::say("Oh.. Thank goodness you found me.. I'm lost and weak, those [mutts] are a vicious lot.. an you carry my [backpack] for me?");
       }
-      if($text=~/backpack/i) {
-         # This flag is set by Seta_Bakindo
-         quest::say("Thank you, friend.. Now, can you [lead me back to Master Seta] of the Silent Fist Clan? ");
-         # Bag of Provisions ID-20456
-         quest::summonitem("20459");
+      # He only trusts players at amiable or better
+      if($faction > 4 && $text=~/backpack|lead (me|you) back/i) {
+         quest::say("Don't take this personally, but I can't trust you with such matters.");
       }
-      if($text=~/lead you back to master seta/i) {
+      elsif($text=~/backpack/i) {
+         quest::say("Thank you, friend.. Now, can you [lead me back to Master Seta] of the Silent Fist Clan? ");
+         # Ruined Backpack ID-13769
+         quest::summonitem(13769);
+      }
+      elsif($text=~/lead (me|you) back/i) {
          quest::say("Lead the way, and I shall follow. When we make it back, please inform Seta that you have rescued me.");
          # Initialize flag to Seta_Bakindo for this player
          quest::targlobal("SetaTomer", 1, "M30", 2086, $charid, $zoneid);
@@ -57,7 +60,7 @@ sub EVENT_SAY {
       }
    }
    # You must have the updated flag from Seta_Bakindo for this part quest
-   elsif($FindTomer == 2) {
+   elsif($qglobals{"FindTomer"} == 2) {
       if($text=~/Hail/i) {
          quest::say("Yes, he saved my life.. I owe him much thanks. Please return my pack to me now, good friend.");
       }
@@ -65,8 +68,8 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-   # You must have the updated flag by Seta_Bakindo and have Tomer's Bag of Provisious ID-20459 to complete this quest
-   if($FindTomer == 2 && plugin::check_handin(\%itemcount, 20459 => 1)) {
+   # You must have the updated flag by Seta_Bakindo and have Tomer's Ruined Backpack ID-13769 to complete this quest
+   if($qglobals{"FindTomer"} == 2 && plugin::check_handin(\%itemcount, 13769 => 1)) {
       quest::ding();
       quest::say("Oh, you have the makings of a true hero.. The Silent Fist Clan is proud to have you as ally. May your soul guide and protect you through these chaotic times.");
       quest::exp("100");
@@ -77,11 +80,12 @@ sub EVENT_ITEM {
       
       # We are finished with this flag set by Seta_Bakindo
       quest::delglobal("FindTomer");
-      $FindTomer=undef;
       # Release Tomer from following the player... he will walk back to his spawn point
       quest::sfollow();
    }
+   plugin::return_items(\%itemcount);
 }
+
 sub EVENT_COMBAT {
    if ($combat_state == 1) {
       quest::say("With my last bit of strength, I will slay thee.");

@@ -2,8 +2,14 @@ function event_trade(e)
 	local item_lib = require("items");
 
 	if(item_lib.check_turn_in(e.trade, {item1 = 12140})) then
-		e.other:SummonItem(13383);
+		e.self:Emote("spits something into your hand.");
+		e.other:SummonItem(13383); -- Koalindl Fish
 		e.other:Ding();
+		e.other:Faction(320,10,0); -- Wolves of the North
+		e.other:Faction(327,10,0); -- Shamen of Justice
+		e.other:Faction(328,10,0); -- Merchants of Halas
+		e.other:Faction(311,10,0); -- Steel Warriors
+		e.other:AddEXP(100);
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 12226})) then
 		e.self:Emote("takes a whiff of the sweaty shirt and barks.");
 		e.other:Ding();

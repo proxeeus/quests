@@ -7,7 +7,7 @@ function event_say(e)
 		e.self:Say("Yes, I give the [White, Yellow, and Orange Headbands] to our newer members, and Togahn gives out [Red, Purple, and Blue Headbands] to our elder members.");
 	elseif(e.message:findi("Tomer Instogle")) then
 		e.self:Say("Tomer? I think Seta needs someone to go find him... Go ask her.");
-	elseif(e.message:findi("Konem Matse")) then
+	elseif(e.message:findi("Konem")) then
 		e.self:Say("Konem was sent to retrieve [supplies] and has not returned.");
 	elseif(e.message:findi("supplies")) then
 		e.self:Say("Take this message to Konem and find out where my supplies are.");
@@ -33,7 +33,7 @@ function event_trade(e)
 	local fac = e.other:GetFaction(e.self);
 	
 	-- White Headband ID-10110 requires four Gnoll Pup Scalp ID-13789
-	if(item_lib.check_turn_in(e.trade, {item1 = 13789,item2 = 13789, item3 = 13789,item4 = 13789}) and fac <= 5) then
+	if(fac <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13789,item2 = 13789, item3 = 13789,item4 = 13789})) then
 		e.self:Say("Good.. the more of these vile dogs we slay, the safer the citizens of Qeynos will be.");
 		e.self:Say("Good.. the more of these vile dogs we slay, the safer the citizens of Qeynos will be.");
 		e.self:Say("Good.. the more of these vile dogs we slay, the safer the citizens of Qeynos will be.");

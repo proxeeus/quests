@@ -24,6 +24,10 @@ function event_trade(e)
 		e.other:Faction(262,-2,0);
 		e.other:Faction(273,2,0);
 		e.other:AddEXP(200);
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 18793})) then -- Lomarc's Payment
+		e.self:Say("What the heck is this?!? No money at all? You'll pay for this you back-stabbing punk!");
+		e.self:Say("Fishbait is about all you'll be good for, after I'm finished with you!");
+		e.self:AddToHateList(e.other,1);
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

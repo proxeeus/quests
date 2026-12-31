@@ -12,9 +12,14 @@ function event_trade(e)
 		e.other:AddEXP(100);
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13951})) then -- Fleshy Orb
 		e.self:Say("Ah. Thank you for bringing this to me! I will make very good use of it. Here take this small token of my appreciation in return. Guard Jenkins will no longer require it as he was killed on the training field yesterday. Tsk. tsk. tsk.");
-		e.other:SummonItem(5353);
+		e.other:SummonItem(5353); -- Fine Steel Scimitar
 		e.other:Ding();
+		e.other:Faction(341,5,0); -- Priests of Life
+		e.other:Faction(280,1,0); -- Knights of Thunder
+		e.other:Faction(262,2,0); -- Guards of Qeynos
+		e.other:Faction(219,1,0); -- Antonius Bayle
 		e.other:AddEXP(100);
+		e.other:GiveCash(0,12,5,0);
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

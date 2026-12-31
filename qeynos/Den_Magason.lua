@@ -39,6 +39,17 @@ function event_trade(e)
 		e.other:Faction(229,2,0);
 		e.other:Faction(262,2,0);
 		e.other:AddEXP(200);
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 13070, item2 = 13752, item3 = 13755, item4 = 13069})) then -- Snake Scales, High Quality Bear Skin, High Quality Wolf Skin, Bat Fur
+		e.self:Say("These will do just fine. Here, take this note back to Ghil for me."); -- the real text is not on the wiki
+		e.other:SummonItem(18796); -- Note for Ghil
+		e.other:Ding();
+		e.other:Faction(291,2,0); -- Merchants of Qeynos
+		e.other:Faction(223,-2,0); -- Circle of Unseen Hands
+		e.other:Faction(219,2,0); -- Antonius Bayle
+		e.other:Faction(229,2,0); -- Coalition of Tradefolk
+		e.other:Faction(262,2,0); -- Guards of Qeynos
+		e.other:AddEXP(200);
+		e.other:GiveCash(0,0,2,0);
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

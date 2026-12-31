@@ -18,10 +18,8 @@ end
 function event_trade(e)
 	local item_lib = require("items");
 
-	if(item_lib.check_turn_in(e.trade, {item1 = 12126,item2 = 12126,item3 = 12126, gold = 10})) then
-		e.self:Say("The arangement was for three shark bones and 10 gold coins");
-		e.self:Say("The arangement was for three shark bones and 10 gold coins");
-		e.self:Say("The arangement was for three shark bones and 10 gold coins");
+	-- Shark Bones, needs amiable or better
+	if(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 12126,item2 = 12126,item3 = 12126, gold = 10})) then
 		e.self:Say("I thank you for your ten gold coins. Now we can pay the weekly oxygen tax imposed by the militia. Here is the shark powder.");
 		e.other:SummonItem(12125);
 		e.other:Ding();
