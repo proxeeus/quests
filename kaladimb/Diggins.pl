@@ -71,7 +71,7 @@ sub EVENT_ITEM {
       quest::faction(223, -10); # Circle Of Unseen Hands
       quest::faction(379, -10); # Butcherblock Bandits
       quest::faction(241, 10);  # Deeppockets
-      quest::faction(244, -10); # Ebon Mask
+      quest::faction(5008, -10); # Hall of the Ebon Mask
       quest::exp(5000);
       quest::givecash(0, 4, 0, 0);
       quest::summonitem(quest::ChooseRandom(7007,7008,7009,7010));
@@ -82,7 +82,7 @@ sub EVENT_ITEM {
       quest::faction(223, -10); # Circle Of Unseen Hands
       quest::faction(379, -10); # Butcherblock Bandits
       quest::faction(241, 10);  # Deeppockets
-      quest::faction(244, -10); # Ebon Mask
+      quest::faction(5008, -10); # Hall of the Ebon Mask
       quest::exp(5000);
       quest::summonitem(12166); # Parrying Pick 628
    }

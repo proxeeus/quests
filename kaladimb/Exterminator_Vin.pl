@@ -14,6 +14,7 @@ sub EVENT_ITEM {
     quest::faction(232,-5);
     quest::givecash(1,1,1,0);
   }
+  plugin::return_items(\%itemcount);
 }
 sub EVENT_COMBAT {
 	if($combat_state == 1) {

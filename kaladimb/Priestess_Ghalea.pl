@@ -51,6 +51,8 @@ sub EVENT_ITEM {
       quest::faction(227,2); # Clerics of Underfoot
       quest::faction(274,2); #Kazon Stormhammer
       quest::faction(293,2); #Miner's guild 249
+      quest::exp(2000);
+      quest::givecash(0,0,4,1); # 4 gold, 1 platinum
    }
    plugin::return_items(\%itemcount);
 }
