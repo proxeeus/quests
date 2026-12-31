@@ -17,6 +17,7 @@ sub EVENT_ITEM {
   }
   else {
     quest::say("I have no need for this, $name.");
+    plugin::return_items(\%itemcount);
   }
 }
 
