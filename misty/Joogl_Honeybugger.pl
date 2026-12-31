@@ -26,7 +26,7 @@ sub EVENT_ITEM {
       quest::faction(263,10);  # +Guardians of the Vale
       quest::faction(286,10);  # +Mayor Gubbin
       quest::faction(292,10);  # +Merchants of Rivervale
-      quest::faction(5017,-10); # -Coalition of Trade Folk III
+      quest::faction(336,-10); # -Coalition of Tradefolk Underground
      }
 }
   quest::say("I have no need for this item, $name. You can have it back.");
