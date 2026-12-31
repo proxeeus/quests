@@ -24,6 +24,10 @@ sub EVENT_ITEM {
     
     # Summon: Neriak Nectar 
     quest::summonitem(13021, 2);
+    quest::givecash(0, 4 + int(rand(3)), 1, 0); # 1 gold, 4-6 silver (wiki)
+    if (int(rand(4)) == 0) { # the wiki says occasionally; 1 in 4 is the user's choice
+      quest::summonitem(13022); # Rotgrub Rye
+    }
   } else {
     quest::say("I have no need for this item $name, you can have it back.");
     plugin::return_items(\%itemcount);
