@@ -22,6 +22,11 @@ function event_trade(e)
 		e.self:Say("I sense a great evil power in this candlestick. I will need you to concoct a divinatory aid for me before I can discern more. Take this suspension and brew it in a brew barrel with one white hellebore, a pouch of the red dust created by the Fire Peak Goblin Wizards, and the caustic substance used by the werebats in Unrest.");
 		e.other:Ding();
 		e.other:SummonItem(1596); -- Magical Suspension Fluid
+		e.other:Faction(246,10,0); -- Faydarks Champions
+		e.other:Faction(275,10,0); -- Keepers of the Art
+		e.other:Faction(279,10,0); -- King Tearis Thex
+		e.other:Faction(239,-30,0); -- The Dead
+		e.other:AddEXP(1500);
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 1597})) then -- Divinatory Concoction 
 		e.self:Emote("performs a subtle divinatory ritual. 'This is a powerful evil indeed. The smoke from special candles crafted by the Teir'Dal and burned in this candlestick allows the creation of undead of unordinary might. The Ghasts are only one of its many possible creations. I will concoct a powder for you to take back to Yeolarn that will assist in defeating the monstrosities the candle has produced. The candlestick itself will remain here within the High Tower of Erudin for the time being.'");
 		e.other:SummonItem(1599); -- Powder of Unanimation

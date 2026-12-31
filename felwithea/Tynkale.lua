@@ -19,7 +19,7 @@ function event_say(e)
 	elseif(e.message:findi("second book")) then
 		e.self:Say("Here is the second volume of the book you requested, may it serve you well!");
 		e.other:SummonItem(51122);
-	elseif(e.other:GetFaction(e.self) < 5) then
+	elseif(e.other:GetFaction(e.self) <= 5) then -- indifferent or better
 		if(e.message:findi("service to the clerics of tunare")) then
 			e.self:Say("That is good. Prove yourself, then.  Are you [new to Felwithe] or have I been conversing with a [veteran of the good fight]?");
 		elseif(e.message:findi("new to felwithe")) then
@@ -27,7 +27,7 @@ function event_say(e)
 		elseif(e.message:findi("veteran of the good fight")) then
 			e.self:Say("I command you to venture to Innothule and seek a beast called Jojongua, a name penned by the trolls.  It is said to be ten feet tall and nothing but fury.  Some say it resembles a kobold, but how can that be?  You bring this beast's hide to me and then I will believe you to be a veteran.  Beware!  Innothule is a very dangerous place even for a noble veteran.");
 		end
-	elseif(e.other:GetFaction(e.self) > 4) then
+	elseif(e.other:GetFaction(e.self) > 5) then
 		if(e.message:findi("service to the clerics of tunare") or e.message:findi("new to felwithe") or e.message:findi("veteran of the good fight")) then
 			e.self:Say("When you have furthered your service to the Paladins of Tunare. we shall make conversation.");
 		end
