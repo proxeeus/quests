@@ -19,7 +19,7 @@ function event_say(e)
 		e.self:Say("The young girl's mother had threatened to take Khasra to the Lord's domain and seek a cure there if we did not further our search for one. She would not allow her daughter to fall to the same fate as all the others had. We ignored her threat, and in turn, the girl now walks as a servant of Mistmoore, eternally embraced as one of his monstrous creations. I pray with every waking energy of my being for her, and still I know not why Tunare has chosen me for this [task and glory].");
 	elseif(e.message:findi("task and glory")) then
 		e.self:Say("'I am a herald, a harbinger, and a judge of the Earth Mother. I have been charged with the duty of [accepting] those who have won the eyes and favor of the gods and returning to them recognition and reward for their deeds.");
-	elseif(e.message:findi("accepted")) then
+	elseif(e.message:findi("accepting")) then
 		e.self:Say("Those who have been found worthy in their deeds to accept recognition from the gods are given a [coin] that they mayl give to one of the many [heroes and servants] that the gods have recently returned to this realm.");
 	elseif(e.message:findi("travel")) then
 		e.self:Say("A traveler then? Perhaps for adventure and fame. Indeed. I do remember those days. It has been. . . quite some time. so much that I can hardly remember. In any case. my reminiscence must be of no consequence to you. and I do not wish to keep you. Please. do be well and may Tunare's grace kindly guide you through your path.");

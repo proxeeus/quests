@@ -30,7 +30,8 @@ function event_say(e)
 	
 	if(e.other:GetFaction(e.self) < 4) then
 		if(e.message:findi("accept the mission")) then
-			e.self:Say("In her mortal life, Kaya Rishareth was a keeper of tranquility and served her beloved child-like goddess with every fiber of her being. A native to the free city of Freeport, Kaya found herself traveling on her own as soon as her master would allow. Erudin was the destination she chose and it was the temples dedicated to The Tranquil where she sought to learn more about her goddess and perhaps share philosophies and knowledge with the High Men. Erudin received her graciously and for nearly a year, she studied the High Men's way of worship and reverence to their shared deity. However, tranquility is easily disrupted and those who seek it, must also [defend it].");
+			-- our own line: the wiki and P2002 only have a text about Kaya Rishareth here, which belongs to another NPC
+			e.self:Say("Princess Lenya Thex is missing. I sent Tearon Bleanix of the Silent Watch to search for her, and he was last heard of in Highkeep. Find him in the royal suite and tell him, 'All is not bright above the clouds.' He will know that I sent you.");
 		elseif(e.message:findi("silent watcher")) then
 			e.self:Say("The Silent Watch was established in the early years of Felwithe. King Tearis Thex had many cruel deeds to do. The regular Koad'Vie were too righteous to carry out any of the necessary missions and we dare not bring in the Fier'Dal. After all, some of the operations were against Kelethin.  King Tearis formed our group from Koada'Dal not of such prim and proper breeding. Now we act as his secret guard and report only to him.");
 		end
