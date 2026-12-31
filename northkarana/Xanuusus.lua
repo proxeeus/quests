@@ -22,8 +22,12 @@ function event_trade(e)
 		e.other:AddEXP(2500000);
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13411})) then
 		e.self:Say("Heh heh! Excellent, small one!  My roots have been longing for some fresh jumjum juice!  Thank you!  Take this for your trouble.  Be sure to thank the Tagglefoots for me.");
-		e.other:SummonItem(eq.ChooseRandom(13977,84004,13083)); -- carrot, fishing pole, pine needles
+		e.other:SummonItem(eq.ChooseRandom(13977,13100,13083)); -- carrot, fishing pole, pine needles
 		e.other:Ding();
+		e.other:Faction(355,10,0); -- Storm Reapers
+		e.other:Faction(286,10,0); -- Mayor Gubbin
+		e.other:Faction(292,10,0); -- Merchants of Rivervale
+		e.other:Faction(324,-10,0); -- Unkempt Druids
 		e.other:AddEXP(500);
 		e.other:GiveCash(0,1,0,0);
 	end

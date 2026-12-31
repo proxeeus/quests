@@ -22,9 +22,12 @@ local item_lib = require("items");
 	elseif (item_lib.check_turn_in(e.trade,  {item1 = 13870})) then
 		e.self:Say("May the swift and silent spirit of Fizzlethorpe Bristlebane smile upon your frail soul.");
 		eq.SelfCast(12);
-	else
-		item_lib.return_items(e.self, e.other, e.trade);
+	elseif (e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade,  {item1 = 13936})) then
+		e.self:Say("May the swift and silent spirit of Fizzlethorpe Bristlebane smile upon your frail soul.");
+		e.other:SummonItem(13936); -- Squad Ring with its charge back
 	end
+	-- after every hand-in: a Squad Ring given along with something else must not be lost, it can't be earned again easily
+	item_lib.return_items(e.self, e.other, e.trade);
 end
 --END of FILE Zone:rivervale  ID:19067 -- Hendi_Mrubble 
 

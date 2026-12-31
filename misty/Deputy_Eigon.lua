@@ -20,5 +20,7 @@ function event_trade(e)
 		e.other:Faction(334,-30,0);
 		e.other:Faction(292,10,0);
     e.other:AddEXP(500);
+    e.other:GiveCash(math.random(2,9), math.random(0,9), math.random(0,2), 0);
   end
+  item_lib.return_items(e.self, e.other, e.trade)
 end

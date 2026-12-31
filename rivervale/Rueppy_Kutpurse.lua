@@ -23,6 +23,11 @@ function event_trade(e)
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13131})) then -- Case of Blackburrow Stout
 		e.self:Say("Ahhh, that hit the spot! Nice work, "..e.other:GetName()..". Take this as a reward.");
 		e.other:Ding();
+		e.other:Faction(241,5,0); -- Deeppockets
+		e.other:Faction(223,5,0); -- Circle of Unseen Hands
+		e.other:Faction(336,5,0); -- Coalition of Tradefolk Underground
+		e.other:Faction(329,5,0); -- Carson McCabe
+		e.other:Faction(292,-5,0); -- Merchants of Rivervale
 		e.other:AddEXP(5000);
 		e.other:GiveCash(5,1,1,2);
 	end

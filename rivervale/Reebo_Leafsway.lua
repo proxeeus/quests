@@ -38,12 +38,22 @@ function event_trade(e)
 		e.other:Ding();
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13974,item2 = 13974,item3 = 13974,item4 = 13974})) then
 		e.self:Say("Excellent!!  You must have taught ol' Nillipuss a great deal!  But he never seems to learn..  Oh well.  The Stormreapers and all of Rivervale owe you a debt of gratitude.  Please accept this token of our appreciation.");
-		e.other:SummonItem(eq.ChooseRandom(10308,8303,8304,10302,10303,10304,10305,10306,10309,17302,12001,10301,17301,17300,12002));
+		e.other:SummonItem(eq.ChooseRandom(10308,8303,8304,10302,10303,10304,10305,10306,10309,17302,12000,12001,10301,17301,17300,12002));
 		e.other:Ding();
+		e.other:Faction(355,5,0); -- Storm Reapers
+		e.other:Faction(286,5,0); -- Mayor Gubbin
+		e.other:Faction(292,5,0); -- Merchants of Rivervale
+		e.other:Faction(324,-5,0); -- Unkempt Druids
 		e.other:AddEXP(27440);
 		e.other:GiveCash(0,4,6,0);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 13974,item2 = 13974,item3 = 13974}) or item_lib.check_turn_in(e.trade, {item1 = 13974,item2 = 13974}) or item_lib.check_turn_in(e.trade, {item1 = 13974})) then
-		e.self:Say("Oh good! I see you have taugh that nasty Nillipuss a thing or two! Good. But it seems to me that he has stolen more jumjum than this. Perhaps he needs another lesson?");
+	else -- fewer than four: he says so, and return_items gives them back
+		for i = 1, 4 do
+			local inst = e.trade["item" .. i];
+			if(inst.valid and inst:GetID() == 13974) then
+				e.self:Say("Oh good! I see you have taugh that nasty Nillipuss a thing or two! Good. But it seems to me that he has stolen more jumjum than this. Perhaps he needs another lesson?");
+				break;
+			end
+		end
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

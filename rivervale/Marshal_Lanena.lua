@@ -3,7 +3,7 @@ function event_say(e)
 
 	if(e.message:findi("hail")) then
 		e.self:Say("Hello. " .. e.other:GetName() .. ".  I am Lanena Wickystick. marshal of all Vale concerns.  If there are any troubles brewing in our fine town which concern the Guardians of the Vale. please inform me.  You must be a [new deputy] or are you an [outsider]?");
-	elseif(e.message:findi("new deputy") and fac > 2 and fac < 5) then
+	elseif(e.message:findi("new deputy") and fac < 5) then
 		e.self:Say("It is good to see such fine stock in the ranks of the Guardians.  Being new. there is much to learn. in battle and in life itself.  If you are not presently obligated. we have need of you here in the hollow.  There seems to be a [small problem].");
 	elseif(e.message:findi("new deputy") and fac == 5) then
 		e.self:Say("You are in good standing with the Guardians of the Vale. Continue with your good work and then we may speak.");

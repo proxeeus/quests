@@ -16,17 +16,27 @@ end
 
 function event_trade(e)
 	local item_lib = require("items");
+	local fac = e.other:GetFaction(e.self);
 
-	if(item_lib.check_turn_in(e.trade, {item1 = 13761,item2 = 13756,item3 = 13075,item4 = 13749})) then -- Polar Bear Skin, Thick Grizzly Bear Skin, Shark Skin, Alligator Skin
+	if(fac <= 4 and (item_lib.check_turn_in(e.trade, {item1 = 13761,item2 = 9896,item3 = 13075,item4 = 13749}) or item_lib.check_turn_in(e.trade, {item1 = 13761,item2 = 13756,item3 = 13075,item4 = 13749}))) then -- Polar Bear Skin, Grizzly Bear Skin (or the thick one), Shark Skin, Alligator Skin
 		e.self:Say("Good work, "..e.other:GetName()..". You passed the first test. If you think you are one of us, return this cap to me along with a dagger from a Dark Elf for your true reward.");
 		e.other:SummonItem(13941); -- Leatherfoot Skullcap
 		e.other:Ding();
+		e.other:Faction(263,1,0); -- Guardians of the Vale
+		e.other:Faction(286,1,0); -- Mayor Gubbin
+		e.other:Faction(355,1,0); -- Storm Reapers
+		e.other:Faction(334,-1,0); -- Dreadguard Outer
 		e.other:AddEXP(1000);
 		e.other:GiveCash(8,1,0,0);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 13941,item2 = 13942})) then -- Leatherfoot Skullcap, Dragoon Dirk
+	elseif(fac <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13941,item2 = 13942})) then -- Leatherfoot Skullcap, Dragoon Dirk
 		e.self:Say("Wonderful, "..e.other:GetName()..". You have proven yourself to the Leatherfoot Squad. Take this and wear it with honor.");
 		e.other:SummonItem(12259); -- Leatherfoot Raider Skullcap
 		e.other:Ding();
+		e.other:Faction(263,1,0); -- Guardians of the Vale
+		e.other:Faction(286,1,0); -- Mayor Gubbin
+		e.other:Faction(355,1,0); -- Storm Reapers
+		e.other:Faction(334,-1,0); -- Dreadguard Outer
+		e.other:Faction(292,1,0); -- Merchants of Rivervale
 		e.other:AddEXP(5000);
 		e.other:GiveCash(7,3,2,1);
 	end
