@@ -37,7 +37,7 @@ function event_trade(e)
 		e.other:Faction(292, 15,0); -- Merchants of Rivervale
 		e.other:Faction(334,-15,0); -- Dreadguard Outer
 		e.other:AddEXP(100);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 13931,item2 = 13931,item3 = 13931,item4 = 13931})) then -- Hand in Runnyeye Warbeads
+	elseif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13931,item2 = 13931,item3 = 13931,item4 = 13931})) then -- Hand in Runnyeye Warbeads
 		e.self:Say("Good work, Deputy " .. e.other:GetName() .. "! We shall soon rid our countryside of the goblin threat. Here are your wages. Eat well tonight!");
 		e.other:SummonItem(13023); -- Bixie Berry Buns
 		e.other:SummonItem(13024); -- Tanglefoot Tingle Drink
