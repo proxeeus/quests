@@ -36,6 +36,7 @@ quest::faction(228,10);
 quest::faction(232,1);
 quest::faction(337,5);
 quest::faction(261,1);
+quest::faction(274,-15); #Kazon Stormhammer
 quest::summonitem(12217);
 }
 else {

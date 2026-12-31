@@ -2,16 +2,16 @@ sub EVENT_SAY {
 if($text=~/Hail/i){
 quest::say("Shadowknight master me be!!  $name prove to me that $name be worthy to be one with Greenblood and me give $name black shadow tunic.  You [want black shadow tunic]?");
 }
-if(($text=~/black shadow tunic/i) && ($faction>5)) {
+if(($text=~/black shadow tunic/i) && ($faction>4)) {
 quest::say("Help Greenbloods you will. Give lizard tails to Grevak.  Den maybe we trust."); 
   }
-elsif(($text=~/black shadow tunic/i) && ($faction<=5)) {
+elsif(($text=~/black shadow tunic/i) && ($faction<=4)) {
   quest::say("Dem Lizards make me mad wit their Do-duh-Doo pipes. They sneak around, and when I go to get them, they blow in pipes and call for reinformers.  Bring me three Do-duh-Doo pipes from those Lizards, and I'll give you real Black Shadow Tunic!");
   }
 }
 
 sub EVENT_ITEM {
-  if (plugin::check_handin(\%itemcount, 12198 => 3, 13527 => 1)) {
+  if (($faction <= 4) && plugin::check_handin(\%itemcount, 12198 => 3, 13527 => 1)) { # Lizardman Scout Fife, Green Stained Skin Tunic*, amiable or better
     quest::say("Oh, tanks. I hate dem Do-duh-Doo lizards.");
     quest::emote("breaks the pipes with a splintering crunch between his two huge ogre hands.");
     quest::say("There, much better. Take this Black Shadow Tunic and go bother someone else.");

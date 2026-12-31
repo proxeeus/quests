@@ -34,10 +34,17 @@ if ($text=~/Flaming Pungla/i) {
 }
 
 sub EVENT_ITEM {
-  if ($gold==3) {
+  if ($gold == 3 && !$platinum && !$silver && !$copper) {
   quest::emote("looks nervously over her shoulder.");
   quest::say("Here, drink this quick and be on your way.");
   quest::summonitem(13382);
+   }
+  else {
+    # Items first: return_items gives nothing back right after the player got coin
+    plugin::return_items(\%itemcount);
+    if ($platinum || $gold || $silver || $copper) {
+      quest::givecash($copper, $silver, $gold, $platinum);
+    }
    }
  }
 #END of FILE Zone:qeynos  ID:40051 -- Pungla 

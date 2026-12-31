@@ -14,7 +14,10 @@ sub EVENT_SAY {
   if ($text=~/hail/i) {
     quest::say("You [Greenblood]?");
   }
-  if ($text=~/greenblood/i) {
+  if (($text=~/greenblood/i) && ($faction > 4)) {
+    quest::say("Come back when you have done more to further our campaign."); # from content/quests/docs/EverQuest.chm
+  }
+  elsif ($text=~/greenblood/i) {
     quest::say("Good, you mine.  We tuffest, bestest, scariest warriors in da Norrath.  Not like dem wimpy Craknek hoomie wannabees.  You Greenblood, you my toy.  You lives or dies at my will.  Go, brings me many lizard meats cause I Greenblood leader and I berry hungry lots.  So hungry dat I eats four lizards.  Go bring meat or I eats you.");
   }
   if ($text=~/trades/i) {
@@ -38,7 +41,7 @@ sub EVENT_ITEM {
 	quest::ding();
     quest::exp(100);
   }
-  elsif (plugin::check_handin(\%itemcount, 13410 => 4)) {
+  elsif (($faction <= 4) && plugin::check_handin(\%itemcount, 13410 => 4)) { # Lizard Meat, amiable or better
     quest::say("Small meats but is good nuff.  You take dis and go kill eberyting.  Make all scared of da Greenblood knights. You get ready for next inb.. ins.. invat.. you get ready for next war.  You learning stuff, you come bak here and me teach you more Greenblood stuf so we be more tuffest.");
     quest::summonitem(5023);
 		quest::faction(261,5);  # Green Blood Knight

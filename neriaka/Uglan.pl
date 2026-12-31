@@ -17,6 +17,11 @@ sub EVENT_ITEM {
 
   if (plugin::check_handin(\%itemcount, 13357 => 1)) { #Cracked Stein
    quest::say("Oh, this no good. I already sent the note. You better find the orc runner and give the note back to Lork. He'll know what to do.");
+   quest::faction(232,10); #Craknek Warriors
+   quest::faction(228,1); #Clurg
+   quest::faction(261,-1); #Green Blood Knights
+   quest::exp(500);
+   quest::ding();
     }
    
    else {

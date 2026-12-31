@@ -16,8 +16,12 @@
 # *** ITEMS GIVEN OR TAKEN ***
 #
 # Lizard Tail ID - 13354
-# Pickled Lizard ID - 13453
+# Large Tattered armor ID - 2125, 2126, 2127, 2129, 2131, 2133, 2134
 # Mystic Doll ID - 13367
+# Backpack ID - 17005
+# Spell: Disease Cloud ID - 15340
+# Spell: Invisibility vs Undead ID - 15235
+# Spell: Leering Corpse ID - 15491
 #
 # *** QUESTS INVOLVED IN ***
 #
@@ -51,26 +55,28 @@ sub EVENT_SAY {
 
 sub EVENT_ITEM {
   if  (plugin::check_handin(\%itemcount, 13354 => 4)) {
-   # Text created by Asram since nothing found on Allakhazam
-   quest::say("Grevak rewards peon with reward instead of smashing you.  Bring me more, peon!");
-   #Summon Pickled Lizard
-   quest::summonitem(13453);
+   quest::say("Hmph! You still not as great as Grevak!! But you do gud. Here.");
+   quest::givecash(0,6,0,0);
+   quest::summonitem(quest::ChooseRandom(2125,2126,2127,2129,2131,2133,2134)); # A piece of Large Tattered armor
    quest::ding();
    quest::exp(500);
    
    quest::faction(228,30);     # Increase faction -- Clurg
    quest::faction(261,30);    # Increase faction -- Greenblood Knights
    quest::faction(308,-30);   # Decrease faction -- Shadowknights of Night Keep
-   quest::faction(312,-10);   # Decrease faction -- Storm Guard
+   quest::faction(274,-10);   # Decrease faction -- Kazon Stormhammer
     }
 elsif(plugin::check_handin(\%itemcount, 13367 => 2))
    {
-   quest::say("Grevak rewards you. Grevak now afraid of nothing! Ha ha! Mighty mighty!");    # Text created by Asram since nothing found on Allakhazam
-   quest::summonitem(quest::ChooseRandom(13453,5013,5014,5016,5019,5020,5023,5025)); #Summon Random Rusty Shadowknight-Friendly weapon
+   quest::say("You no getting big head!! Me still bash you gud! You no longer peon....you BIG peon now! Har! Har!......ok den, here great reward.");
+   quest::givecash(0,0,4,0);
+   quest::summonitem(quest::ChooseRandom(17005,15340,15235,15491)); # Backpack, Disease Cloud, Invisibility vs Undead, Leering Corpse
    quest::exp(500);
     quest::ding();
+   quest::faction(228,30);    # Increase faction -- Clurg
    quest::faction(261,30);    # Increase faction -- Greenblood Knights
    quest::faction(308,-30);    # Decrease faction -- Shadowknights of Night Keep
+   quest::faction(274,-10);    # Decrease faction -- Kazon Stormhammer
     }
 
   #do all other handins first with plugin, then let it do disciplines

@@ -16,9 +16,11 @@
 #
 # *** ITEMS GIVEN OR TAKEN ***
 #
-# Ogre Head ID-13740
-# Bunch of Ringmail (Large and Human-sized)
+# Ogre Head ID-13378 (Pungla's Head)
+# Crude Stein ID-13355
 # Ogre War Maul ID-6302
+# Pearl ID-10024
+# Warhammer ID-6006
 # Barkeep Compendium ID-13379
 # Stein of Moggok ID-13380
 #
@@ -31,6 +33,15 @@
 sub EVENT_SAY { 
 if($text=~/Hail/i){
 quest::say("Hello, friend. Have a drink. I have some [unique drinks]. Try one, and remember: You get rowdy...the [Bouncers] crush you.");
+  }
+if($text=~/unique drinks/i){
+  quest::say("I have been all over Norrath and even served with some very great [barkeeps in Freeport]. I am the creator of the [Flaming Clurg] and Ogre Swill.");
+  }
+if($text=~/barkeeps in freeport/i){
+  quest::say("Yes. I have journeyed to many taverns, but it was in Freeport where I acquired most of my art. I compiled all my drinks in a [special book].");
+  }
+if($text=~/special book/i){
+  quest::say("I compiled all my drinks into one book. I lost this book while in Freeport. No doubt that some barkeep is experimenting with it. I would pay greatly for the return of my Barkeep Compendium.");
   }
 if($text=~/bouncers/i){
 quest::say("The Bouncers were organized by me. As I traveled to many of the world's taverns, I encountered great enforcers called bouncers. It was their duty to keep things under control. When I returned and rose to greatness after the creation of the [Flaming Clurg], I organized the Oggok Bouncers to keep the [rival guilds] under control.");
@@ -54,23 +65,26 @@ quest::say("Oggok has been the battleground for the feud between the Greenblood 
 
 sub EVENT_ITEM
 {
- if(plugin::check_handin(\%itemcount, 13740 => 1)) # Ogre Head (From Pungla in neriaka)
+ if(plugin::check_handin(\%itemcount, 13378 => 1)) # Ogre Head (Pungla's Head, neriaka)
   {
    quest::say("Ahahaha! Dat witch sur did get wat was commin ta her!");
    quest::givecash(0,0,0,5);
-   quest::summonitem(quest::ChooseRandom(3125,3127,3128,3129,3130,3131,3132,3133,3134,3135,3136,3101,3103,3104,3105,3106,3107,3108,3109,3110,3111,3112,6302)); #Random selection of large ringmail, ringmail, or ogre war maul
+   quest::summonitem(quest::ChooseRandom(13355,6302,10024,6006)); #Crude Stein, Ogre War Maul, Pearl, Warhammer
    quest::exp(12500);
    quest::ding();
    quest::faction(236, -71); #Dark Bargainers
    quest::faction(228, 10);  #Clurg
   }
-if(plugin::check_handin(\%itemcount, 13379 => 1) && ($faction <5)){ #Barkeep Compendium and Amiable or Better Faction
+if(($faction < 5) && plugin::check_handin(\%itemcount, 13379 => 1)){ #Barkeep Compendium; faction first, so that the book comes back below amiable
+   quest::say("My book!! I never thought I'd see it again. Here, take this with my thanks.");
    quest::summonitem(13380); #Stein of Moggok
    quest::exp(12500);
    quest::ding();
-   quest::faction(228, 10); #Clurg
-   quest::faction(1604, -30); 
-   quest::faction(274, -30);
+   quest::faction(228, 10);  #Clurg
+   quest::faction(232, 10);  #Craknek Warriors
+   quest::faction(261, 10);  #Green Blood Knights
+   quest::faction(337, 10);  #Oggok Guards
+   quest::faction(274, -10); #Kazon Stormhammer
  }
 plugin::return_items(\%itemcount);
 }

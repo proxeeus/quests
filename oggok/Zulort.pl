@@ -31,7 +31,7 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-  if (plugin::check_handin(\%itemcount, 13187 => 4)) {
+  if (($faction <= 4) && plugin::check_handin(\%itemcount, 13187 => 4)) { # Froglok Tadpole Flesh, amiable or better
     quest::say("Oh, me.. um.. Warlord BERRY happy. Berry like dese. Gimme. Uh, why is you still here? Take dis and gets more kills. You learning good, come sees me. I teaches you bout stuff. Make you [bedder shaman]. Go. He and me watching.");
     quest::summonitem(15093);
     quest::faction(394, 10);
