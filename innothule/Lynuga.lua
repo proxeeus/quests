@@ -13,6 +13,8 @@ function event_say(e)
 		e.self:Say("Hrrump?! Who you? " .. e.other:GetName() .. "? What you want with Lynuga? Me am out [collecting]. Leave me be!");
 	elseif(e.message:findi("collecting")) then
 		e.self:Say("I collect all sort's of thing's. Gem's be my favorite. Me really like rubies. If you have ruby, give to me! Why you want to know? You want to steal my collection?!? I squish you if you do!!");
+	elseif(e.message:findi("love bracer")) then
+		e.self:Say("Happy love bracers! Dem ugly tings! Me gave dem to old flame in Neriak. Him old news now. Me let him keep dem ugly green tings.");
 	end
 end
 

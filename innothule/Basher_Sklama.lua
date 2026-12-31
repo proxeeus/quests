@@ -15,6 +15,9 @@ end
 function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("Me hear dat dere are humans, elves and other weaklings hunting in da swamp.");
+	elseif(e.message:findi("seen the captain")) then -- Urako's Big Mistake
+		e.self:Say("The bone captain? Him funny ting. Him ask me where ta find a boat. Me says me seen wun up north, but it not so gud boat. Lotsa holes. He go anyway. Mebbe him sink, mebbe not.");
+		eq.unique_spawn(46105,0,0,800,-1640,-23,0); -- The Captain
 	end
 end
 

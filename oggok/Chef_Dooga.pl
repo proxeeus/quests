@@ -38,6 +38,29 @@ quest::faction(337,5);
 quest::faction(261,1);
 quest::summonitem(12217);
 }
+else {
+  if (plugin::check_handin(\%itemcount, 13364 => 1)) { #Human Flesh
+    quest::say("MmmmMmm. Human make good meat pies. Here. A little coins for you.");
+    quest::faction(228,1); #Clurg
+    quest::faction(274,-1); #Kazon Stormhammer
+    quest::faction(261,1); #Green Blood Knights
+    quest::faction(232,1); #Craknek Warriors
+    quest::faction(337,1); #Oggok Guards
+    quest::givecash(7,0,0,0);
+  }
+  if (plugin::check_handin(\%itemcount, 13365 => 1)) { #High Elf Flesh
+    quest::say("High elf!! Now that is a good meat. Goes good with Ogre Swill.");
+    quest::faction(228,1); #Clurg
+    quest::faction(274,-1); #Kazon Stormhammer
+    quest::faction(261,1); #Green Blood Knights
+    quest::faction(232,1); #Craknek Warriors
+    quest::faction(337,1); #Oggok Guards
+    quest::ding();
+    quest::exp(100);
+    quest::givecash(0,4,0,0);
+  }
+}
+plugin::return_items(\%itemcount);
 }
 #END of FILE Zone:oggok  ID:49061 -- Chef_Dooga 
 

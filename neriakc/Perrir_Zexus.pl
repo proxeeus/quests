@@ -50,6 +50,28 @@ sub EVENT_ITEM {
 		quest::faction(1522, -400); #Primordial Malice
 		quest::exp(100); 
 	}
+	if(plugin::check_handin(\%itemcount, 18148 => 1)) { #Note of Recommendation
+		quest::say("$name, eh? My sister has a keen perception for seeing into a person's soul. You may store an abundance of hate but hate can be devoted to different ideals. Prove to me your devotion to our Lord Innoruuk by bringing me the skullcap of a Leatherfoot Raider who has invaded our forest. Go, $name, and do as I have requested.");
+		quest::ding();
+		quest::faction(340, 200); #Priests of Innoruuk
+		quest::faction(278, 30); #King Naythox Thex
+		quest::faction(362, -70); #Priests of Marr
+		quest::faction(226, -50); #Clerics of Tunare
+		quest::faction(341, -30); #Priests of Life
+		quest::faction(1522, -800); #Primordial Malice
+		quest::exp(750);
+	}
+	if(plugin::check_handin(\%itemcount, 13113 => 1)) { #Leatherfoot Raider Skullcap
+		quest::say("Fine work, $name! You are well on your way to reaping the rewards of the Spires of Innoruuk.");
+		quest::ding();
+		quest::faction(340, 10); #Priests of Innoruuk
+		quest::faction(278, 1); #King Naythox Thex
+		quest::faction(362, -3); #Priests of Marr
+		quest::faction(226, -2); #Clerics of Tunare
+		quest::faction(341, -1); #Priests of Life
+		quest::exp(250);
+		quest::givecash(8,3,0,0);
+	}
   plugin::return_items(\%itemcount);
 }
 

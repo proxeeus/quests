@@ -11,7 +11,7 @@ if($text=~/Hail/i){
 if($text=~/recipes/i){
   quest::say("Yup. I'm told I'm a great chef like Dooga in my hometown. In fact, she gave me a very special recipe. I lent it to someone and he didn't give it back. Would you go get it? I'm sure I could make you some HEHE meat if you did.  I bet you'd like it, $name.");
   }
-if(($text=~/yes/i) && ($faction <5)){
+if($text=~/yes/i || $text=~/deliver grub locker/i){
   quest::say("Great. Then all you need to do is deliver this grub locker of dwarf pickles to the guy who has my recipe.");
   quest::summonitem(12203);
  }
