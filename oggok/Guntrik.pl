@@ -47,10 +47,35 @@ sub EVENT_ITEM {
 		quest::faction(261,-15); # Green Blood Knight
 		quest::exp(100);
 	}
-	elsif (plugin::check_handin(\%itemcount, 13361 => 1)) {
+	elsif (($faction <= 4) && plugin::check_handin(\%itemcount, 13361 => 1)) { # Noble's Crest, amiable or better
 		quest::say("One less trouble. Hunhuh!! You do good work. Keep up. Remember to bring any special things to Guntrik. Here junk for good work. Go away now.");
-		quest::summonitem(quest::ChooseRandom(5032,5029, 5033, 5031, 13355));
-	} 
+		quest::summonitem(quest::ChooseRandom(5037,6021,5031)); # Bronze Two Handed Battle Axe, Bronze Two Handed Hammer, Bronze Halberd
+		quest::faction(232,10);  # Craknek Warrior
+		quest::faction(228,1);  # Clurg
+		quest::faction(261,-1); # Green Blood Knight
+		quest::ding();
+		quest::exp(500);
+	}
+	elsif (($faction <= 4) && plugin::check_handin(\%itemcount, 18888 => 1)) { # Tattered Parchment, the letter from Drinn's Inn
+		quest::say("Ooh! This where hunters stay. You must go to Rathe Mountains and find Drinn's Inn. Kill all. Bring owners' scalps back and me give good junk. You get more warriors to help. Say Guntrik command them. You will need all help you get.");
+		quest::faction(232,10);  # Craknek Warrior
+		quest::faction(228,1);  # Clurg
+		quest::faction(261,-1); # Green Blood Knight
+		quest::ding();
+		quest::exp(500);
+	}
+	elsif (($faction <= 4) && plugin::check_handin(\%itemcount, 13362 => 1, 13363 => 1)) { # The scalps of Sven and Philicia Drinn
+		quest::say("You some great warrior. Crakneks proud. Take reward. You show us you great. Great Crakneks we need.");
+		quest::summonitem(6302); # Ogre War Maul
+		quest::faction(232,10);  # Craknek Warrior
+		quest::faction(228,1);  # Clurg
+		quest::faction(261,-1); # Green Blood Knight
+		quest::ding();
+		quest::exp(500);
+	}
+	elsif (!$itemcount{13362} != !$itemcount{13363}) { # Only one scalp: it goes back below
+		quest::say("What! This just one. Paper say there two owners. Me give you fist in face if you don't scalp other owner.");
+	}
 	#do all other handins first with plugin, then let it do disciplines
 	plugin::try_tome_handins(\%itemcount, $class, 'Warrior');
 	plugin::return_items(\%itemcount);

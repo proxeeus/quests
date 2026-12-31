@@ -4,7 +4,7 @@
 # LAST EDIT DATE: August 14, 2009
 # VERSION: 0.1 (Incomplete first draft)
 # DEVELOPER: Asram
-# REVISION NOTES: Initial draft; incomplete; requires spawnpath & depop at end of quest after giving info
+# REVISION NOTES: Marda.pl spawns him on top of the keep; he leaves after ten minutes
 #
 # *** NPC INFORMATION ***
 #
@@ -23,6 +23,17 @@
 #
 # 278 - The Emissary
 #
+
+sub EVENT_SPAWN {
+  quest::settimer("leave", 600);
+}
+
+sub EVENT_TIMER {
+  if($timer eq "leave") {
+    quest::stoptimer("leave");
+    quest::depop();
+  }
+}
 
 sub EVENT_SAY {
  if($text=~/hail/i){
@@ -46,7 +57,7 @@ sub EVENT_ITEM {
   }
   elsif(plugin::check_handin(\%itemcount, 13370=> 1)) {
   quest::emote("sighs and then smiles faintly.");
-  quest::say("Glug-goak, $name. This will surely destabilize their morale.  Now if only we could rescue our great conciliator.  With his capture by the trolls in Grobb, there is no longer any chance of an accord.  Please go speak with this prisoner and ensure he's alright.");
+  quest::say("Oooh!! .. You have dispatched the slayer captain. It will take them time to reorganize the slayers. During this time the froglok foragers can gather more provisions for Guk. Please take this as a token of my people's appreciation. Your standing with my brethren has grown. As for Marda's information.. within Grobb lies my aide, Groak. He was captured. Tell him [Glib sent you].");
   quest::faction(374,10); #Oggok Residents
   quest::givecash(0,8,0,0);
   quest::summonitem(quest::ChooseRandom(5001,5002,5003,5004,5005,5006,5007,5008,5009,5010,5011,5012,17928,13371));

@@ -10,7 +10,7 @@ quest::say("Bah!! You go join Greenbloods. You weak."); }
 }
 
 sub EVENT_ITEM {
-  if ((plugin::check_handin(\%itemcount, 13354 => 4)) && ($race eq "Ogre") && ($class eq "Warrior")) {
+  if (($race eq "Ogre") && plugin::check_handin(\%itemcount, 13354 => 4)) { # Lizard Tail
     quest::emote("smiles an almost toothless ogre smile.");
     quest::say("Heh. More for Crakneks. Less for Greenbloods. Keep 'em coming, just watch out for those dumb Greenbloods.");
     quest::summonitem(quest::ChooseRandom(2128,2130,2132,2135,2136,2169,2164,2165));

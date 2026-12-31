@@ -7,10 +7,10 @@ quest::say("Me not tinking so. but maybe me wrongs.. no.. me neber wrongs.  You 
 }
 
 sub EVENT_ITEM {
-  if ((plugin::check_handin(\%itemcount, 13410 => 4)) && ($race eq "Ogre") && ($class eq "Warrior")) {
+  if (($faction <= 4) && plugin::check_handin(\%itemcount, 13410 => 4)) { # Lizard Meat, amiable or better
     quest::emote("waves his meaty hands.");
-    quest::say("Heh. See, now you tuffer Craknek.  Haha! Me bestest Craknek.  Here, take this and stay away from those Greenbloods.");
-    quest::summonitem(quest::ChooseRandom(2128,2130,2132,2135,2136,2169,2164,2165));
+    quest::say("Yous really did it. Mebbe you tuff Craknek after all.");
+    quest::summonitem(5025); # Rusty Two Handed Battle Axe
   	quest::faction(228,10); # Clurg
     quest::faction(232,10); # Craknek Warriors
     quest::faction(261,-30); # Greenblood Knights

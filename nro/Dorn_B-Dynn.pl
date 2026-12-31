@@ -34,7 +34,7 @@ sub EVENT_SAY {
  elsif($text=~/Zimbittle/i) {
   quest::say("I do not know if I could trust you. You certainly do not look as though you are from Grobb, although your stench does hint of that place. If you are truly sent by Zimbittle, what is the password?");
     }
-  elsif(($text=~/Mukk/i) && ($faction <5)) {
+  elsif($text=~/Mukk/i) {
   quest::say("So you were sent by Zimbittle. Take this note to Kragia of Da Bashers in Grobb. Do not lose the note. If it were to fall into the wrong hands of [Goonda], this whole plan could be disrupted. Now, leave, I can no longer tolerate you foul stench!");
   quest::summonitem(18886);
     }
