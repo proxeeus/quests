@@ -1,8 +1,8 @@
----- Quest:Investigators Badge (Badge #1)
+---- Quest:Investigators Badge (Badge #1), takes Riley Shplots away
 function event_waypoint_arrive(e)
 	if(e.wp == 4) then
-		e.self:Say("Come along, fiend. We haven't far to go.");
-		eq.signal(1201,4);
+		e.self:Say("Come along, prisoner.");
+		eq.signal(1183,1);
 	end
 end
 

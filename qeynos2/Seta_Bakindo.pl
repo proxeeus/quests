@@ -99,7 +99,7 @@ sub EVENT_SAY {
    if($text=~/silent fist clan member/i) {
       quest::say("Konem Matse is my friend and mentor, he resides in Qeynos Hills providing security for the Sayers there. Lately though I have heard reports of guards demanding he pay them tax or else. This tax they speak of does not exist. I need you to go to the hills and help Konem. Rid the lands of these corrupt guards and bring me their heads as proof. I will also need 1 High Quality Gnoll Fur for a tailoring project I have been working on. Return to me with these items and you will be rewarded for your troubles.");
    }
-   if($text=~/Tomer Instogle/i) {
+   if($text=~/Tomer Instogle/i && $qglobals{"SetaTomer"} != 1) {
       quest::say("Oh, Tomer? We haven't heard from him in days, I'm really starting to worry. . . We need to have someone go [find him].");
    }
    if($text=~/find him/i) {
@@ -109,13 +109,12 @@ sub EVENT_SAY {
    }
    if(($text=~/I have rescued Tomer Instogle/i) or ($text=~/I found Tomer/i)) {
       # Tomer_Instogle sets this flag
-      if($SetaTomer == 1) {
+      if($qglobals{"SetaTomer"} == 1) {
          quest::say("Great work $name, we thought that was the last we'd seen of young Tomer.");
          # Update the flag to Tomer Instogle for this player
          quest::targlobal("FindTomer", 2, "M30", 2030, $charid, $zoneid);
          # We are finished with this flag set by Tomer_Instogle
          quest::delglobal("SetaTomer");
-         $SetaTomer = undef;
       }
    }
 }

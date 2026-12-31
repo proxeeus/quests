@@ -12,8 +12,12 @@ function event_say(e)
 	elseif(e.message:findi("academy of arcane science")) then
 		e.self:Say("The Academy of Arcane Science is the greatest school of magic in Antonica.  It houses a wealth of resources and knowledge pertaining to any of the circles of magic.  It is also a marvel of magical engineering.  If you should ever visit Freeport. be sure to let me know.  I seek a faithful cleric to [pickup a reagent].");
 	elseif(e.message:findi("pickup a reagent")) then
-		e.self:Say("Please deliver this potion to Serna Tasknon in The Academy of Arcane Science, she will know what it is that I require.");
-		e.other:SummonItem(13983);
+		e.self:Say("That would be grand!! It is a long journey to Freeport. I am lucky to find one who can endure the trip. Go to Freeport and seek out the Temple of Marr. Within, you shall find a cleric named [Serna Tasknon]. Give her this flask. It is an inert potion which she can use. In exchange she will give you the [shark powder] to return to me. Do this and I shall grant you the ability to call upon the power of life and smite thy foes.");
+		e.other:SummonItem(13983); -- Inert Potion
+	elseif(e.message:findi("serna tasknon")) then
+		e.self:Say("Serna Tasknon is a member of the Priests of Marr in the trade city of Freeport. I studied their ways of healing. The Priests of Marr can be found in the Temple of Marr.");
+	elseif(e.message:findi("shark powder")) then
+		e.self:Say("I am not sure what it is, but it surely has been proven to aid one's strength. Serna Tasknon in Freeport is the only one who can create it.");
 	end
 end
 

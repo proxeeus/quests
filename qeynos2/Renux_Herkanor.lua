@@ -1,5 +1,16 @@
 function event_trade(e)
 	local item_lib = require("items");
+
+	if(item_lib.check_turn_in(e.trade, {item1 = 13716})) then -- Kerran Doll
+		e.self:Say("Yes, I see you aim to please. I hope you gave Lomarc the payment he deserved? Heh, that punk had no idea of the value of this shipment. The emerald inside this doll will fetch a pretty penny from those greedy merchants.");
+		e.other:Ding();
+		e.other:Faction(223,5,0); -- Circle of Unseen Hands
+		e.other:Faction(291,-10,0); -- Merchants of Qeynos
+		e.other:Faction(230,5,0); -- Corrupt Qeynos Guards
+		e.other:Faction(262,-10,0); -- Guards of Qeynos
+		e.other:Faction(273,5,0); -- Kane Bayle
+		e.other:AddEXP(500);
+	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end
 
@@ -23,20 +34,16 @@ function event_say(e)
 	elseif(e.message:findi("about stanos")) then
 		e.self:Say("What? <she looks shaken> I see it is time to make my choices. Forget you mentioned that name, " .. e.other:GetCleanName() .. ". Leave me.");
 		e.self:DoAnim(12);
-	elseif(e.message:findi("Lomarc")) then
-		if(e.other:GetFactionValue(e.self) >= 50) then -- mid indifferent to start
-			e.self:Say("Lomarc? He's a small time smuggler who runs from here to Odus. He got sloppy on his last run, and now the guards are on to him. We need to have someone [meet him behind the Mermaid's Lure] tonight to pick up a package.");
-		elseif(e.other:GetFactionValue(e.self) >= 0) then
-			e.self:Say("The Circle has recognized your deeds and contributions, but I think you need to prove your worth to us a little more.");
+	elseif(e.message:findi("meet")) then
+		if(e.other:GetFaction(e.self) <= 5) then
+			e.self:Say("Hmm, you think you can handle it? Eh, Lomarc is nothing but a two-bit smuggler anyway. Take this payment to him for the package, and don't let him give you any grief. Got it?");
+			e.other:SummonItem(18793); -- Lomarc's Payment
 		else
 			e.self:Say("Heh...  With all you've done, I'm surprised you're still alive.");
 		end			
-	elseif(e.message:findi("him.* mermaid")) then
-		if(e.other:GetFactionValue(e.self) >= 50) then
-			e.self:Say("Hmm, you think you can handle it? Eh, Lomarc is nothing but a two-bit smuggler anyway. Take this payment to him for the package, and don't let him give you any grief. Got it?");
-			e.other:SummonCursorItem(18793); -- Item: Lomarc's Payment
-		elseif(e.other:GetFactionValue(e.self) >= 0) then
-			e.self:Say("The Circle has recognized your deeds and contributions, but I think you need to prove your worth to us a little more.");
+	elseif(e.message:findi("Lomarc")) then
+		if(e.other:GetFaction(e.self) <= 5) then -- she has no faction of her own, so this lets everybody in
+			e.self:Say("Lomarc? He's a small time smuggler who runs from here to Odus. He got sloppy on his last run, and now the guards are on to him. We need to have someone [meet him behind the Mermaid's Lure] tonight to pick up a package.");
 		else
 			e.self:Say("Heh...  With all you've done, I'm surprised you're still alive.");
 		end			

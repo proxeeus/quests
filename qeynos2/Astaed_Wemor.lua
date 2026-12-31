@@ -26,20 +26,18 @@ function event_trade(e)
 	local item_lib = require("items");
 	local fac = e.other:GetFaction(e.self);
 
-	if(item_lib.check_turn_in(e.trade, {item1 = 18862})) then
-		if (fac <= 3) then
-			e.self:Say("So you have helped Nerissa. That is good. Here, then, is a small reward. May you find it useful. Keep fighting the good fight!");
-			e.other:SummonItem(ChooseRandom(26022,26023,26024,26025));
-			e.other:Ding();
-			e.other:Faction(341,1,0);
-			e.other:Faction(280,1,0);
-			e.other:Faction(262,1,0);
-			e.other:Faction(221,-1,0);
-			e.other:Faction(219,1,0);
-			e.other:AddEXP(4000);
-			e.other:GiveCash(0,7,12,0);
-		end
-	 elseif(item_lib.check_turn_in(e.trade, {item1 = 13952})) then
+	if(fac <= 3 and item_lib.check_turn_in(e.trade, {item1 = 18862})) then -- Tattered Note, needs kindly or better
+		e.self:Say("So you have helped Nerissa. That is good. Here, then, is a small reward. May you find it useful. Keep fighting the good fight!");
+		e.other:SummonItem(eq.ChooseRandom(6022,6023,6024,6025)); -- Bronze Warhammer, Flail, Morning Star, Warclub
+		e.other:Ding();
+		e.other:Faction(341,1,0);
+		e.other:Faction(280,1,0);
+		e.other:Faction(262,1,0);
+		e.other:Faction(221,-1,0);
+		e.other:Faction(219,1,0);
+		e.other:AddEXP(4000);
+		e.other:GiveCash(0,7,12,0);
+	elseif(fac < 5 and item_lib.check_turn_in(e.trade, {item1 = 13952})) then -- Honey Jum, needs amiable or better
 		e.self:Say("I pray to Rodcet Nife that you have made it back in time. Let's add a small amount of this honey jum to this and.. here is the potion. This potion must be taken to a sick member of the congregation. The man is Lempeck Hargrin. He lives in the west plains of Karana between the river and the crop fields. He is in dire need of this potion. He has an odd disease. We have tried everything to cure him and this is his last chance. Run to him.");
 		e.other:SummonItem(13954);
 		e.other:Ding();
