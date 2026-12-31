@@ -15,4 +15,5 @@ sub EVENT_ITEM {
     quest::exp(5);
     quest::givecash(1,1,1,0);
   }
+  plugin::return_items(\%itemcount);
 }

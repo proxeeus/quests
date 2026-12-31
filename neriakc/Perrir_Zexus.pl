@@ -11,10 +11,13 @@ sub EVENT_ENTER {
 }
 
 sub EVENT_SAY { 
-	if($text=~/hail/i) {
+	if($faction > 5 && $text=~/hail|hematite symbol of Innoruuk/i) { #apprehensive or worse
+		quest::say("You are worthless and pathetic! You could never be of service to our temple! Begone before your innards decorate our walls!");
+	}
+	elsif($text=~/hail/i) {
 		quest::say("Salutations, $name! Your devotion to our Lord Innoruuk is evident in your actions and on your soul. As a member of the Spires of Innoruuk, you are required to obtain and wear the symbol of your station among the clergy. I can award you the [hematite symbol of Innoruuk] worn by the initiates of the Spires.");
 	}
-	if($text=~/hematite symbol of Innoruuk/i) {
+	elsif($text=~/hematite symbol of Innoruuk/i) {
 		quest::say("The forest beyond the gates of our grand city has been shaped by the magic of our Lord Innoruuk to be more hospitable to our kind. There are halfling druids in the service of Karana who have set up shrines there in hopes of restoring the forest to its former state. They could never succeed in their task with their feeble powers granted by their insignificant god, yet still, they are a nuisance. Bring me four of the holy symbols worn by the druids and I shall grant you the initiate symbol of Innoruuk.");
 	}
 	if($text=~/trades/i) {
@@ -28,7 +31,7 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-	if(plugin::check_handin(\%itemcount, 14550 => 4)) {#Woven Grass Amulets
+	if($faction <= 5 && plugin::check_handin(\%itemcount, 14550 => 4)) {#Woven Grass Amulets, indifferent or better
 		quest::emote("laughs. 'Here, take this then!  You are now and initiate of Innoruuk.  Speak with Ithvol K`Jasn for further advancement.'");#text made up
 		quest::summonitem(1369);#Initiate Symbol of Innoruuk
 		quest::exp(2000);

@@ -38,11 +38,11 @@ sub EVENT_DEATH_COMPLETE {
 }
 
 sub EVENT_ITEM {
-  if (plugin::check_handin(\%itemcount, 13892 =>1 )) {
+  if ($faction <= 4 && plugin::check_handin(\%itemcount, 13892 =>1 )) { # Lyda's head, amiable or better
     quest::say("Good work! I knew you could prove your worth. Most waste time training. I do not reward those who waste my time. Please take this. It is from our horde, from countless robberies. I hope you can use it to advance yourself. Remember to always stay faithful to Neriak.");
     quest::exp(5000);
     quest::givecash(0,8,0,0);
-    quest::faction(244,5);
+    quest::faction(5008,5); # Hall of the Ebon Mask
     quest::faction(262,-5);
     quest::faction(320,-5);
     quest::faction(263,-5);

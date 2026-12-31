@@ -2,14 +2,14 @@ sub EVENT_SAY {
 if($text=~/Hail/i){
 quest::say("How's it going. scrub? Correct me if I'm wrong, but you appear to be a rogue. If you're a [new rogue], it's my job to test your skill.  If you are not, then by speaking with me, I see you show interest in [joining this house of rogues].");
 }
-if($text=~/i am a new rogue/i){
+if($text=~/new rogue/i){
 quest::say("We of the Ebon Mask must first be sure you are skilled with a blade. At the same time, we are attempting to create a new type of armor for our rogues. So it is the test of each young rogue to take this bag into Nektulos and fill it with three moss snake skins and three snake fangs, then combine them. We get the bag and you earn a little respect as well as the [Dark Shield of Ebon].");
 quest::summonitem(17943);
 }
-if($text=~/what dark shield of ebon/i){
+elsif($text=~/dark shield of ebon/i){
 quest::say("The Dark Shield of Ebon was made for the use of this house by the finest craftsmen of Neriak.  It can be carried in the hand as well as slung upon one's back.  Besides this advantage, it is much lighter than most other shields.");
 }
-if($text=~/i am joining this house of rogues/i){
+elsif($text=~/joining this house/i){
 quest::say("We of the Ebon Mask must first be sure you are skilled with a blade. At the same time, we are attempting to create a new type of armor for our rogues. So it is the test of each young rogue to take this bag into Nektulos and fill it with three moss snake skins and three snake fangs, then combine them. We get the bag and you earn a little respect as well as the [Dark Shield of Ebon].");
 quest::summonitem(17943);
  }
@@ -19,9 +19,10 @@ sub EVENT_ITEM {
    	quest::say("Fine work for a scrub. Maybe one day you will be able to test this new snakescale armor out. For the moment you shall take the [Dark Shield of Ebon] if you do not own one already.");
 	quest::summonitem("12258");
 	quest::givecash("0","4","0","0");
+	quest::exp(1000); # a guess: P2002 has 500, the wiki's percentages come to about 10000
 	quest::faction(320,-1);
         quest::faction(262, -1);
-        quest::faction(244, 2);
+        quest::faction(5008, 2); # Hall of the Ebon Mask
         quest::faction(263,-1);
         quest::faction(329,-1);
         
