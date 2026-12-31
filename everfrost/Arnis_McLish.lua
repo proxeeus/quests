@@ -2,10 +2,8 @@ function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("My word!! I cannot believe how cold it is out here. I must keep running around just to keep warm.");
 	elseif(e.message:findi("megan")) then
-		if(e.other:GetFaction(e.self) < 5) then
+		if(e.other:GetFaction(e.self) <= 6) then	-- Dargon's elixir can be started at apprehensive
 			e.self:Say("I heard she got lost on the plains. You should go ask her dog, Snowflake, where she is. I hear she is somewhere around the pass to Halas.");
-		elseif(e.other:GetFaction(e.self) == 5) then
-			e.self:Say("The Wolves o' the North show ye no ill will, but there's much ye must do t' earn our trust.  Perhaps ye should speak with Lysbith and inquire o' the [gnoll bounty].");
 		else
 			e.self:Say("Run while ye still can!! The Wolves o' the North will not tolerate yer presence!");
 		end

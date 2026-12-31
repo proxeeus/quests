@@ -64,7 +64,7 @@ function event_trade(e)
 		e.other:Faction(328, 15);   -- Merchants of Halas
 		e.other:Faction(223, -15);   -- Circle of Unseen Hands
 		e.other:Faction(336, -15);   -- Coalition of Tradefolk Underground
-		e.other:Faction(244, -20);   -- Ebon Mask
+		e.other:Faction(5008, -20);  -- Hall of the Ebon Mask
 		e.other:SummonItem(13512); 	-- Faded Blue Tunic
 		e.other:AddEXP(100);        -- Give exp for turning in quest
 	end

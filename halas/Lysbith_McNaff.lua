@@ -1,8 +1,33 @@
+-- Factions from the wiki: the necklaces need indifferent or better, the Seax amiable. Her refusals are those of her guild.
+local function refuse(e)
+	if(e.other:GetFaction(e.self) == 5) then
+		e.self:Say("The Wolves o' the North show ye no ill will, but there's much ye must do to earn our trust. Perhaps ye should inquire o' the [gnoll bounty].");
+	else
+		e.self:Say("Run while ye still can!! The Wolves o' the North will not tolerate yer presence!");
+	end
+end
+
+local function holds(trade, id)
+	for i = 1, 4 do
+		local inst = trade["item" .. i];
+		if(inst.valid and inst:GetID() == id) then
+			return true;
+		end
+	end
+	return false;
+end
+
 function event_say(e)
 	if(e.message:findi("Hail")) then
 		e.self:Say("Hail! Ye've come to [serve Halas], have ye not? We're the Wolves o' the North and it is our task to defend our city from harm.");
 	elseif(e.message:findi("serve halas")) then
-		e.self:Say("Halas is surrounded by barren arctic tundra. We've many foes. Among them are the [orc troopers], [ice goblins] and the ever-present polar bears.");
+		if(e.other:GetFaction(e.self) < 5) then
+			e.self:Say("Halas is surrounded by barren arctic tundra. We've many foes. Among them are the [orc troopers], [ice goblins] and the ever-present polar bears.");
+		else
+			e.self:Say("The Wolves o' the North show ye no ill will, but there's much ye must do to earn our trust. Perhaps ye should inquire o' the [gnoll bounty].");
+		end
+	elseif(e.message:findi("orc troopers") and e.other:GetFaction(e.self) >= 5) then
+		refuse(e);
 	elseif(e.message:findi("orc troopers")) then
 		e.self:Say("So. Ye think yerself strong enough to battle the snow orc troopers?  I pray to the Tribunal that ye are.  If ye can return to me four wrath orc wristbands from the troopers' bodies, I'll reward ye with the [Seax].");
 	elseif(e.message:findi("ice goblins")) then
@@ -11,6 +36,8 @@ function event_say(e)
 		e.self:Say("The Seax is a Northman warrior's piercing weapon.  Dinnae confuse this with another [weapon] related to the Seax called the Langseax. The local rogues have also learned to master the Seax.  I'll only offer it to those who battle the [orc troopers].");
 	elseif(e.message:findi("gnoll bounty")) then
 		e.self:Say("I've placed a bounty on the gnolls o'Blackburrow.  Their whelps have invaded our land and we must carry the fight into their dens. Join the fight and return three gnoll fangs as proof of yer victory in Blackburrow. Do so, and earn the respect o' the Wolves o' the North.");
+	elseif(e.message:findi("protect the pass") and e.other:GetFaction(e.self) > 5) then
+		refuse(e);
 	elseif(e.message:findi("protect the pass")) then
 		e.self:Say("Then travel to the Everfrost Peaks and take this pack with you.  I want you to return this pack to me when it is filled with the beaded ice necklaces of the Ice Goblins. When it is filled, combine the items and return it to me and I shall decide if you deserve a reward for your deed.");
 		e.other:SummonItem(17944);
@@ -19,7 +46,9 @@ end
 
 function event_trade(e)
 	local item_lib = require("items");
-	if(item_lib.check_turn_in(e.trade, {item1 = 12223, item2 = 12223, item3 = 12223, item4 = 12223})) then
+	if((e.other:GetFaction(e.self) >= 5 and holds(e.trade, 12223)) or (e.other:GetFaction(e.self) > 5 and holds(e.trade, 13898))) then
+		refuse(e);	-- the items go back below
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 12223, item2 = 12223, item3 = 12223, item4 = 12223})) then
 		e.self:Say("'Ye're becoming a fine champion o' Halas. Take th' Seax. May ye always defend Halas!");
 		e.other:SummonItem(7322);
 		e.other:AddEXP(300);

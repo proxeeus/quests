@@ -3,15 +3,13 @@ function event_say(e)
 		e.self:Say("Hail, mighty " .. e.other:GetName() .. "! I assume ye must be a [warrior o' the Wolves]. Why else would ye approach a trainer such as meself, then?");
 	end
 	if(e.message:findi("the wolves")) then
-		if(e.other:GetFaction(e.self) < 5) then
+		if(e.other:GetFaction(e.self) <= 6) then
 			e.self:Say("Aye, 'tis as I thought. I'm glad t' see we've warriors such as yerself amongst the Wolves o' the North. Lately, Kylan's been allowing too many scrawny warriors in, methinks. Nor have they fared well in Everfrrost. Many frreeze to death, ye know... Will ye assist me and [deliver an elixir to young warriors] in Everfrost?");
-		elseif(e.other:GetFaction(e.self) == 5) then
-			e.self:Say("The Wolves o' the North show ye no ill will, but there's much ye must do t' earn our trust.  Perhaps ye should speak with Lysbith and inquire o' the [gnoll bounty].");
 		else
 			e.self:Say("Run while ye still can!! The Wolves o' the North will not tolerate yer presence!");
 		end
 	end
-	if(e.message:findi("young warrior") and e.other:GetFaction(e.self) < 5) then
+	if(e.message:findi("young warrior") and e.other:GetFaction(e.self) <= 6) then
 		e.self:Say("Ach, 'tis good o' ye! Take this bottle of elixir to Everfrost Peaks. Find Talin O'Donal. He'll take the first sip, and then instruct ye on who else ye need to find. Do that, and I'll give ye a fine reward when ye return the empty elixir bottle. Good luck, then. Don't die.");
 		e.other:SummonItem(13241);
 	end
