@@ -8,10 +8,12 @@ sub EVENT_SAY {#need correct text for all parts
 }
 
 sub EVENT_ITEM {
-  if (plugin::check_handin(\%itemcount,  1360=> 1)) {
+  if (plugin::check_handin(\%itemcount, 1360 => 1)) {
     quest::say("You found it, I am so pleased! Here is your reward");
-    quest::summonitem(quest::chooserandom(8960, 8961));
-     quest::ding(); 
-     quest::exp(369005);
+    # three hunks of metal to one robe, as in the wiki's hand-ins
+    quest::summonitem(quest::ChooseRandom(8961, 8961, 8961, 8960));
+    quest::ding();
+    quest::exp(369005);
   }
+  plugin::return_items(\%itemcount);
 }
