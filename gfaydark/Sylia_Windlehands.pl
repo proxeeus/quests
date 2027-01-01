@@ -36,9 +36,11 @@ sub EVENT_ITEM {
 		quest::faction(401,100); #Song Weavers
 		quest::exp(100);
 	}
-	if(plugin::check_handin(\%itemcount, 13099  => 4)) {
+	if($faction <= 4 && plugin::check_handin(\%itemcount, 13099  => 4)) { #Spiderling Silk x 4, amiable or better
 		quest::say("Splendid job! Now if you can just keep a tune, you'll be a fine bard.");
-		quest::summonitem(13000);
+		quest::summonitem(13000); #Hand Drum
+		quest::faction(401,5); #Song Weavers
+		quest::exp(100);
 		quest::givecash("0","0","1","0");
 	}
 	#do all other handins first with plugin, then let it do disciplines

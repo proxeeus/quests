@@ -23,7 +23,7 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-  if(plugin::check_handin(\%itemcount, 12108 => 2)) { #Orc Hatchet x 2
+  if($faction <= 4 && plugin::check_handin(\%itemcount, 12108 => 2)) { #Orc Hatchet x 2, amiable or better
     quest::say("Fantastic work!! Your actions shall earn you the respect of all Fier'Dal!  Take this as a small bounty for your deed.  We have heard of [Crushbone allies] who wish our demise.");
     quest::summonitem(quest::ChooseRandom(5047,5048,7032)); #Tarnished Scimitar, Tarnished Bastard Sword, Cast-Iron Rapier
     my %cash = plugin::RandomCash(10,20); #1sp ~ 2sp
@@ -33,6 +33,7 @@ sub EVENT_ITEM {
     quest::faction(226,3);  #Clerics of Tunare
     quest::faction(310,3); #Soldiers of Tunare
     quest::faction(234,-6); #Crushbone Orcs
+    quest::exp(500); #The wiki gives no amount
   }
   elsif(plugin::check_handin(\%itemcount, 12108 => 1)) { #Orc Hatchet
     quest::say("I expect to receive TWO orc hatchets.");
@@ -48,6 +49,7 @@ sub EVENT_ITEM {
     quest::faction(226,3);  #Clerics of Tunare
     quest::faction(310,3); #Soldiers of Tunare
     quest::faction(234,-6); #Crushbone Orcs
+    quest::exp(500); #The wiki gives no amount; same as the Felwithe orc runner quest
   }
   elsif (plugin::check_handin(\%itemcount, 13226 => 1)) { #Runner Pouch
     quest::say("Good work. We shall cut off correspondence between these two. It is for the best. Remember, if you find any notes to Neriak from the ambassador in Crushbone, give them to me.");
@@ -59,6 +61,7 @@ sub EVENT_ITEM {
     quest::faction(226,3);  #Clerics of Tunare
     quest::faction(310,3); #Soldiers of Tunare
     quest::faction(234,-6); #Crushbone Orcs
+    quest::exp(500); #The wiki gives no amount; same as the Felwithe orc runner quest
   }
   #do all other handins first with plugin, then let it do disciplines
   plugin::try_tome_handins(\%itemcount, $class, 'Ranger');

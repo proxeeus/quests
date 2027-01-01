@@ -53,7 +53,11 @@ function event_trade(e)
 		e.other:Ding();
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 12254})) then
 		e.self:Say("Double Huzzah!! You are a good friend " .. e.other:GetName() .. ". Now mayhaps I shall find myself a wife. Here pal, the fairy wing. I hope it can give you a great head of hair. You need it.");
-		e.other:SummonItem(12339);
+		e.other:SummonItem(12339); -- A Glimmering Fairie Wing
+		e.other:Faction(255,3,0); -- Gem Choppers
+		e.other:Faction(333,3,0); -- King Ak'Anon
+		e.other:Faction(288,3,0); -- Merchants of Ak'Anon
+		e.other:Faction(238,-3,0); -- Dark Reflection
 		e.other:Ding();
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13216, item2 = 13217})) then -- Duster V and Duster X scraps
 		e.self:Say("Good. The citizens of Ak'Anon are safe from those little critters. They may have injured someone; that is why they were deactivated. Here is something I found in the scrapyard. I hope you can find a purpose for it.");
