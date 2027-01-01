@@ -13,6 +13,8 @@ end
 function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("I am the overseer of the great city of Erudin. You will address me in proper manner. HAIL!!");
+	elseif(e.message:findi("escaped")) then -- before "heretic", which the player's line also contains
+		e.self:Say("Escaped!! This is not good. The sentinels will not find him in time. You must find him. When you find him, release his soul and rid his body of evil any way you can. Bring me proof and all will be well.");
 	elseif(e.message:findi("crime")) then
 		e.self:Say("Oh, yes. We here in Erudin have no crime. Actually, it is a very low crime rate. Most of those crimes are committed by the defective brains of [heretics] or inferior, non-Erudite races.");
 	elseif(e.message:findi("heretic")) then
@@ -21,8 +23,6 @@ function event_say(e)
 		e.self:Say("The infidel was memorizing our spells to take to the rest of the heretic scum. He will finally be [purged] today. Could you please go to the cells here in the palace and ask Jail Master Lius to give you the heretic's remains?");
 	elseif(e.message:findi("purged")) then
 		e.self:Say("To be purged is to take all the evil from ones body and set your soul free. Through magical means, the Erudite Cleansers pull the accused's organs out through the mouth. When all is done, you can be assured the body is cleansed of all evil.");
-	elseif(e.message:findi("heretic has escaped")) then
-		e.self:Say("Escaped!! This is not good. The sentinels will not find him in time. You must find him. When you find him, release his soul and rid his body of evil any way you can. Bring me proof and all will be well.");
 	end
 end
 
