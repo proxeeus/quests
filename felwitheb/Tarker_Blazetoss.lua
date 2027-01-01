@@ -36,9 +36,9 @@ function event_trade(e)
 		e.other:Faction(246,15,0); -- Faydark's Champions
 		e.other:Faction(239,-25,0); -- The Dead
 		e.other:AddEXP(100);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 13758})) then
+	elseif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13758})) then -- amiable or better
 		e.self:Say("Ah yes.  This is exactly what I need.  Thank you very much.");
-		e.other:SummonItem(eq.ChooseRandom(7007,13009,58094,59964,6012));
+		e.other:SummonItem(eq.ChooseRandom(7007,13009,10004,59964,6012));
 		e.other:Ding();
 		e.other:Faction(275,10,0); -- Keepers of the Art
 		e.other:Faction(279,10,0); -- King Tearis Thex

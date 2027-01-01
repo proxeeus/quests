@@ -29,7 +29,9 @@ function event_trade(e)
 
 	if(item_lib.check_turn_in(e.trade, {item1 = 13068,item2 = 13068,item3 = 13068,item4 = 13068})) then
 		e.self:Say("Ah yes.  These are exactly what I need.  Thank you very much.");
-		e.other:SummonItem(eq.ChooseRandom(15310,15332));
+		if(e.other:GetFaction(e.self) <= 5) then -- the scroll is for indifferent or better, faction and experience for everybody
+			e.other:SummonItem(eq.ChooseRandom(15310,15332));
+		end
 		e.other:Ding();
 		e.other:Faction(275,5,0);
 		e.other:Faction(279,5,0);
