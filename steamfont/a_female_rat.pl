@@ -10,6 +10,7 @@ sub EVENT_ITEM {
     my $z = $npc->GetZ();
     my $h = $npc->GetHeading();
     quest::spawn2(56148,0,0,$x,$y,$z,$h);
+    plugin::return_items(\%itemcount); # anything given along with the vial
     quest::depop_withtimer(); # keeps the female rat's spawn point; depop() would switch it off
   }
   else {
