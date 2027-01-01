@@ -23,9 +23,10 @@ end
 function event_trade(e)
 	local item_lib = require("items");
 
-	if(item_lib.check_turn_in(e.trade, {item1 = 13303})) then -- Corrupt Guards Bracelet (Guard Bracelet - 13303)
+	-- Needs apprehensive or better; below that the bracelet comes back
+	if(e.other:GetFaction(e.self) <= 6 and item_lib.check_turn_in(e.trade, {item1 = 13303})) then -- Corrupt Guards Bracelet (Guard Bracelet - 13303)
 		e.self:Say("What a pity. Such a promising soldier. I thank you for ridding us of this corruption and offer you this as a reward. It is nothing more than junk which littered the roadways of the Plains of Karana. I hope you can find a use for it.");
-		e.other:SummonItem(eq.ChooseRandom(5369,9002)); -- Bunker Battle Blade , Round Shield
+		e.other:SummonItem(eq.ChooseRandom(5369,9002,9003,6350,7350,5027,4209,2248,5310)); -- Bunker Battle Blade, Round Shield, Targ Shield, Fine Steel Warhammer, Fine Steel Dagger, Bronze Long Sword, Bronze Bracers, Reinforced Boots, Tentacle Whip
 		e.other:Ding();
 		e.other:Faction(262,10,0); -- Guards of Qeynos
 		e.other:Faction(219,10,0); -- Antonius Bayle
