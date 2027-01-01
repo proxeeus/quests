@@ -18,7 +18,7 @@ function event_say(e)
 	elseif(e.message:findi("components")) then
 		e.self:Say("Components are required for my daily tribute to the Rainkeeper. It is he whose power flows from my body. I require a faithful acolyte to [gather the required items].");
 	elseif(e.message:findi("gather the required items")) then
-		if(fac < 5) then
+		if(fac < 6) then -- indifferent or better
 			e.self:Say("Very noble of you. Take this chest. I will require it to be filled with flame beetle eyes. Four normal beetles and four [Kerra Isle beetles]. Combine these items within the chest and return it to me. I shall reward you with the protection of Holy Armor.");
 			e.other:SummonItem(17934); -- Beetle Eye Chest (container)
 		else
@@ -32,9 +32,9 @@ end
 function event_trade(e)
 	local fac = e.other:GetFaction(e.self);
 	local item_lib =require("items");
-	if(item_lib.check_turn_in(e.trade, {gold = 20}) and (fac < 5)) then
-		e.self:Say("This should help you remain safe.");
-		e.other:SelfCast(11);
+	if(fac < 5 and item_lib.check_turn_in(e.trade, {gold = 10})) then
+		e.self:Say("Thank you for your donation to the Temple of Thunder. Take this boon from our lord Karana!");
+		eq.self_cast(11); -- Holy Armor
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13395})) then -- Beetle Eye Chest (closed)
 		e.self:Say("You have done well. Karana is pleased. I cannot say the same for the cat people. I now bestow upon you the knowledge of Holy Armor. Study the words and soon the power shall be bestowed upon you by the greatness that is the Rainkeeper.");
 		e.other:Ding();

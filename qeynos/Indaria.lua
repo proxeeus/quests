@@ -18,6 +18,7 @@ function event_trade(e)
     e.other:Faction(223,-1,0); -- CIrcle of Unseen Hands
     e.other:Faction(291,1,0); -- Merchants of Qeynos
     e.other:AddEXP(27440);
+    e.other:GiveCash(0,5,0,0); -- the wiki says coin, without an amount
   end
   item_lib.return_items(e.self, e.other, e.trade)
 end

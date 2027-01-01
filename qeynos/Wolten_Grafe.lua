@@ -1,7 +1,7 @@
 function event_say(e)
 	if(e.message:findi("hail")) then
 		e.self:Say("Hail, noble " .. e.other:GetName() .. ". Remember to spread the words of Karana throughout the faraway lands on which you shall tread. We of the Temple of Thunder are looking for new members - good people who [wish to join our cause]. Let the call go out!");
-	elseif(e.message:findi("join the cause")) then
+	elseif(e.message:findi("join our cause") or e.message:findi("join the cause")) then
 		e.self:Say("That IS good news! If you walk the righteous path of the Rainkeeper, Karana, then you are truly noble. I have need of someone like that. I must find someone to perform a [dangerous mission] or perhaps you would rather seek out the [Rat King] or [crush the undead].");
 	elseif(e.message:findi("crush the undead")) then
 		e.self:Say("Those who passed generations ago have had their bones exhumed and enchanted. Some evil force plagues this land with these evil skeletons. You will fight for us and crush the skeletons. Take this box and fill it with the bones of those creatures. We will not allow them to rise again and you shall earn our respect. Go forth and fight for Karana!");
@@ -27,6 +27,7 @@ function event_trade(e)
 	if(item_lib.check_turn_in(e.trade, {item1 = 13882})) then -- A box of bones
 		e.self:Say("You have done well. Let it be known to all that you fight for the Rainkeeper. Go and continue the battle.");
 		e.other:SummonItem(13006);
+		e.other:SummonItem(13015); -- Loaf of Bread
 		e.other:Ding();
 		e.other:Faction(280,5,0); -- Knights of Thunder
 		e.other:Faction(341,5,0); -- Preists of Life
@@ -34,9 +35,9 @@ function event_trade(e)
 		e.other:Faction(221,-7,0); -- Bloodsabers
 		e.other:AddEXP(800);
 		e.other:GiveCash(5,2,0,0);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 18805})) then
+	elseif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 18805})) then -- A Sealed Letter, amiable or better
 		e.self:Say("This is terrible news. It is good you did not find your grave in the catacombs. You completed your mission regardless of the odds of survival. The temple thanks you. We shall still require your service, Knight of Thunder. Events have transpired which put all agents of righteousness in danger. We cannot explain all as yet. Take this note to Freeport. You will give it to Eestyana Naestra at the Hall of Truth. Beware, now. The Shrine of Bertoxxulous now knows of your allegiance. Give me any other item you may have found on Drosco's body.");
-		e.other:SummonItem(18822);
+		e.other:SummonItem(18816); -- Note To Hall Of Truth (18822 is the one of the Paladin Message quest)
 		e.other:Ding();
 		e.other:Faction(280,1,0); -- Knights of Thunder
 		e.other:Faction(341,1,0); -- Preists of Life
@@ -54,9 +55,9 @@ function event_trade(e)
 		e.other:Faction(221,-10,0); -- Bloodsabers
 		e.other:AddEXP(500);
 		e.other:GiveCash(7,5,0,0);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 13288})) then -- Drosco's Medal
+	elseif(e.other:GetFaction(e.self) <= 2 and item_lib.check_turn_in(e.trade, {item1 = 13288})) then -- Drosco's Medal, warmly or better
 		e.self:Say("Ahh. Drosco's Order of Thunder. You are truly an honorable knight. Many vile people would pay greatly for this medal. I thank you for its return. I shall honor you by rewarding you with a thunder staff. Meant for young clerics and paladins of this temple. Never let it leave your side.");
-		e.other.SummonItem(6357); -- Thunder Staff
+		e.other:SummonItem(6357); -- Thunder Staff
 		e.other:Faction(280,50,0); -- Knights of Thunder
 		e.other:Faction(341,50,0); -- Preists of Life
 		e.other:Faction(262,50,0); -- Guards of Qeynos

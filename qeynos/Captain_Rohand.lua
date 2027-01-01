@@ -29,7 +29,7 @@ function event_trade(e)
 	e.other:SendSound();
     e.other:Faction(262,10,0);
     e.other:Faction(219,10,0);
-    e.other:Faction(5017,10,0);
+    e.other:Faction(229,2,0); -- Coalition of Tradefolk
     e.other:Faction(223,-20,0);
     e.other:Faction(291,10,0);
 	e.other:AddEXP(8000);

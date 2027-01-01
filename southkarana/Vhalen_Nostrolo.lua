@@ -32,11 +32,11 @@ function event_trade(e)
 		e.self:Say("Ahh, I see Cassius still don't trust his lute to anyone else. Please be kind to return this letter to him about his lute. It should make him quite pleased.");
 		e.other:SummonItem(18803); -- Note To Cassius
 		e.other:Ding();
-		e.other:Faction(262,2,0); -- Guards of Qeynos
-		e.other:Faction(281,2,0); -- Knights of Truth
-		e.other:Faction(284,2,0); -- League of Antonican Bards
-		e.other:Faction(230,-5,0); -- Corrupt Qeynos Guards
-		e.other:Faction(330,-5,0); -- Freeport Militia
+		e.other:Faction(284,20,0); -- League of Antonican Bards
+		e.other:Faction(281,3,0); -- Knights of Truth
+		e.other:Faction(262,3,0); -- Guards of Qeynos
+		e.other:Faction(304,-1,0); -- Ring of Scale
+		e.other:Faction(285,-1,0); -- Mayong Mistmoore
 		e.other:AddEXP(5000);
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13116,item2 = 13119})) then -- Winds of Karana sheet 1, Winds of Karana sheet 2
 		e.self:Say("Thank you, my friend. I have just completed the composition. It is a work of art. Here. Have a copy. I hope you have the musical talent required to play it. If not.. Practice, practice, practice!");

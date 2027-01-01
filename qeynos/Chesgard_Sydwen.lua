@@ -27,8 +27,8 @@ function event_trade(e)
 	
 	if(item_lib.check_turn_in(e.trade, {item1 = 12100})) then
 		e.self:Say(string.format("Good work %s. The Karana Bandits have been plaguing the Rainkeepers flock for some time.  Take this as a small reward for your devotion.  Continue the fight against the Karana Bandits.  Ahh... I wish [Cheslin] was equally as skilled.",e.other:GetName()));
-		-- random bronze item reward
-		e.other:SummonItem(eq.ChooseRandom(7012,7013,7014,7016,4204,4201,4202,4203,4204,4205,4206,4207,4208,4209,4210,4211,4212,4213,4214,4215,4216,4217,4218,4219,4220,4221,4222,4223,4224,4225,5035,5036,6019,6021));
+		-- random bronze weapon
+		e.other:SummonItem(eq.ChooseRandom(5026,5027,5028,5029,5030,5032,5033,5036,5037,6019,6021,6022,6024,7012,7013,7014,7015,7016));
 		e.other:Ding();
 		e.other:Faction(280,10,0); -- Knights of Thunder
 		e.other:Faction(221,-10,0); -- Blood Sabers

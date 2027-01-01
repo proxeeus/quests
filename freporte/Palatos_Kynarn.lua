@@ -31,6 +31,14 @@ function event_trade(e)
 		e.other:Faction(265,-1,0); -- Heretics
 		e.other:AddEXP(200);
 		e.other:GiveCash(0,0,0,1);
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 12146})) then -- Ak'Anon's Portrait
+		e.self:Say("Wise decision!! Little reward for a large deed. Bye.");
+		e.other:Ding();
+		e.other:Faction(231,1,0); -- Craftkeepers
+		e.other:Faction(266,1,0); -- High Council of Erudin
+		e.other:Faction(267,1,0); -- High Guard of Erudin
+		e.other:Faction(265,-1,0); -- Heretics
+		e.other:AddEXP(200);
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end

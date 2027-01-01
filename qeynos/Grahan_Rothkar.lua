@@ -60,6 +60,7 @@ end
 
 function event_timer(e)
 	if(e.timer == "goaway") then
+		eq.stop_timer("goaway");
 		eq.signal(1303,1);
 	end
 end

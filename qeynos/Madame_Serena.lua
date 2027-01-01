@@ -1,7 +1,8 @@
 function event_say(e)
-	local fac = e.other:GetFaction(e.self);
 	if(e.message:findi("follow")) then
-		if(e.message:findi("bristlebane")) then
+		if(e.message:findi("no one") or e.message:findi("agnostic")) then
+			e.self:Say("To be agnostic now is your chosen path. No power holds sway but home and hearth.");
+		elseif(e.message:findi("bristlebane")) then
 			e.self:Say("To be like the king of thieves is the path on which you stray. Go to Crow's after sundown. It is better than in day.");
 		elseif(e.message:findi("Bertoxxulous")) then
 			e.self:Say("The catacombs contain safe haven for you and me. It is our place. To you, I tell no lie.");
@@ -10,11 +11,7 @@ function event_say(e)
 		elseif(e.message:findi("cazic") or e.message:findi("thule")) then
 			e.self:Say("You will find an acquaintance who is elvish and dark. Be forewarned that in this city it is best not to bark.");
 		elseif(e.message:findi("innoruuk")) then
-			if(fac < 5) then
-				e.self:Say("To hate is your way. Just as the father of the dark race. To Nektulos is where you should head at good pace.");
-			else
-				e.self:Say("You need to prove your dedication to our cause before I can discuss such matters with you.");
-			end
+			e.self:Say("To hate is your way. Just as the father of the dark race. To Nektulos is where you should head at good pace.");
 			
 		elseif(e.message:findi("karana")) then
 			e.self:Say("You will be very safe in this city of thunder. Travel to the catacombs for easy plunder.");
@@ -34,7 +31,7 @@ function event_say(e)
 		elseif(e.message:findi("rodcet nife")) then
 			e.self:Say("The power of healing is brought forth in your mass. Go past the gates and tell Zutros you are from Highpass.");
 		elseif(e.message:findi("tribunal")) then
-			e.self:Say("The tranquility and peace of the child lies in your heart. By fighting the opal elves you shall be doing your part.");
+			e.self:Say("You wish to bring the land of justice for all crimes which are unpaid. Start your mission in Freeport, where crime is unafraid.");
 		elseif(e.message:findi("tunare")) then
 			e.self:Say("From the mother of all elves you find comfort and peace. Walk the fields of Karana where troubles shall cease.");
 		elseif(e.message:findi("veeshan")) then

@@ -30,6 +30,8 @@ function event_trade(e)
 		e.other:Faction(230,5,0);
 		e.other:Faction(223,5,0);
 		e.other:Faction(291,-5,0);
+		e.other:Faction(273,5,0); -- Kane Bayle
+		e.other:Faction(221,5,0); -- Bloodsabers
 		e.other:AddEXP(400);
 		e.other:GiveCash(0,random_silver,0,0);
 	end

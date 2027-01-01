@@ -64,6 +64,11 @@ function event_trade(e)
 		e.self:Say("Here is your custom lute, use it well " .. e.other:GetName() .. ".");
 		e.other:Ding();
 		e.other:SummonItem(13105);
+		e.other:Faction(284,250,0); -- League of Antonican Bards
+		e.other:Faction(281,37,0); -- Knights of Truth
+		e.other:Faction(262,37,0); -- Guards of Qeynos
+		e.other:Faction(304,-12,0); -- Ring of Scale
+		e.other:Faction(285,-12,0); -- Mayong Mistmoore
 		e.other:AddEXP(1000);
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
