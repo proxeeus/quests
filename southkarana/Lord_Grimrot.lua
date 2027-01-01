@@ -33,7 +33,7 @@ function event_trade(e)
 		e.other:AddEXP(75000);
 		e.other:Faction(221,15,0);
 		e.other:Faction(262,-10,0);
-		e.other:Faction(296,-10,0);
+		e.other:Faction(296,10,0);
 		e.other:Faction(341,-10,0);
 		e.other:Faction(230,10,0);
 		e.other:GiveCash(0,12,1,5);
@@ -43,12 +43,13 @@ function event_trade(e)
 		e.other:AddEXP(750000);
 		e.other:Faction(221,15,0);
 		e.other:Faction(262,-10,0);
-		e.other:Faction(296,-10,0);
+		e.other:Faction(296,10,0);
 		e.other:Faction(341,-10,0);
 		e.other:Faction(230,10,0);
 		e.other:GiveCash(0,12,1,8);
 		e.other:SummonItem(5408);	-- Electrum-Bladed Wakizashi
 	end
+	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 -- END of FILE Zone:southkarana  ID:3312 -- Lord_Grimrot 

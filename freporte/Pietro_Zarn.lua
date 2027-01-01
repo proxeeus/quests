@@ -15,7 +15,7 @@ function event_trade(e)
 		e.other:Faction(281,-15,0); -- Knights of Truth
 		e.other:Faction(296,20,0); -- Opal Dark Briar
 		e.other:AddEXP(100);
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 18961})) then -- Translated Parchment
+	elseif(e.other:GetFaction(e.self) <= 2 and item_lib.check_turn_in(e.trade, {item1 = 18825})) then -- Bayle List (decoded), warmly or better
 		e.self:Say("I will deal with this " .. e.other:GetName() .. ". Take this and know that you are welcomed by the Dismal Rage.");
 		e.other:SummonItem(12153); -- Rage War Maul
 		e.other:Ding();

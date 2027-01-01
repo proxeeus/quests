@@ -62,6 +62,37 @@ sub EVENT_ITEM {
     quest::faction(230,3);   #Corrupt Qeynos Guards
     quest::exp(500);
   }
+  if($faction <= 5 && plugin::check_handin(\%itemcount, 13287 => 1)) { #Order of Thunder (not 13288, Drosco's)
+    quest::say("Ha! You must have slain a member of the Knights of Thunder. These pitiful knights have been a thorn in our side for far too long. Take this reward and continue the work of Bertoxxulous.");
+    quest::summonitem(5013); #Rusty Short Sword
+    quest::ding();
+    quest::exp(1000);
+    quest::faction(221,10); #Bloodsabers
+    quest::faction(262,-1); #Guards of Qeynos
+    quest::faction(296,1); #Opal Darkbriar
+    quest::faction(341,-2); #Priests of Life
+    quest::faction(230,1); #Corrupt Qeynos Guards
+  }
+  if($faction <= 5 && plugin::check_handin(\%itemcount, 13296 => 1)) { #Prayer Beads
+    quest::say("Fine work! One less threat to our shrine. Take this. It shall help you become a greater asset to our shrine. Go forth and spread the disease.");
+    quest::summonitem(17001); #Wrist Pouch
+    quest::ding();
+    quest::exp(1000);
+    quest::faction(221,10); #Bloodsabers
+    quest::faction(262,-1); #Guards of Qeynos
+    quest::faction(296,1); #Opal Darkbriar
+    quest::faction(341,-2); #Priests of Life
+    quest::faction(230,1); #Corrupt Qeynos Guards
+  }
+  if(plugin::check_handin(\%itemcount, 13908 => 1)) { #Brother Trintle's Busted Prayer Beads
+    quest::say("You fool! Brother Trintle was our mole within the Priests of Life. Now you have killed him. For this you shall die!");
+    quest::faction(221,-50); #Bloodsabers
+    quest::faction(262,7); #Guards of Qeynos
+    quest::faction(296,-5); #Opal Darkbriar
+    quest::faction(341,12); #Priests of Life
+    quest::faction(230,-2); #Corrupt Qeynos Guards
+    quest::attack($name);
+  }
   #do all other handins first with plugin, then let it do disciplines
   plugin::try_tome_handins(\%itemcount, $class, 'Shadowknight');
   plugin::return_items(\%itemcount);

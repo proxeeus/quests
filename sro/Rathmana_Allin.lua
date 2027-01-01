@@ -31,7 +31,7 @@ function event_trade(e)
 		e.other:Ding();
 		e.self:Say("hmm.  I'm not sure how you knew I could translate these, but I can always use the gold.");
 		e.self:Say("Here is your translation.");
-		e.other:SummonItem(18961); -- Translated Parchment
+		e.other:SummonItem(18825); -- Bayle List (decoded)
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end
