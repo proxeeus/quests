@@ -35,5 +35,5 @@ sub EVENT_DEATH {
     quest::say("<gasp> Tell Hanns I tried, and will love him always. Tell Father I will save a seat in Hell for him!");
 }
 
-#END of FILE  Quest by: Solid11  Zone:steamfont  ID:12032 -- Renux_Herkanor
+#END of FILE  Quest by: Solid11  Zone:steamfont  ID:56172 -- Renux_Herkanor
 

@@ -12,4 +12,18 @@ sub EVENT_SAY {
     quest::say("Nerissa is well protected by Kane. She will no doubt attempt to inform someone of her suspicions, most likely her sister, Milea. You must find Milea Clothspinner and kill her. No word of our operations must leak out. Return with proof of Milea's death and we shall see to a reward.");
   }
 }
+
+sub EVENT_ITEM {
+  if($faction <= 4 && plugin::check_handin(\%itemcount, 13302 => 1)) { #Monogrammed Cloth, amiable or better
+    quest::say("Hah! Well done indeed!");
+    quest::ding();
+    quest::faction(221,10); #Bloodsabers
+    quest::faction(262,-5); #Guards of Qeynos
+    quest::faction(230,5); #Corrupt Qeynos Guards
+    quest::faction(296,5); #Opal Dark Briar
+    quest::faction(341,-5); #Priests of Life
+    quest::exp(3000);
+  }
+  plugin::return_items(\%itemcount);
+}
 #END of FILE Zone:qcat  ID:45088 -- Rihtur_Fullome

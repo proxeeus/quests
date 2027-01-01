@@ -14,6 +14,16 @@ sub EVENT_SAY {
   if($text=~/new information/i) {
     quest::say('I have gotten word from Guard McCluskey that the young knights from the Temple of Life and the Hall of Thunder have been holding contests to see who is the fleetest. Every so often they shall send a young knight to run the paths of the Plains of Karana and back. Lone, young knights are fodder for experienced Bloodsabers.');
   }
+  if($text=~/disease is spreading/i) {
+    if($faction <= 2) { #warmly or better
+      # PLACEHOLDER line: his real words for this errand are not known
+      quest::say('Good. Take this Blackburrow Stout to Barn Bloodstone. He stands outside the Golden Rooster in Highpass.');
+      quest::summonitem(13130); #Blackburrow Stout (no drop)
+    }
+    else {
+      quest::say('Do you know who I am?!! I am the Commander of the Qeynos Guard!! Do you think I trod through these sewers to speak with you? If so then you are quite mistaken.');
+    }
+  }
 }
 
 sub EVENT_ITEM {

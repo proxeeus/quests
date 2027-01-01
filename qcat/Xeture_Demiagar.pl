@@ -35,6 +35,7 @@ sub EVENT_ITEM {
 		quest::faction(262,-15); #Guards of Qeynos
 		quest::faction(296,10); #Opal Dark Briar
 		quest::faction(341,-25); #Priest of Life
+		quest::faction(280,-25); #Knights of Thunder
 		quest::faction(230,5); #Corrupt Qeynos Guards
 		quest::exp(100);
 	}

@@ -30,7 +30,7 @@ sub EVENT_ITEM {
     quest::exp(1000);
     quest::faction(221,1);
     quest::faction(262,-1);
-    quest::faction(296,-1);
+    quest::faction(296,1);
     quest::faction(341,-1);
     quest::faction(230,1);
     quest::givecash(0,3,0,0);
@@ -42,7 +42,7 @@ sub EVENT_ITEM {
 		quest::exp(10000);
 		quest::faction(221,15);
 		quest::faction(262,-10);
-		quest::faction(296,-10);
+		quest::faction(296,10);
 		quest::faction(341,-10);
 		quest::faction(230,10);
 		quest::givecash(5,3,0,0);

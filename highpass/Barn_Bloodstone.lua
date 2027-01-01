@@ -8,6 +8,16 @@ function event_say(e)
 	end
 end
 
+function event_trade(e)
+	local item_lib = require("items");
+
+	if(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13130})) then -- Blackburrow Stout (no drop), from Commander Kane
+		e.other:SummonItem(18808); -- Bayle List I. What he says here is not known
+		e.other:Ding();
+	end
+	item_lib.return_items(e.self, e.other, e.trade)
+end
+
 function event_combat(e)
 	if(e.joined) then
 		e.self:Say(string.format("Time to die %s.", e.other:GetName()));

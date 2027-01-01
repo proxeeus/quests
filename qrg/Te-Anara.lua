@@ -58,6 +58,15 @@ function event_trade(e)
 		e.other:Faction(262, 10,0);   --Guards of Qeynos
 		e.other:AddEXP(16000);
 		e.other:GiveCash(0,8,2,0);
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 18806})) then -- Sealed Letter [Note To Jaggedpine - fake]
+		e.self:Say("This is dreadful news. We have been nothing but kind neighbors to Qeynos. Now Antonius Bayle wishes to abuse our friendship. This will not sit well with the others. Begone, messenger!");
+		e.other:Ding();
+		e.other:Faction(272, -10,0); --Jaggedpine Treefolk
+		e.other:Faction(302, -10,0); --Protectors of Pine
+		e.other:Faction(343, -10,0); --QRG Protected Animals
+		e.other:Faction(324, 15,0); --Unkempt Druids
+		e.other:Faction(262, -10,0);   --Guards of Qeynos
+		e.other:AddEXP(16000);
 	end
 	item_lib.return_items(e.self, e.other, e.trade)
 end
