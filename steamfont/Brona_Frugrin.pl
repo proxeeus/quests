@@ -14,13 +14,17 @@ sub EVENT_SAY {
 }
 
 sub EVENT_ITEM {
-  if($itemcount{10170} == 1) {
+  # The wiki needs indifferent or better. Brona has no faction of her own, so $faction is always 5:
+  # check Eldritch Collective (245), whose reward she promises.
+  my $standing = $client->GetFactionLevel($client->CharacterID(), $npc->GetNPCTypeID(), $client->GetRace(), $client->GetClass(), $client->GetDeity(), 245, $npc);
+  if($standing <= 5 && plugin::check_handin(\%itemcount, 10170 => 1)) { # Evil Eye Lens
     quest::say("This lens is perfect, $name!  Please, take this staff in return for your services.");  # Couldn't find real text, so I made this up.
     quest::summonitem(10171);
      quest::ding(); quest::exp(100);
     quest::faction(333, 15);  # King Ak'Anon
     quest::faction(245, 15);  # Eldrich COllective... I'm not sure about this, but quest text seems to indicate it should be here
   }
+  plugin::return_items(\%itemcount);
 }
 
 # Quest by mystic414
