@@ -58,6 +58,8 @@ sub EVENT_ITEM {
     quest::faction(341,-5); #Priests of Life
     quest::faction(280,-5); #Knights of Thunder
     quest::faction(221,3);   #Bloodsabers
+    quest::faction(296,3);   #Opal Darkbriar
+    quest::faction(230,3);   #Corrupt Qeynos Guards
     quest::exp(500);
   }
   #do all other handins first with plugin, then let it do disciplines

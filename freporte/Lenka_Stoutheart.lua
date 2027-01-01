@@ -35,8 +35,8 @@ function event_trade(e)
 		e.other:Ding();
 		e.other:Faction(320,1,0);
 		e.other:Faction(327,1,0);
-		e.other:Faction(265,1,0);
-		e.other:Faction(267,1,0);
+		e.other:Faction(328,1,0); -- Merchants of Halas
+		e.other:Faction(311,1,0); -- Steel Warriors
 		e.other:AddEXP(100);
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 13814})) then -- L.S. Pouch
 		e.self:Say("You found my pouch! Thanks kid. Let me buy you A drink and this is for the good work. Hmmmm. It looks as though they took my voucher. Darn it! Hey... It looks like they were using my bag to hold items they were stealing. Here you go. You can have it. It looks like junk.");

@@ -15,6 +15,7 @@ function event_trade(e)
 	local item_lib =require("items");
 	if(item_lib.check_turn_in(e.trade, {item1 = 12104})) then
 		e.self:Say("You have done a good service for the flock of Karana. Study the words upon this scroll and soon Karana shall keep you from thirst.");
+		e.other:SummonItem(eq.ChooseRandom(15219,15230,15501,15223));
 		e.other:Ding();
 		e.other:Faction(280,5,0);
 		e.other:Faction(221,-10,0);
@@ -25,6 +26,7 @@ function event_trade(e)
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 12101,item2 = 12101})) then -- spectacle
 		e.self:Say("The bounty will not be paid until two spectacles are received.");
 		e.self:Say("Excellent work. These foul men have no right to be proficient in the ways of healing. Here then is your bounty. Use it in your continued war against the Karana bandits.");
+		e.other:SummonItem(eq.ChooseRandom(15219,15227)); -- Spell: Center, Spell: Endure Poison
 		e.other:Ding();
 		e.other:Faction(280,5,0);
 		e.other:Faction(221,-10,0);

@@ -41,6 +41,7 @@ function event_trade(e)
 		e.self:Say("Very good <cough> work. But I need both the full tax collection box and the list of debtors. You did get the [list] from me before you left, right? <cough>");
 		e.other:SummonItem(13181);
 	elseif(item_lib.check_turn_in(e.trade, {item1 = 18009})) then
+		e.other:SummonItem(18009); -- the list comes back
 		e.self:Say("Very good <cough> work. But I need both the full tax collection box and the list of debtors. You did get the [list] from me before you left, right? <cough>");
 	end
 	

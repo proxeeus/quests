@@ -14,6 +14,7 @@ function event_trade(e)
     e.other:Faction(223,-10,0);
     e.other:Faction(230,-10,0);
     e.other:Faction(291,5,0);
+    e.other:AddEXP(1000); -- fits the wiki's flasks per 1% of a level
     e.other:GiveCash(5,0,0,0);
   end
   item_lib.return_items(e.self, e.other, e.trade)

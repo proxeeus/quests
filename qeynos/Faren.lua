@@ -38,7 +38,7 @@ function event_trade(e)
 		e.other:Faction(219,4,0); -- Antonius Bayle
 		e.other:Faction(230,-5,0); -- Corrupt Qeynos Guards
 		e.other:Faction(223,-5,0); -- Circle Of Unseen Hands
-		e.other:Faction(221,4,0); -- Merchants of Qeynos
+		e.other:Faction(291,4,0); -- Merchants of Qeynos
 		e.other:AddEXP(200);
 		e.other:GiveCash(randomcopper,0,0,0);
 	end

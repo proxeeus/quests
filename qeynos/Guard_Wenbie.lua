@@ -41,6 +41,10 @@ function event_trade(e)
 			e.other:Faction(230,-5,0);
 			e.other:Faction(223,-10,0);
 			e.other:AddEXP(10);
+			e.other:GiveCash(math.random(3,5),0,0,0);
+			if(math.random(10) == 1) then
+				e.other:SummonItem(13053); -- Brass Ring
+			end
 			muffin = muffin - 1;
 		until muffin == 0
 	end

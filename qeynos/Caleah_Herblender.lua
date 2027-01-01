@@ -3,7 +3,7 @@ function event_say(e)
   if(e.message:findi("hail")) then
     e.self:Say("Greetings, and welcome to my humble little shop. I sell and trade various goods for my fellow wizards of the Order of Three. My assistants, Hanlore and Drawna, specialize in magicians' and enchanters' goods and would be glad to help you, too.");
   elseif(e.message:findi("bat fur") or e.message:findi("rat whiskers") or e.message:findi("beetle eye")) then
-    if(fac < 5) then
+    if(fac <= 5) then -- indifferent or better
       e.self:Say(string.format("I need someone to gather up the three ingredients for a new spell I'm working on. I need some [rat whiskers], a [fire beetle eye], and a patch of [bat fur]. Thanks for helping me, young %s.",e.other:GetName()));
     else
 	  e.self:Say("The Order of Three has been monitoring your recent activities, and we are appalled by you and your actions! Now, begone!");
@@ -13,7 +13,7 @@ end
 
 function event_trade(e)
   local item_lib = require("items");
-  if(item_lib.check_turn_in(e.trade, {item1 = 13071, item2 = 13069, item3 = 10307})) then
+  if(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13071, item2 = 13069, item3 = 10307})) then
     e.self:Say(string.format("Hmm. Good job, %s, let's give this a try. Flame and fire. Heat and spark. Touch of Ro, light this dark! Ahh. It stills needs a little work, I guess. Thanks for your help, here's a little something for your effort.",e.other:GetName()));
 	e.other:SendSound();
     e.other:Faction(342,5,0);

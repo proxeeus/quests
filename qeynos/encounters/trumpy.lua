@@ -1,5 +1,11 @@
 local ThreadManager = require("thread_manager");
 local trumpy = nil;
+local going_home = false;
+
+-- Guard Beren walks too. He is at his post at -144.88, -246.88, so not exactly on the round numbers.
+local function AtHisPost(beren)
+	return beren.valid and math.abs(beren:GetX() + 145) < 2 and math.abs(beren:GetY() + 247) < 2;
+end
 
 -- First conversation with Sunsa the waitress
 function SunsaConversation()
@@ -33,7 +39,7 @@ end
 -- Third conversation with Guard Beren and Corshin
 function GuardBerenConversationOne()
 	local beren = eq.get_entity_list():GetMobByNpcTypeID(1090);
-	if(beren.valid and beren:GetX() == -145 and beren:GetY() == -247) then
+	if(AtHisPost(beren)) then
 		trumpy:Say("<BURP!> Heh heh.. Enjoy that one, boys!");
 		ThreadManager:Wait(0.65);
 	
@@ -89,7 +95,7 @@ function GuardBerenConversationTwo()
 	trumpy:Say("Heh. What a loser!");
 	ThreadManager:Wait(0.65);
 	local beren = eq.get_entity_list():GetMobByNpcTypeID(1090);
-	if(beren.valid and beren:GetX() == -145 and beren:GetY() == -247) then
+	if(AtHisPost(beren)) then
 		beren:Say("If you ever talk that way about my [brother] again, I will throw your butt into the dungeon. I don't care who you know!");
 		ThreadManager:Wait(0.65);
 		
@@ -97,20 +103,23 @@ function GuardBerenConversationTwo()
 	end
 end
 
+-- He walks his grid there and back: the bar, Beren at 14, Faren on the docks at 35, and the same way home.
 function TrumpyWaypoint(e)
 	trumpy = e.self;
-	if(e.wp == 2) then
+	if(e.wp == 0) then
+		going_home = false;
+	elseif(e.wp == 2 and not going_home) then
 		ThreadManager:Create("SunsaConversation", SunsaConversation);
-	elseif(e.wp == 4) then
+	elseif(e.wp == 4 and not going_home) then
 		ThreadManager:Create("BrunoConversation", BrunoConversation);
-	elseif(e.wp == 7) then
+	elseif(e.wp == 14 and not going_home) then
 		ThreadManager:Create("GuardBerenConversationOne", GuardBerenConversationOne);
-	elseif(e.wp == 11) then
-		e.self:DoAnim(1);
-	elseif(e.wp == 12) then
-		ThreadManager:Create("FarenConversation", FarenConversation);
-	elseif(e.wp == 17) then
+	elseif(e.wp == 14) then
 		ThreadManager:Create("GuardBerenConversationTwo", GuardBerenConversationTwo);
+	elseif(e.wp == 35) then
+		going_home = true;
+		e.self:DoAnim(1);
+		ThreadManager:Create("FarenConversation", FarenConversation);
 	end
 end
 
@@ -126,6 +135,7 @@ function TrumpyHeartbeat(e)
 end
 
 function TrumpySpawn(e)
+	going_home = false;
 	eq.set_timer("trumpy_hb", 100);
 end
 
