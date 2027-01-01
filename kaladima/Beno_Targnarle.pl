@@ -76,6 +76,7 @@ sub EVENT_ITEM {
       quest::faction(232, -10); # Craknek Warriors
       quest::exp(500);
       quest::givecash(0,3,0,0);
+      quest::summonitem(quest::ChooseRandom(1051, 13003, 13002, 10015)); # Rat Pelt Cape, Small Lantern, Torch or Malachite; equal odds are our own
    }
    elsif (($faction <= 4) && (plugin::check_handin(\%itemcount, 13282 => 1))) { # Scrap Metal
       quest::say("I thank you, my friend. I was to destroy this metal monster months ago. I could never find him. Please accept this reward for such good service. Oh yes.. And take this card to a man named [Doran Vargnus]. He is a fine blacksmith. I am sure he will reward you with one of his finest suits of armor. Perhaps you may now assist in an [important Stormguard matter].");

@@ -6,7 +6,12 @@ sub EVENT_SAY {
     quest::say("State your business!!  I have no time for chitchat.  Well..  speak up. toad!!  What?!!..  Have you come here to [return goblin beads]?");
   }
   if($text=~/return goblin beads/i){
-    quest::say("If you wish to return Runnyeye Warbeads you best have at least four of them.  Do not waste my time with any less.  If I am in a good mood I just may reward you with some trash, err..  I mean equipment from our armory.");
+    if($faction <= 4){ # his answer shows whether he will take Trumpy's head
+      quest::say("If you wish to return Runnyeye Warbeads you best have at least four of them.  Do not waste my time with any less.  If I am in a good mood I just may reward you with some trash, err..  I mean equipment from our armory.");
+    }
+    else{
+      quest::say("Your shifty eyes tell me that you are no ally of the Stormguard.");
+    }
   }
   if(($text=~/Zachoomi/i) || ($text=~/Corflunk/i)){
     quest::say("Do not speak the names of Zarchoomi and Corflunk!!  I have heard enough of those ogres!!  I would pay greatly for their heads!!");
@@ -39,7 +44,7 @@ sub EVENT_ITEM {
     quest::ding;
     quest::summonitem(quest::ChooseRandom(3090,3090,3090,3090,3090,3090,3091,3092,3093,3094,3095,3096));  
   }
-  elsif(plugin::check_handin(\%itemcount, 12136 => 1)){
+  elsif($faction <= 4 && plugin::check_handin(\%itemcount, 12136 => 1)){ # Trumpy's head, amiable or better
     quest::say("Ha!! His death brings me great happiness.  I owe you much.  Take this hammer.  It is the hammer of the Bloodforge Brigade.  May it serve you well.  Now go,so I can enjoy this moment of happiness alone.");
     quest::faction(312,15);   # StormGuard better
     quest::faction(274,15);   # KazonStormhammer better
