@@ -34,10 +34,13 @@ sub EVENT_ITEM {
 		quest::faction(246,15);  #Faydark's Champions
 		quest::exp(100);
 	}
-	if(plugin::check_handin(\%itemcount, 5013 => 1, 5016 => 1, 5019 => 1, 5022 => 1)) {
+	if($faction <= 4 && plugin::check_handin(\%itemcount, 5013 => 1, 5016 => 1, 5019 => 1, 5022 => 1)) { #Amiable or better
 		quest::say("You have done well, child! Take this as a blessing from Tunare for doing her will.");
-		quest::summonitem(5047);
-		quest::givecash("0,0,6,0");
+		quest::summonitem(quest::ChooseRandom(5047,6012)); #Tarnished Scimitar, Worn Great Staff
+		quest::givecash(0,0,6,0); #6 gold
+		quest::faction(310,1); #Soldiers of Tunare
+		quest::faction(279,1); #King Tearis Thex
+		quest::faction(246,1); #Faydark's Champions
 		quest::exp(250);
 	}
 	plugin::return_items(\%itemcount);

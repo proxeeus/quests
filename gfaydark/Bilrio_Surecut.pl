@@ -29,4 +29,5 @@ sub EVENT_ITEM {
     quest::faction(5002, 30);
     quest::faction(276, 30);
   }
+  plugin::return_items(\%itemcount);
 }

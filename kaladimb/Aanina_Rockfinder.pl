@@ -3,4 +3,5 @@ sub EVENT_ITEM {
     quest::say("Ah, nice of you to come and pick this up for Ganelorn! I know he is a busy fellow. I certainly hope that his girlfriend will like this gift.");
     quest::summonitem(20880);
   }
+  plugin::return_items(\%itemcount);
 }

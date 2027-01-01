@@ -3,7 +3,7 @@ sub EVENT_SAY {
     if($text=~/hail/i) {
       quest::say("Welcome, my friend! What is it you seek from Laren and the Scouts of Tunare?");
     }
-    if($text=~/scouts blade/i) {
+    if($text=~/scouts? blade/i) {
       quest::say("So you have heard of the dagger created especially for the rogues of Kelethin! The creator of these blades has since passed away. We mourn his death. And, I am sorry to say, we have no more to offer our new scouts. There is a way though.. A way to gain a blade and a way to [avenge the craftsman].");
     }
     if($text=~/avenge the craftsman/i) {

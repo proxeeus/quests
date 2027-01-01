@@ -19,7 +19,7 @@ sub EVENT_SAY {
 		quest::say("The Trueshot Longbow was created by my famed father, Eldin Trueshot. It is quite accurate and takes a ranger's skill to wield. We use our new recruits to [gather materials] needed by my father.  We shall soon begin to release the formula to good elves so all may fletch such a bow.");
 	}
 	if($text=~/gather materials/i) {
-		if($faction < 4) { #Needs better than indifferent
+		if($faction <= 4) { #Amiable or better
 			quest::say("Take this pack. Go to Kaladim, find Trantor Everhot and ask for dwarven wire. Then go to Freeport to meet Jyle Windshot. Search the inns for him and ask him for treant wood. Then, collect some spiderling silk from spiderlings and finally, in Steamfont, we have the permission of the gnomes to use any micro servos we find while destroying rogue spiders. Combine them all and return the pack to me.");
 			quest::summonitem(17951); #Material Pack
 		}
@@ -46,13 +46,14 @@ sub EVENT_SAY {
 sub EVENT_ITEM {
   if(plugin::check_handin(\%itemcount, 12112 => 1)) { #Pack of Materials
     quest::say("I shall see that my father gets the materials. I hope this can be of use to you. It will serve as your starting point toward fletching a Trueshot longbow. It is unfortunate that we are unable to enchant the bow to its [next incarnation], but it is still a fine weapon. You do know the [correct components] needed for fletching such a bow, do you not?");
-    quest::givecash(0,6,0,0); #6 gold
+    quest::givecash(0,0,6,0); #6 gold
     quest::summonitem(8091); #Treant Bow Staff
     quest::faction(246,10); #Faydark's Champions
     quest::faction(279,10); #King Tearis Thex
     quest::faction(226,10); #Clerics of Tunare got better. 
     quest::faction(310,10); #Soldiers of Tunare got better. 
     quest::faction(234,-10); #Crushbone Orcs got worse. 
+    quest::exp(1000); #The wiki gives no amount; same as Trantor Everhot
   }
   elsif (plugin::check_handin(\%itemcount, 18785 => 1)) { #A tattered note
     quest::say("Hail, $name, and welcome.. I am Maesyn Trueshot, leader of Faydark's Champions. I will teach and train you, as I have done for many others. Let's get started.. Here, put this on.. it'll help protect you from the elements. Once you are ready to begin your training please make sure that you see Samatansyn Flamecaller, he can assist you in developing your hunting and gathering skills. Return to me when you have become more experienced in our art, I will be able to further instruct you on how to progress through your early ranks, as well as in some of the various [trades] you will have available to you.");

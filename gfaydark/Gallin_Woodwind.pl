@@ -17,7 +17,7 @@ quest::say("Very good. This meat will supply our warriors with much strength. We
    quest::faction( 325, 10);
    quest::faction( 276, 10);
    quest::exp(150);
-   quest::givecash(0,7,0,23);
+   quest::givecash(23,0,7,0); # 7 gold, 23 copper
    quest::summonitem(7032); # Cast-Iron Rapier
 }
   #do all other handins first with plugin, then let it do disciplines

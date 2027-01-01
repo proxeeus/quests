@@ -50,7 +50,11 @@ function event_trade(e)
   		e.self:Say("Fine work!! I now reward you with The Rain Caller.");
 		e.other:Ding();
   		e.other:AddEXP(5000);
-  		e.other:SummonItem(8402);
+  		e.other:SummonItem(8402); -- Rain Caller
+		e.other:Faction(275,10,0); -- Keepers of the Art
+		e.other:Faction(279,10,0); -- King Tearis Thex
+		e.other:Faction(246,10,0); -- Faydark's Champions
+		e.other:Faction(239,-10,0); -- The Dead
 	end
 	item_lib.return_items(e.self, e.other, e.trade);
 end

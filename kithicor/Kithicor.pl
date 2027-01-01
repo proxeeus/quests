@@ -11,7 +11,8 @@ sub EVENT_ITEM {
     quest::faction( 269, 50);
     quest::faction( 302, 50);
     quest::faction( 272, 50);
-    quest::faction( 324, 50);
+    quest::faction( 324, -50); # Unkempt Druids
     quest::summonitem(20878);
   }
+  plugin::return_items(\%itemcount);
 }
