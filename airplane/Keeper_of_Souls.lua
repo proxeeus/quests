@@ -1,7 +1,7 @@
 -- Epic NPC -- Keeper_of_Souls
 
 function event_spawn(e)
-	eq.set_timer("summit",1800000);
+	eq.set_timer("summit",4800000); -- leaves after 80 minutes
 end
 
 function event_timer(e)
