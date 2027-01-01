@@ -22,6 +22,10 @@
              quest::say("You are no ally of the Rivervale Deeppockets!! Leave at once!!!");
           }
        }
+       if($text=~/second piece/i)
+       {
+          quest::say("The second emerald shard was hidden in the forest near Kelethin.  I have heard one of the local guilds have found it and now call it the Gem of Tunare.  You will have to ask around in Kelethin about it.  Good luck.");
+       }
     }
 
     sub EVENT_ITEM
@@ -37,15 +41,14 @@
       if(plugin::check_handin(\%itemcount, 12192 => 1))
       {
        if($faction => 4){
-                quest::say("Take this wretched shard and leave, it's been nothing but trouble.  The Deeppockets are thankful for your assistance, however.");
+                quest::say("So I see you have defeated Slaythe.  I shall sleep much better now that he is gone.  I placed the Emerald Shard in one of the Highkeep Strongboxes in Highpass.  Give the Bank Clerk this key.  There is a [second piece of the gem] which I hid near Kelethin.  You will need it to complete the gem.  I hope it brings you better luck than I.");
        quest::faction(241, 3); #deeppockets
-       quest::faction(292, 3); #merchants of rivervale
-       quest::faction(329, -2); #Carson McCabe
-       quest::faction(223, -2); #Circle of Unseen Hands
-       quest::faction(336, -2); #Coalition of Tradefolk Underground
+       quest::faction(292, -3); #merchants of rivervale
+       quest::faction(329, 2); #Carson McCabe
+       quest::faction(223, 2); #Circle of Unseen Hands
+       quest::faction(336, 2); #Coalition of Tradefolk Underground
                  quest::ding(); quest::exp(2000);
-       quest::givecash(5,4,3,0);
-                quest::summonitem(13323);#Give Emerald Shard II ID:13323
+                quest::summonitem(12193); # H.K. 106, the strongbox key: Assistant Kiolna in High Keep gives the shard 13323 and the coin
        }
        else
         {
